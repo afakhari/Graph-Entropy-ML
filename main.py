@@ -38,13 +38,14 @@ def setup_environment():
     )
 
     # Fixes a weird pl bug with dataloading and multiprocessing
-    import resource
-    rlimit = resource.getrlimit(resource.RLIMIT_NOFILE)
-    resource.setrlimit(resource.RLIMIT_NOFILE, (4096, rlimit[1]))
-
-    import torch.multiprocessing
-    torch.multiprocessing.set_sharing_strategy('file_system')
-    
+    if os.name != 'nt':
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        target = 4096 if hard == resource.RLIM_INFINITY else min(4096, hard)
+        if soft != resource.RLIM_INFINITY and soft < target:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (target, hard))
+        import torch.multiprocessing
+        torch.multiprocessing.set_sharing_strategy('file_system')
 
 @hydra.main(config_path='config', config_name='main', version_base=None)
 @print_exceptions
