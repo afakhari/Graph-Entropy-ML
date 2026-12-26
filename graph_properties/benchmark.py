@@ -29,7 +29,9 @@ def generate(i, seed):
         g = nx.from_prufer_sequence([r.randrange(n) for _ in range(n-2)])
     else:
         g = nx.random_geometric_graph(n,r.uniform(.12,.35),seed=r)
-    return family, nx.convert_node_labels_to_integers(g.subgraph(max(nx.connected_components(g),key=len)).copy())
+    result = nx.convert_node_labels_to_integers(g.subgraph(max(nx.connected_components(g),key=len)).copy())
+    result.graph['original_n'] = n
+    return family, result
 
 def entropy_features(g):
     d = dict(g.degree())
@@ -54,7 +56,7 @@ def row(i,seed):
     h,h2 = entropy_features(g)
     a = nx.to_scipy_sparse_array(g,dtype=float,format="csr")
     rho = float(eigsh(a,k=1,which="LA",return_eigenvectors=False,v0=np.ones(n))[0]) if n>1 else 0.
-    return dict(id=i,family=family,n=n,m=m,degree_std=float(d.std()),degree_max=int(d.max()),clustering=nx.average_clustering(g),h1=h,h2=h2,diameter=nx.diameter(g,usebounds=True),spectral_radius=rho,density=nx.density(g))
+    return dict(id=i,family=family,seed=seed,original_n=g.graph['original_n'],graph6=nx.to_graph6_bytes(g,header=False).decode('ascii').strip(),n=n,m=m,degree_std=float(d.std()),degree_max=int(d.max()),clustering=nx.average_clustering(g),h1=h,h2=h2,diameter=nx.diameter(g,usebounds=True),spectral_radius=rho,density=nx.density(g))
 
 def main():
     p=argparse.ArgumentParser()
