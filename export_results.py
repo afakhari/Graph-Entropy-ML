@@ -72,7 +72,7 @@ def main():
             endpoints[strategy, metric].append((y[-1], np.trapz(y, x)/(x[-1]-x[0])))
     write_csv(root / "summary_final_auc.csv", ["strategy","metric","n","final_mean","final_std","normalized_auc_mean","normalized_auc_std"],
         [(s,m,len(v),np.mean(np.array(v)[:,0]),np.std(np.array(v)[:,0],ddof=1) if len(v)>1 else "",np.mean(np.array(v)[:,1]),np.std(np.array(v)[:,1],ddof=1) if len(v)>1 else "") for (s,m),v in sorted(endpoints.items())])
-    selected = ["accuracy/test", "accuracy/val", "f1/test", "loss/test", "ece/test", "acquired_class_distribution_entropy"]
+    selected = ["accuracy/test", "accuracy/val", "f1/test", "macro_f1/test", "macro_f1/val", "loss/test", "ece/test", "acquired_class_distribution_entropy"]
     for metric in selected:
         fig, ax = plt.subplots(figsize=(8,5))
         for strategy in sorted({s for s,m,t in groups if m==metric}):
