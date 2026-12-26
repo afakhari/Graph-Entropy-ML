@@ -24,3 +24,6 @@ Conserve GitHub Actions quota. All five research workflows are manual-only. Do n
 
 ## Mandatory research documentation and presentation
 Maintain graph_properties/RESEARCH_EVIDENCE_REGISTER.md after each research session. Record all experiments, literature investigated, negative results, rejected alternatives, provenance and decisions. Verify original bibliographic sources before submission. Final Persian report and presentation must include this evidence, with full tables and literature in appendices as needed. Preserve raw artifacts before expiry. No CI triggered intentionally for documentation.
+
+## Current priority (user update)
+Focus on scientific/technical foundations and licensed reuse of existing implementations and published experiments. Defer PowerPoint until explicitly requested. Preserve old results; distinguish exploratory diagnostics from confirmatory evaluation. Read graph_properties/FOUNDATION_PROTOCOL.md and latest E20/E21 state before new experiments.
