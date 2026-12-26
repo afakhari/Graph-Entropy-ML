@@ -1,8 +1,5 @@
 name: Acquisition CPU smoke
 on:
-  push:
-    branches: ['research/graph-properties']
-    paths: ['.github/workflows/acquisition-smoke.yml']
   workflow_dispatch:
 jobs:
   smoke:
