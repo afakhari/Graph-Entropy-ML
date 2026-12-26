@@ -1,0 +1,38 @@
+name: Dataset pilot
+on:
+  push:
+    branches: ['research/graph-properties']
+    paths: ['.github/workflows/dataset-pilot.yml']
+  workflow_dispatch:
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r graph_properties/requirements.txt
+      - run: python -m graph_properties.benchmark --graphs 120 --out dataset_pilot
+      - run: python -m graph_properties.benchmark --graphs 1000 --out dataset_pilot
+      - run: |
+          python - <<'PY'
+          import csv, math, networkx as nx
+          from collections import Counter
+          with open('dataset_pilot/graphs.csv') as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==1000
+          assert [int(r['id']) for r in rows]==list(range(1000))
+          for r in rows:
+              g=nx.from_graph6_bytes(r['graph6'].encode('ascii'))
+              assert nx.is_connected(g)
+              assert len(g)==int(r['n'])<=int(r['original_n'])
+              assert g.number_of_edges()==int(r['m'])
+              assert all(math.isfinite(float(r[k])) for k in ('h1','h2','diameter','spectral_radius','density'))
+          print(Counter(r['family'] for r in rows))
+          print('Exact graph6 duplicates:',len(rows)-len({r['graph6'] for r in rows}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-pilot-1000
+          path: dataset_pilot
