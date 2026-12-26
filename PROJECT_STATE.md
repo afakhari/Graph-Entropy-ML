@@ -40,3 +40,6 @@ Trainer base.py previously omitted average in torchmetrics f1_score (default mic
 
 ## Export audit
 aggregate_results/save_results and export_results.py enumerate metric keys dynamically, so macro_f1 is eligible for PT and CSV export without changing legacy F1. Added macro_f1/test and macro_f1/val plots and standard evaluation logging/AUC config (commits e4c2354de17bcaf97a84febe5adc07488f553693 and 4bfe560c4a849dc42a1a3f4e63585f14ce376fc5). Static audit only; runtime not verified. Old scalar metrics cannot reconstruct macro F1; checkpoint re-evaluation requires exact data/split/model state and cannot recover full curves from final checkpoints alone. Next verify exporter with synthetic metric fixture, then minimal CPU integration. No training rerun.
+
+## Export regression validation
+Added test_export_results.py (96f87956e5887bf6b78a5abc9e7a7fb3845e748a) using deterministic legacy/new metric fixtures; checks final macro F1, normalized AULC, legacy compatibility and plots. Added CPU-only CI workflow export-tests.yml (0ba1656081e48a8089393f862c33350de1f7fe6b). NumPy <2 pinned in this test to match existing np.trapz API. No model training. Workflow outcome pending verification. Next check CI, then inspect checkpoint loading and integrated acquisition. Do not treat synthetic fixture as research evidence.
