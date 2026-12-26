@@ -26,6 +26,15 @@ class AcquisitionStrategyByDataAttribute(AcquisitionStrategyByAttribute):
     def get_attribute(self, prediction: Prediction | None, model: BaseModel, dataset: Dataset, generator: torch.Generator,
             model_config: ModelConfig) -> Shaped[Tensor, 'num_nodes']:
         match self.attribute:
+            case DataAttribute.STRUCTURAL_ENTROPY:
+                import networkx as nx
+                from graph_properties.node_selection import node_scores
+                g = nx.Graph()
+                g.add_nodes_from(range(dataset.num_nodes))
+                g.add_edges_from(dataset.data.edge_index.detach().cpu().t().tolist())
+                g.remove_edges_from(list(nx.selfloop_edges(g)))
+                scores = node_scores(g)
+                return torch.tensor([scores[v] for v in range(dataset.num_nodes)], dtype=torch.float64, device=dataset.data.mask_train_pool.device)
             case DataAttribute.ENTROPY_VARIATION:
                 from graph_al.acquisition.entropy_scores import entropy_variation_scores
                 return entropy_variation_scores(dataset.data.edge_index, dataset.num_nodes).to(dataset.data.mask_train_pool.device)
