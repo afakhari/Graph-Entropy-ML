@@ -27,3 +27,6 @@ Maintain graph_properties/RESEARCH_EVIDENCE_REGISTER.md after each research sess
 
 ## Current priority (user update)
 Focus on scientific/technical foundations and licensed reuse of existing implementations and published experiments. Defer PowerPoint until explicitly requested. Preserve old results; distinguish exploratory diagnostics from confirmatory evaluation. Read graph_properties/FOUNDATION_PROTOCOL.md and latest E20/E21 state before new experiments.
+
+## Grade-first scope (latest user direction, 2026-12-26)
+The target is a solid university course submission with minimum time, computation and unnecessary novelty, not a publication or state-of-the-art method. Prefer existing licensed code, ready datasets, published benchmarks and already completed local experiments. Reuse published findings with source identification; never relabel them as local executions. Make an additional experiment only if it fills an actual assignment requirement or a material gap in the demonstration. The 39 existing matched GCN runs and 10k graph corpus are the default evidence base. Advanced optimization, extra seeds/datasets and extensive confirmatory experiments are optional rather than automatic gates. See the latest grade-first scope in COMPLETION_ROADMAP.md. No PowerPoint for now; no automatic CI.
