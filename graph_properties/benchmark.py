@@ -11,6 +11,7 @@ from scipy.sparse.linalg import eigsh
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from graph_properties.vendor.er_simulator import erdos_graph
+from graph_properties.dataset_io import load_dataset, FIELDS
 
 FAMILIES = ("er", "ba", "ws", "sbm", "tree", "geometric")
 
@@ -64,6 +65,7 @@ def main():
     p.add_argument("--graphs",type=int,default=1000)
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--out",type=Path,default=Path("property_results"))
+    p.add_argument("--generate-only", action="store_true", help="Generate/validate graphs without fitting models")
     args=p.parse_args()
     if args.graphs<60: p.error("at least 60 graphs required")
     args.out.mkdir(parents=True,exist_ok=True)
@@ -71,21 +73,25 @@ def main():
     file = args.out / "graphs.csv"
     started = time.perf_counter()
     if file.exists():
-        with file.open(newline="") as f:
-            for i, x in enumerate(csv.DictReader(f)):
-                if int(x["id"]) != i or int(x["seed"]) != args.seed:
-                    raise ValueError("Existing dataset has incompatible IDs or seed")
-                rows.append({k: (v if k in ("family","graph6") else float(v)) for k,v in x.items()})
+        rows = load_dataset(file, args.seed)
+        if file.stat().st_size:
+            with file.open("rb") as f:
+                f.seek(-1, 2)
+                if f.read(1) != b"\n":
+                    raise ValueError("Existing CSV has no final newline; inspect before appending")
     if len(rows) > args.graphs:
         raise ValueError("Existing dataset exceeds requested count")
-    with file.open("a",newline="") as f:
+    needs_header = not file.exists()
+    with file.open("a",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=FIELDS)
+        if needs_header: w.writeheader()
         for i in range(len(rows),args.graphs):
             x=row(i,args.seed)
-            w=csv.DictWriter(f,fieldnames=list(x))
-            if i==0: w.writeheader()
             w.writerow(x);rows.append(x)
             if (i+1)%100==0: f.flush();print(i+1,flush=True)
     print(f"Dataset rows: {len(rows)}; generation/resume seconds: {time.perf_counter()-started:.3f}",flush=True)
+    if args.generate_only:
+        return
     base=["n","m","degree_std","degree_max","clustering"]
     results=[]
     for family in FAMILIES:
@@ -97,7 +103,9 @@ def main():
                 model.fit([[x[k] for k in features] for x in train],[x[target] for x in train])
                 pred=model.predict([[x[k] for k in features] for x in test])
                 results.append(dict(family=family,target=target,features=name,mae=mean_absolute_error([x[target] for x in test],pred)))
-    with (args.out/"prediction.csv").open("w",newline="") as f:
+    tmp = args.out / "prediction.csv.tmp"
+    with tmp.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(results[0]));w.writeheader();w.writerows(results)
+    tmp.replace(args.out / "prediction.csv")
 if __name__=="__main__":
     main()
