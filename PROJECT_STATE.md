@@ -31,3 +31,6 @@ Full SES/GraphPart reproduction, GRIT training, new GNN architecture, broad tuni
 
 ## Open limitations
 No verified SMOL bulk download, no ECHO run, no verified integrated structural acquisition run, no final 100k dataset, no final report. Current handoff is a snapshot, not an automatic synchronization mechanism.
+
+## Latest recovery
+CI Ubuntu artifact and original user ZIP recovered and inspected; see graph_properties/EXISTING_RESULTS.md. AGE source inspected; next verify metric implementation and single-query integration, then SMOL bulk availability. No new training. Preserve existing results.
