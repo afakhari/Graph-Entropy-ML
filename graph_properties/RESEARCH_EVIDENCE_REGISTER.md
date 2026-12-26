@@ -96,3 +96,6 @@ Verified publisher PMLR 235:14275–14307 (2024), Fuchsgruber, Wollschläger, Ch
 
 ## E16 — Report draft preparation
 Persian Markdown draft graph_report_draft.md generated from matched_summary.csv, citeseer_per_seed.csv and property_10000_validation.csv, with methods, all main result rows, classical comparison, label experiment, limitations and core references. Delivered as draft, not final typeset report. No new training or CI. Remaining: full bibliography verification, final report and slides, instructor confirmation of 100k requirement. Avoid repeating status-only work.
+
+## E17 — Learning curve extraction and deliverables status
+Extracted all 819 macro_f1/test observations (39 runs × 21 steps) directly from four raw ZIPs; verified finite values and exact step sequence. Generated learning_curves.csv (mean/sample SD per dataset/method/step) and curve_Cora-ML.png, curve_CiteSeer.png. Cora-ML combined vs random at steps 5/10/15/20: 56.1482 vs 54.5261, 62.0263 vs 61.3475, 67.4693 vs 73.5659, 65.1573 vs 72.1791 percent. Descriptive only; no post-hoc budget selection. Initial Word/PDF and 11-slide deck delivered in prior turn, not final comprehensive versions. No new training or CI. Remaining bibliography, integration of curves into deliverables, instructor requirements.
