@@ -12,7 +12,8 @@ from graph_al.model.enum import PredictionAttribute
 class MetricName(StrEnum):
     LOSS = 'loss'
     ACCURACY = 'accuracy'
-    F1 = 'f1'
+    F1 = 'f1'  # legacy micro F1
+    MACRO_F1 = 'macro_f1'
     ECE = 'ece'
     AUCROC = 'auc_roc'
     AUCPR = 'auc_pr'
