@@ -52,3 +52,6 @@ See graph_properties/DATASET_DECISION.md. Primary 100k generated diverse graphs 
 
 ## Dataset implementation
 benchmark.py now persists graph6, seed, original_n (65278ef7c60dee316e8680231fc14bc6b3a1f4af), resumes CSV by ID and seed and prints generation timing (5837488a1091a995b910b8b460dd2e6ba326c0f3). Dataset pilot workflow (2370cf18728e5d8b4aab10e6f587b9ff8c567506) runs 120 then resumes to 1000, validates topology/count/finite targets and reports exact graph6 duplicates. Pending CI outcome. Exact graph6 equality is not isomorphism detection. Still need generation parameter persistence, robust partial-write handling, duplicate-group split and size holdouts before final corpus. No 100k generation claimed.
+
+## Verified 1000-graph pilot
+Run 51922341129 and property validation 51922341077 succeeded. Artifact 17902056381 downloaded; CRC and SHA256 93f1a0d4819e11e5b3e8482ba82b7a729123f459c3b7728fccd66f379ebdc425 verified. graphs.csv 1000x15, prediction.csv 24 rows. Family counts 167,167,167,167,166,166. Exact graph6 duplicates zero (not isomorphism proof). Retained n 5–100, mean 62.508; original n 30–100. Mean family-held-out MAE diameter 2.836761 base vs 2.718919 entropy; spectral 1.583447 vs 1.634350. Pilot only. Next preserve artifact and extend to 10k using same rows; add size holdout and timing before 100k. No full corpus yet.
