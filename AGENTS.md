@@ -18,3 +18,6 @@ University deliverable, defensible results, minimum effort and trial-and-error, 
 
 ## Continuation
 Read PROJECT_STATE.md, then verify its claims against current repository and CI. If stale, update it. Continue the highest-priority unresolved task, not a new parallel project.
+
+## Local-first compute policy (user requirement)
+Conserve GitHub Actions quota. All five research workflows are manual-only. Do not dispatch CI or rerun jobs without explicit user approval; prefer existing artifacts, local lightweight checks and Windows CPU execution by the user. Provide exact local commands and preserve results/resume where practical. Existing runs are not automatically cancelled by workflow edits. Keep main unchanged.
