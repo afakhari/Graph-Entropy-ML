@@ -6,7 +6,9 @@ from graph_properties.benchmark import entropy_features
 class NodeSelectionTests(unittest.TestCase):
     def test_conservation(self):
         for g in [nx.path_graph(10),nx.complete_graph(8),nx.karate_club_graph()]:
-            # Karate graph carries edge weights; entropy here is unweighted.
+            # Remove weights so partition and cut use the same unweighted graph.
+            for _, _, attrs in g.edges(data=True):
+                attrs.clear()
             self.assertAlmostEqual(sum(node_scores(g).values()),entropy_features(g)[1])
     def test_coverage(self):
         g=nx.path_graph(8)
