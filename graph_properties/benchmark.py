@@ -3,6 +3,7 @@ import argparse
 import random
 import math
 import csv
+import time
 from pathlib import Path
 import networkx as nx
 import numpy as np
@@ -67,13 +68,24 @@ def main():
     if args.graphs<60: p.error("at least 60 graphs required")
     args.out.mkdir(parents=True,exist_ok=True)
     rows=[]
-    with (args.out/"graphs.csv").open("w",newline="") as f:
-        for i in range(args.graphs):
+    file = args.out / "graphs.csv"
+    started = time.perf_counter()
+    if file.exists():
+        with file.open(newline="") as f:
+            for i, x in enumerate(csv.DictReader(f)):
+                if int(x["id"]) != i or int(x["seed"]) != args.seed:
+                    raise ValueError("Existing dataset has incompatible IDs or seed")
+                rows.append({k: (v if k in ("family","graph6") else float(v)) for k,v in x.items()})
+    if len(rows) > args.graphs:
+        raise ValueError("Existing dataset exceeds requested count")
+    with file.open("a",newline="") as f:
+        for i in range(len(rows),args.graphs):
             x=row(i,args.seed)
-            if i==0:
-                w=csv.DictWriter(f,fieldnames=list(x));w.writeheader()
+            w=csv.DictWriter(f,fieldnames=list(x))
+            if i==0: w.writeheader()
             w.writerow(x);rows.append(x)
             if (i+1)%100==0: f.flush();print(i+1,flush=True)
+    print(f"Dataset rows: {len(rows)}; generation/resume seconds: {time.perf_counter()-started:.3f}",flush=True)
     base=["n","m","degree_std","degree_max","clustering"]
     results=[]
     for family in FAMILIES:
