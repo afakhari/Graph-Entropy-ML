@@ -64,3 +64,5 @@ Added COMMUNITY_COVERAGE and STRUCTURAL_COVERAGE enum (d3c15f0f6bde588a03b721531
 
 ## CPU integration smoke
 Workflow .github/workflows/acquisition-smoke.yml commit 11009ada9714488fd7140c0b2d4f67cc2c7b4531 uses existing pinned dependencies, CPU Cora-ML, seed42, 1 split/init, 5 epochs and 2 acquisitions for Random, AGE, structural entropy, coverage, combined. Exports artifacts. Smoke only, not performance evidence. Check actual run and fix failures before full matched experiment.
+
+Smoke run 51923377063 failed before job creation due to YAML line 24 (`--only-binary=:all:` in plain scalar). Fixed with block scalar in commit 3909687d366bd140810ee93d26a2d2a8870c5fe3. Check replacement run before claiming integration success.
