@@ -21,7 +21,8 @@ jobs:
           python-version: '3.11'
       - run: pip install -c constraints-windows.txt numpy Cython setuptools wheel
       - run: pip install -c constraints-windows.txt torch torchvision --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install --only-binary=:all: torch-scatter -f https://data.pyg.org/whl/torch-2.3.0+cpu.html
+      - run: |
+          pip install --only-binary=:all: torch-scatter -f https://data.pyg.org/whl/torch-2.3.0+cpu.html
       - run: pip install -c constraints-windows.txt --no-build-isolation -e .
       - run: |
           for strategy in random age structural_entropy community_coverage structural_coverage; do
