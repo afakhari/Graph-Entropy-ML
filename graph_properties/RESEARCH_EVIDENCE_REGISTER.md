@@ -120,3 +120,6 @@ Reviewed branch b5f4c6d8726105438466cedcb320df532923e4c7, current protocols, evi
 
 ## E23 — Scope decision (not an experiment)
 Grade-first course deliverable, not novel research publication. Existing local evidence retained; published benchmark results may complement it with source and protocol identification. New training limited to actual assignment gaps. See updated COMPLETION_ROADMAP.md; no experiments, code changes or CI in this decision step.
+
+## E24 — Operational planning (not an experiment)
+Prioritized maximum reuse and minimal new computation; see controlling E24 execution order in COMPLETION_ROADMAP.md. No new empirical results or external-source verification claimed in this step.
