@@ -11,7 +11,7 @@ if /i "%~1"=="full" (
   set "SEEDS=42 43 44"
   set "STEPS=20"
 )
-for /f %%T in ('.venv\Scripts\python.exe -c "import datetime; print(datetime.datetime.now().strftime('%%Y%%m%%d_%%H%%M%%S'))"') do set "STAMP=%%T"
+for /f %%T in ('.venv\Scripts\python.exe -c "import datetime; print(datetime.datetime.now().isoformat(timespec='microseconds').replace(':','-'))"') do set "STAMP=%%T"
 if not defined STAMP exit /b 1
 set "OUT=results_entropy/%STAMP%"
 .venv\Scripts\python.exe test_entropy_scores.py
