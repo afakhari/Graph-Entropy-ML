@@ -80,3 +80,6 @@ Maintain graph_properties/RESEARCH_EVIDENCE_REGISTER.md after each research sess
 
 ## Evidence preservation
 All five original archives CRC checked; backup with SHA256 manifest delivered to user. See RESEARCH_EVIDENCE_REGISTER.md for recovered local entropy and smoke AULC metrics. Benchmark 51924257240 still training seed42, no artifacts at check. No new CI initiated. Next prepare local continuation and verify bibliography; preserve final benchmark artifacts when available.
+
+## Local matched runner
+Added run_matched_local.py commit 71584062cc473641ae6207d661135565c843058b, mirrors matched CI protocol, supports --dry-run, --seeds, --methods, --out, verifies completed metric file SHA256 and 21 steps for accuracy/macro F1, refuses unverified partial directories. Static review only; Windows runtime and actual training not yet tested. Resume at completed-run granularity, not within training. Do not duplicate active CI runs; inspect existing artifacts first. No new CI dispatched.
