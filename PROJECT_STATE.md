@@ -136,3 +136,6 @@ Extracted all 819 macro_f1/test observations (39 runs × 21 steps) directly from
 
 ## E18 — Deliverable consolidation
 Version 2 Word/PDF (6 pages) and PowerPoint (13 slides) include learning curves. Prepared defense_notes.md aligned to actual slide order, suggested 12–15 minutes, technical Q&A, and graph_submission_review.zip containing v2 documents, defense notes, learning curve CSV/PNGs and complete evidence archive. ZIP CRC verified. Delivered to user; binaries not committed. No new experiments or CI. Remaining: comprehensive literature and experiment appendix, final visual QA, instructor confirmation of 100k and property-prediction GNN requirements. Do not claim final submission readiness.
+
+## E19 — Persian research appendix
+Added graph_properties/RESEARCH_APPENDIX_FA.md with E01–E18 chronology, full E10 family MAE table, provenance, rejected alternatives and local reproduction commands. Derived from registered evidence, not new raw audit. No CI or training. Bibliography and instructor requirements remain open.
