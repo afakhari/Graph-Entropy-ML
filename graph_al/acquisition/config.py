@@ -33,6 +33,7 @@ class AcquireByPredictionAttributeConfig(AcquisitionStrategyByAttributeConfig):
     type_: AcquisitionStrategyType = AcquisitionStrategyType.BY_PREDICTION_ATTRIBUTE
     attribute: PredictionAttribute = MISSING
     propagated: bool = MISSING
+    local_entropy_weight: float | None = None
     
 @dataclass
 class AcquireByLogitEnergyConfig(AcquireByPredictionAttributeConfig):
