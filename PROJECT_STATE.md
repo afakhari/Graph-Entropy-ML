@@ -74,3 +74,6 @@ Benchmark run 51923850088 seed42 failed before training with HTTP 503 Backend.ma
 
 ## Local-first compute policy (user requirement)
 Conserve GitHub Actions quota. All five research workflows are manual-only. Do not dispatch CI or rerun jobs without explicit user approval; prefer existing artifacts, local lightweight checks and Windows CPU execution by the user. Provide exact local commands and preserve results/resume where practical. Existing runs are not automatically cancelled by workflow edits. Keep main unchanged.
+
+## Mandatory research documentation and presentation
+Maintain graph_properties/RESEARCH_EVIDENCE_REGISTER.md after each research session. Record all experiments, literature investigated, negative results, rejected alternatives, provenance and decisions. Verify original bibliographic sources before submission. Final Persian report and presentation must include this evidence, with full tables and literature in appendices as needed. Preserve raw artifacts before expiry. No CI triggered intentionally for documentation.
