@@ -38,4 +38,5 @@ class OracleAcquisitionUncertaintyType(StrEnum):
 class DataAttribute(StrEnum):
     IN_DEGREE = 'in_degree'
     OUT_DEGREE = 'out_degree'
+    ENTROPY_VARIATION = 'entropy_variation'
     APPR = 'appr'
