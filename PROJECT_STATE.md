@@ -55,3 +55,6 @@ benchmark.py now persists graph6, seed, original_n (65278ef7c60dee316e8680231fc1
 
 ## Verified 1000-graph pilot
 Run 51922341129 and property validation 51922341077 succeeded. Artifact 17902056381 downloaded; CRC and SHA256 93f1a0d4819e11e5b3e8482ba82b7a729123f459c3b7728fccd66f379ebdc425 verified. graphs.csv 1000x15, prediction.csv 24 rows. Family counts 167,167,167,167,166,166. Exact graph6 duplicates zero (not isomorphism proof). Retained n 5–100, mean 62.508; original n 30–100. Mean family-held-out MAE diameter 2.836761 base vs 2.718919 entropy; spectral 1.583447 vs 1.634350. Pilot only. Next preserve artifact and extend to 10k using same rows; add size holdout and timing before 100k. No full corpus yet.
+
+## Additional actual pilot evaluation
+See graph_properties/PILOT_EVALUATION.md. Existing 1000 graph artifact read directly, fixed 800/200 split and size holdout executed locally, learning curve fixed test, classical two-sweep MAE .165 vs RF entropy 1.155904. Entropy helps diameter fixed split but worsens size holdout. ECHO loader normalization verified; dataset license remains unresolved. No new graphs. Next prioritize reproducible evaluation and matched node acquisition; scale data only with justified need and frozen independent test.
