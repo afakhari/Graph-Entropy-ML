@@ -77,3 +77,6 @@ Conserve GitHub Actions quota. All five research workflows are manual-only. Do n
 
 ## Mandatory research documentation and presentation
 Maintain graph_properties/RESEARCH_EVIDENCE_REGISTER.md after each research session. Record all experiments, literature investigated, negative results, rejected alternatives, provenance and decisions. Verify original bibliographic sources before submission. Final Persian report and presentation must include this evidence, with full tables and literature in appendices as needed. Preserve raw artifacts before expiry. No CI triggered intentionally for documentation.
+
+## Evidence preservation
+All five original archives CRC checked; backup with SHA256 manifest delivered to user. See RESEARCH_EVIDENCE_REGISTER.md for recovered local entropy and smoke AULC metrics. Benchmark 51924257240 still training seed42, no artifacts at check. No new CI initiated. Next prepare local continuation and verify bibliography; preserve final benchmark artifacts when available.
