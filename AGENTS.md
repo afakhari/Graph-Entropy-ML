@@ -1,0 +1,20 @@
+# Project continuity instructions
+
+Read this file and graph_properties/REPRODUCTION_FIRST.md and graph_properties/RESEARCH_PROTOCOL.md before changing code. Inspect current branch, commits, CI and existing outputs; chat history is not authoritative.
+
+## User goals (Persian)
+- پیش‌بینی برخی خواص گراف با ماشین لرنینگ
+- استفاده از آنتروپی گراف جهت انتخاب رأس‌های مناسب برای برچسب‌گذاری
+University deliverable, defensible results, minimum effort and trial-and-error, maximum reuse of successful documented research. CPU Windows laptop; university compute is out of scope for now. Approximately 100k graphs is a target to clarify against instructor requirements; do not silently replace required generation with collection.
+
+## Working rules
+- Preserve main and existing results; work on research/graph-properties until reviewed.
+- Search literature and existing code before implementing. Prefer ready datasets, published settings, existing AGE and UQ framework. Reuse licensed code with notices; no direct copying of unlicensed repositories.
+- Published results, reproduced results and original experiments must be clearly separated. Never invent outcomes or suppress negative results. No test-label leakage or test-set tuning.
+- Do not add architectures, broad hyperparameter searches, GPU requirements, UI or unrelated infrastructure without demonstrated need.
+- Density is exact from n,m; do not present trivial leakage as ML success. Specify spectral target and disconnected graph handling.
+- Before rerunning, inspect available outputs. Verify changes with minimal tests. Report blockers and actual execution status.
+- At the end of each work session update PROJECT_STATE.md with verified commits, tests, outputs, decisions and next action. Never claim completion solely because code exists.
+
+## Continuation
+Read PROJECT_STATE.md, then verify its claims against current repository and CI. If stale, update it. Continue the highest-priority unresolved task, not a new parallel project.
