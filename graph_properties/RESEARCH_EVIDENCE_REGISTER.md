@@ -117,3 +117,6 @@ Normalized MAE gains vs baseline 7.39%,7.00%,9.25%,5.81%. R2 not uniformly impro
 
 ## E22 — Foundation status and completion criteria
 Reviewed branch b5f4c6d8726105438466cedcb320df532923e4c7, current protocols, evidence register, benchmark/runner and vendored ECHO example. See graph_properties/COMPLETION_ROADMAP.md for authoritative next-action sequence (P0 hardening, P1 independent RF, P2 direct topology/degree coverage diagnostic, P3 CPU graph-level GNN, P4 release audit). 100k conditional; graph-level GNN recommended but instructor mandate unconfirmed. Existing ECHO example requires adaptation for metrics, scaling and loss; no graph-level GNN execution claimed. No new experiment, CI, report or slides. Earlier roadmap/status entries are historical; preserve evidence.
+
+## E23 — Scope decision (not an experiment)
+Grade-first course deliverable, not novel research publication. Existing local evidence retained; published benchmark results may complement it with source and protocol identification. New training limited to actual assignment gaps. See updated COMPLETION_ROADMAP.md; no experiments, code changes or CI in this decision step.
