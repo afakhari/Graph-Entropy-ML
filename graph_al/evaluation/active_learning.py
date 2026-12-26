@@ -89,6 +89,10 @@ def aggregate_results(results: List[Results]) -> Dict[MetricTemplate | str, Any]
         [result.acquired_class_distribution.cpu() for result in rs.results]
         for rs in results
         ]}
+    output |= {str(MetricTemplate(name=MetricName.ACQUIRED_CLASS_DISTRIBUTION_ENTROPY)): [
+        [result.acquired_class_distribution_entropy for result in rs.results] for rs in results]}
+    output |= {str(MetricTemplate(name=MetricName.NUM_ACQUIRED)): [
+        [result.num_acquired for result in rs.results] for rs in results]}
     output |= {'acquisition_step' : [
         [result.acquisition_step for result in rs.results]
         for rs in results
