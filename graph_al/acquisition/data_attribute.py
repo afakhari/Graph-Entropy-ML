@@ -21,6 +21,10 @@ class AcquisitionStrategyByDataAttribute(AcquisitionStrategyByAttribute):
     def __init__(self, config: AcquisitionStrategyByDataAttributeConfig):
         super().__init__(config)
         self.attribute = config.attribute
+        self._structural_cache = None
+
+    def reset(self):
+        self._structural_cache = None
      
     @jaxtyped(typechecker=typechecked)
     def get_attribute(self, prediction: Prediction | None, model: BaseModel, dataset: Dataset, generator: torch.Generator,
@@ -29,12 +33,19 @@ class AcquisitionStrategyByDataAttribute(AcquisitionStrategyByAttribute):
             case DataAttribute.STRUCTURAL_ENTROPY:
                 import networkx as nx
                 from graph_properties.node_selection import node_scores
+                edges = dataset.data.edge_index
+                key = (dataset.num_nodes, edges._version)
+                cached = self._structural_cache
+                if cached is not None and cached[0] is edges and cached[1] == key:
+                    return cached[2].to(dataset.data.mask_train_pool.device)
                 g = nx.Graph()
                 g.add_nodes_from(range(dataset.num_nodes))
                 g.add_edges_from(dataset.data.edge_index.detach().cpu().t().tolist())
                 g.remove_edges_from(list(nx.selfloop_edges(g)))
                 scores = node_scores(g)
-                return torch.tensor([scores[v] for v in range(dataset.num_nodes)], dtype=torch.float64, device=dataset.data.mask_train_pool.device)
+                values = torch.tensor([scores[v] for v in range(dataset.num_nodes)], dtype=torch.float64)
+                self._structural_cache = (edges, key, values)
+                return values.to(dataset.data.mask_train_pool.device)
             case DataAttribute.ENTROPY_VARIATION:
                 from graph_al.acquisition.entropy_scores import entropy_variation_scores
                 return entropy_variation_scores(dataset.data.edge_index, dataset.num_nodes).to(dataset.data.mask_train_pool.device)
