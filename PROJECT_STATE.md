@@ -46,3 +46,6 @@ Added test_export_results.py (96f87956e5887bf6b78a5abc9e7a7fb3845e748a) using de
 
 ## Checkpoint recovery
 main.py saves final model state and four masks per split/init. Added recover_final_metrics.py (9745b5b93fdf6e7eeba598c530583221d62459ec), CPU inference only, strict weights and mask checks, accuracy agreement against original saved metrics before reporting macro F1. Draft not runtime verified; original resolved config, identical dataset/preprocessing and trusted checkpoints required. No historical full curve recovery from final checkpoints. Export CI run 51921722129 was in progress when checked. Next verify CI and recovery on one original checkpoint before batch use; do not train again merely to recover final metrics.
+
+## Dataset decision (supersedes earlier SMOL investigation priority)
+See graph_properties/DATASET_DECISION.md. Primary 100k generated diverse graphs using existing generator; McKay CC BY 4.0 small graphs and ECHO external validation only. SMOL dropped as dependency. Next implement topology persistence and size holdouts, time 1k before scaling. Export CI 51921722129 and property CI 51921722059 both confirmed success. No full corpus yet.
