@@ -52,12 +52,15 @@ class BaseTrainer:
                                                         num_classes=batch.num_classes).item(),
                         MetricTemplate(name=MetricName.F1, dataset_split=split, propagated=propagated) : f1_score(
                             labels[mask], batch.y[mask], task='multiclass', 
-                                                        num_classes=batch.num_classes).item()
+                                                        num_classes=batch.num_classes, average='micro').item(),
+                        MetricTemplate(name=MetricName.MACRO_F1, dataset_split=split, propagated=propagated) : f1_score(
+                            labels[mask], batch.y[mask], task='multiclass', num_classes=batch.num_classes, average='macro').item()
                         }
                 else:
                     metrics |= {
                         MetricTemplate(name=MetricName.ACCURACY, dataset_split=split, propagated=propagated) : float('nan'),
                         MetricTemplate(name=MetricName.F1, dataset_split=split, propagated=propagated) : float('nan'),
+                        MetricTemplate(name=MetricName.MACRO_F1, dataset_split=split, propagated=propagated) : float('nan'),
                         }
         return metrics
 
