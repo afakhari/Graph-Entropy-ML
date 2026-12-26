@@ -25,9 +25,16 @@ class AcquisitionStrategyByPredictionAttribute(AcquisitionStrategyByAttribute):
         self.attribute = config.attribute
         self.higher_is_better = config.higher_is_better
         self.propagated = config.propagated
+        self.local_entropy_weight = config.local_entropy_weight
         
     @jaxtyped(typechecker=typechecked)
     def get_attribute(self, prediction: Prediction | None, model: BaseModel, dataset: Dataset, generator: Generator, model_config: ModelConfig) -> Shaped[Tensor, 'num_nodes']:
         if prediction is None:
             raise ValueError(f'Can not derive prediction attribute if no prediction is given')
-        return prediction.get_attribute(self.attribute, self.propagated)
+        values = prediction.get_attribute(self.attribute, self.propagated)
+        if self.local_entropy_weight is not None:
+            if self.attribute != PredictionAttribute.ENTROPY:
+                raise ValueError('Local entropy requires ENTROPY')
+            from graph_al.acquisition.entropy_scores import local_entropy_scores
+            values = local_entropy_scores(values, dataset.data.edge_index, self.local_entropy_weight)
+        return values
