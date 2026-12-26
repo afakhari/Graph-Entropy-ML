@@ -23,3 +23,13 @@ Definition of done: both original questions addressed with real experiments, pai
 
 ## Current concrete next action
 P0, then P1/P2. No new experiments or CI were executed in this roadmap review. The branch inspected was b5f4c6d8726105438466cedcb320df532923e4c7.
+
+## Grade-first scope revision (2026-12-26, supersedes mandatory interpretation of P0–P4)
+User clarifies the objective is a good course grade, not pushing research frontiers. Retain the preceding technical roadmap as optional research extensions, not compulsory completion gates.
+- Both assigned topics already have actual trained models and evaluated outputs: RF for graph-level properties and GCN for active node labeling. Do not repeat E08/E13 or E21 to increase experiment counts.
+- Immediate work: check the smallest high-impact reproducibility fixes, establish a simple local entry point and preserve evidence. Review published GNN graph-property results and entropy selection experiments; reuse their quantitative findings with correct dataset/protocol and source, not as our own execution. No new method invention required.
+- Graph-level GNN: if useful for assignment coverage, adapt the existing MIT ECHO model to our graph6 data, start with one small CPU run and real outputs, compare against RF on matching held-out IDs. A full multi-seed ablation is not required by default. Published ECHO results may supplement the demonstration. If the assignment only requires ML and not graph-level GNN, existing RF already addresses that axis.
+- Independent RF confirmation: optional short frozen test only if needed to substantiate normalized-feature generalization; otherwise describe E21 as exploratory. Do not add a new corpus merely for research novelty.
+- Degree+coverage: optional diagnostic, not mandatory six extra GCN runs. Existing degree comparison, coverage ablation and E20 score analysis are sufficient for a qualified course-level discussion; directly analyze cached citation graph scores if accessible without training.
+- 100k: generate only if explicitly required; otherwise existing 10k corpus remains sufficient for the current empirical demonstration, with scope clearly stated. No GPU, full SES/SEP reproduction, broad HPO or more datasets by default.
+- Completion criterion: demonstrable working code for both assigned topics, actual existing results and appropriate published comparisons, minimal reproducibility checks, clean source/provenance and clear limitations. Preserve negative results and avoid invented or misattributed runs. Presentation remains deferred.
