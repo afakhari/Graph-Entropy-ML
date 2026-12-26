@@ -61,3 +61,6 @@ See graph_properties/PILOT_EVALUATION.md. Existing 1000 graph artifact read dire
 
 ## Coverage acquisition integration
 Added COMMUNITY_COVERAGE and STRUCTURAL_COVERAGE enum (d3c15f0f6bde588a03b721531f09a354bb6c2ef9), integrated acquire_one with cached modularity partition and entropy scores (80e9be89711c925aee12d7feaf7c463025c55770), Hydra configs df1542f75dd945820c02f892a006071dcd77cb61 and 87f3d9072a429031ffd2a5e19636347bf3b883ea. Coverage prioritizes minimum count of already labeled nodes among communities with eligible candidates, random tie within eligible nodes for coverage-only, max structural entropy for combined. Reject balanced oracle mode. No unknown labels used by these strategies. Static implementation only; next test actual Hydra/GCN integration, including mask device and generator compatibility, then matched Random/AGE/structural/coverage/combined. Not SES or GraphPart reproduction. No new training or performance claims.
+
+## CPU integration smoke
+Workflow .github/workflows/acquisition-smoke.yml commit 11009ada9714488fd7140c0b2d4f67cc2c7b4531 uses existing pinned dependencies, CPU Cora-ML, seed42, 1 split/init, 5 epochs and 2 acquisitions for Random, AGE, structural entropy, coverage, combined. Exports artifacts. Smoke only, not performance evidence. Check actual run and fix failures before full matched experiment.
