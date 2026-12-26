@@ -1,8 +1,5 @@
 name: Dataset pilot
 on:
-  push:
-    branches: ['research/graph-properties']
-    paths: ['.github/workflows/dataset-pilot.yml']
   workflow_dispatch:
 jobs:
   pilot:
