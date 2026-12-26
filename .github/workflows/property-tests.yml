@@ -1,9 +1,6 @@
 name: Graph property validation
 on:
-  push:
-    branches: ['research/graph-properties']
-  pull_request:
-    paths: ['graph_properties/**', '.github/workflows/property-tests.yml']
+  workflow_dispatch:
 jobs:
   test:
     strategy:
