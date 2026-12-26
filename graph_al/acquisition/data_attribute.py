@@ -26,6 +26,9 @@ class AcquisitionStrategyByDataAttribute(AcquisitionStrategyByAttribute):
     def get_attribute(self, prediction: Prediction | None, model: BaseModel, dataset: Dataset, generator: torch.Generator,
             model_config: ModelConfig) -> Shaped[Tensor, 'num_nodes']:
         match self.attribute:
+            case DataAttribute.ENTROPY_VARIATION:
+                from graph_al.acquisition.entropy_scores import entropy_variation_scores
+                return entropy_variation_scores(dataset.data.edge_index, dataset.num_nodes).to(dataset.data.mask_train_pool.device)
             case DataAttribute.IN_DEGREE:
                 return dataset.node_degrees_in.to(dataset.data.mask_train_pool.device)
             case DataAttribute.OUT_DEGREE:
