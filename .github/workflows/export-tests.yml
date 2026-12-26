@@ -1,8 +1,5 @@
 name: Result export validation
 on:
-  push:
-    branches: ['research/graph-properties']
-    paths: ['export_results.py', 'test_export_results.py', '.github/workflows/export-tests.yml']
   workflow_dispatch:
 jobs:
   export:
