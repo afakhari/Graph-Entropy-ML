@@ -157,3 +157,6 @@ Reviewed branch b5f4c6d8726105438466cedcb320df532923e4c7, current protocols, evi
 
 ## E23 — Grade-first scope decision
 User clarified the course grade is the goal, not research novelty. Updated AGENTS.md and COMPLETION_ROADMAP.md: existing 39 matched GCN runs, 10k corpus and E21 are default evidence; P1 independent RF test, degree+coverage extra training and full multi-seed graph-level GNN are conditional rather than compulsory. Prefer licensed reuse, published comparisons (identified as published) and smallest practical demonstration, particularly an ECHO-based graph-level GNN if it fills assignment scope. 100k remains conditional on instructor. No new experiments or CI; no slides. Next: minimal reproducibility fixes and determine whether a compact graph-level GNN demo adds meaningful assignment coverage.
+
+## E24 — Lean execution order
+Controlling grade-first plan appended to COMPLETION_ROADMAP.md: evidence reuse, targeted runtime hardening, compact ECHO-based graph-level GNN if feasible, no new active-learning training by default, freeze runnable release. 100k and fresh RF confirmation only if required. No training or CI in this planning step; no PowerPoint.
