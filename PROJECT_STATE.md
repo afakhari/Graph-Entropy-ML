@@ -49,3 +49,6 @@ main.py saves final model state and four masks per split/init. Added recover_fin
 
 ## Dataset decision (supersedes earlier SMOL investigation priority)
 See graph_properties/DATASET_DECISION.md. Primary 100k generated diverse graphs using existing generator; McKay CC BY 4.0 small graphs and ECHO external validation only. SMOL dropped as dependency. Next implement topology persistence and size holdouts, time 1k before scaling. Export CI 51921722129 and property CI 51921722059 both confirmed success. No full corpus yet.
+
+## Dataset implementation
+benchmark.py now persists graph6, seed, original_n (65278ef7c60dee316e8680231fc14bc6b3a1f4af), resumes CSV by ID and seed and prints generation timing (5837488a1091a995b910b8b460dd2e6ba326c0f3). Dataset pilot workflow (2370cf18728e5d8b4aab10e6f587b9ff8c567506) runs 120 then resumes to 1000, validates topology/count/finite targets and reports exact graph6 duplicates. Pending CI outcome. Exact graph6 equality is not isomorphism detection. Still need generation parameter persistence, robust partial-write handling, duplicate-group split and size holdouts before final corpus. No 100k generation claimed.
