@@ -1,0 +1,6 @@
+defaults:
+  - base_data_attribute
+
+attribute: ENTROPY_VARIATION
+higher_is_better: true
+name: graph_entropy_variation
