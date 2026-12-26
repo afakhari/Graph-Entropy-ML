@@ -1,0 +1,7 @@
+defaults:
+  - base_data_attribute
+
+attribute: STRUCTURAL_COVERAGE
+higher_is_better: true
+balanced: false
+name: structural_coverage
