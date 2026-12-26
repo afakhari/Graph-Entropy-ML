@@ -34,3 +34,6 @@ No verified SMOL bulk download, no ECHO run, no verified integrated structural a
 
 ## Latest recovery
 CI Ubuntu artifact and original user ZIP recovered and inspected; see graph_properties/EXISTING_RESULTS.md. AGE source inspected; next verify metric implementation and single-query integration, then SMOL bulk availability. No new training. Preserve existing results.
+
+## Metric and data-source audit
+Trainer base.py previously omitted average in torchmetrics f1_score (default micro). Commits 4ccb60f8520146e223b20c8ae47fab7a9de66b31 and 3893982ada941b1da766adba99daf7d110de40df retain legacy f1 explicitly micro and add macro_f1 separately. Integration/export not yet tested. SMOL api/main.py exposes /search (limit 1000, offset) and /search/export (limit 10000, offset fixed zero); scripts/export_to_sqlite.py requires source PostgreSQL access. No public bulk snapshot or data redistribution license verified. Do not scrape 100k records without permission. Next inspect export pipeline and validate macro F1 and AGE/structural acquisition on CPU, then choose data source. No new training performed.
