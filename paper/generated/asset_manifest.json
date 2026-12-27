@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "citeseer_per_seed.csv": "18285679fd12c7b493a4b21fbd8637f916c0a05a289d62ab3fb7dda550700c34",
+    "classical_comparison.csv": "b29cb37deb21b40e07e66b9c8f0abbdba4b32a4dc4dce1b7f94eef55cbbf5ddc",
+    "entropy_feature_ablation.csv": "d8dcbea230153d4c617179f8be49de9345de5663ef7ac13f13520977c9d08660",
+    "entropy_reference_audit.csv": "61b23ef2c9429ab2bfe7b006b289ecd1eac9dd01d17392662d4c35ff444a4330",
+    "gnn_entropy_comparison.csv": "b46767f4cacb0caeb77982dd7405d65aff5c40234406ff8b54de5ec7c26437c3",
+    "learning_curves.csv": "3f1706a0881a23e155a71ae1c0a7f5dfb2efc5838c968ae1be385007d84ec9c7",
+    "matched_per_seed.csv": "7108eb945490dbf4849dad46c46393eef1e037f1295050041c5a68651c87c999",
+    "property_10000_validation.csv": "a4b125c177056045e95b195300c548315e3f1706076ec7290d5e434455c89216"
+  },
+  "rows": {
+    "rf": 20,
+    "gnn": 14,
+    "active_seed_metrics": 78,
+    "curve_summary": 273
+  },
+  "note": "Derived assets; exact source CSVs retained. No training."
+}
