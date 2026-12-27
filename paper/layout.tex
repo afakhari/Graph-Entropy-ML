@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{graphicx,booktabs,tabularx,xcolor,caption,enumitem}
 \usepackage{titlesec,fancyhdr}
+\usepackage{float,placeins,needspace}
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.18}
 \definecolor{Navy}{HTML}{183249}
@@ -21,6 +22,7 @@
 \setlength{\parskip}{5pt plus 1pt}
 \linespread{1.07}
 \setlist{nosep,leftmargin=*}
+\newcommand{\sectionspace}{\Needspace{5\baselineskip}}
 \titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{.65em}{}[\vspace{2pt}{\color{Rule}\titlerule}]
 \titleformat{\subsection}{\normalsize\bfseries\color{Navy}}{\thesubsection}{.6em}{}
 \titlespacing*{\section}{0pt}{15pt}{7pt}

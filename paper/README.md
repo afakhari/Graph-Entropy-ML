@@ -1,16 +1,15 @@
-# English LaTeX article preparation
-The manuscript has not been written yet. `main.tex` is a section skeleton; `preview.tex` is a separate layout proof using actual results. `metadata.tex` contains the official title and unfilled author/course fields. `WRITING_PLAN.md` and `SOURCE_LEDGER.md` define the scope, references and evidence mapping. No university template was supplied; the chosen design is an A4 single-column course research article, not an official JMLR/IEEE submission template.
+# Graph entropy — English research article
 
-## Build locally
-From this directory, Python 3.10+ standard library only for generating assets. Install TeX Live or MiKTeX with LuaLaTeX, latexmk, Biber, Libertinus, PGFPlots, and standard packages if not already available.
+**Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection Using Machine Learning and Graph Neural Networks**
 
-    python prepare_assets.py
-    latexmk -lualatex -interaction=nonstopmode -halt-on-error preview.tex
+Amirali Fakhari — Iran University of Science and Technology. Instructor: Dr. Alaeian.
 
-The preview was compiled with TeX Live 2025/dev and Biber 2.20. No network, model training, shell escape or CI required. To begin writing, replace `sections/outline.tex` with full sections; compile `main.tex` using the same command. Do not submit the preview or skeleton.
+## Build and edit
+- `main.tex` is the article entry point; `sections/manuscript.tex` contains the complete manuscript.
+- `metadata.tex` records the supplied author details. `layout.tex` defines the article style.
+- `references.bib` contains the cited literature. `generated/` contains ready-to-use TeX tables and vector plots from audited CSVs in `data/`.
+- Compile locally: `latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex`.
+- On Overleaf, upload the source ZIP, select `main.tex` as the main document and LuaLaTeX as compiler. No Python execution is needed. The article was compiled locally with LuaLaTeX and Biber; Overleaf was not tested.
+- Optional regeneration: `python prepare_assets.py`. The script reads only the archived CSVs and does not train models.
 
-## Overleaf (optional)
-Upload the standalone article preparation ZIP, select LuaLaTeX as compiler and preview.tex as main document to inspect the design. Select main.tex when drafting. Generated TeX plots/tables are included in the ZIP; no Python execution in Overleaf required. This is not a tested Overleaf session; local compilation was tested. Do not purchase integration solely for this purpose. Git remains authoritative for manuscript and evidence.
-
-## Data and assets
-`data/` contains exact copies of selected archived CSVs, with SHA256 in generated/asset_manifest.json. `prepare_assets.py` recomputes 6 tables and 5 PGFPlots figures. It uses no random data and no manual numeric re-entry; full tables in repository research_evidence/full_tables remain authoritative. Corpus, raw model weights, seed traces and audits remain in research_evidence/raw and full_tables; they need not be uploaded to Overleaf. Curves use the four common methods for readability; all methods in tables. The article must cover the other historical analyses (E06, E10, E20, etc.) from the evidence register/appendix, not treat this proof as the complete manuscript.
+The preview document is a historical layout specimen, not the manuscript. Full experimental evidence remains in the research branch of the project GitHub repository, including `research_evidence/raw` and `full_tables`. The paper uses the verified existing experiments. `WRITING_PLAN.md`, `SOURCE_LEDGER.md` and `APPENDIX_EVIDENCE.md` are internal preparation documents and are not part of the compiled paper.
