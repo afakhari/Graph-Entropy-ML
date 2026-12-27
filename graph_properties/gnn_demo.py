@@ -6,6 +6,7 @@ import copy
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 import networkx as nx
@@ -18,6 +19,14 @@ from graph_properties.dataset_io import load_dataset
 
 TARGETS = ('diameter', 'spectral_radius')
 BASE = ('n', 'm', 'degree_std', 'degree_max', 'clustering')
+
+
+def normalized_entropy(row):
+    """E21 fixed-partition features; independent of targets."""
+    h1, h2 = row['h1'], row['h2']
+    logn = math.log2(row['n'])
+    return (h1/logn if logn else 0., h2/logn if logn else 0.,
+            (h1-h2)/h1 if h1 else 0.)
 
 
 def split_rows(rows, limit):
@@ -43,6 +52,7 @@ def main():
     p.add_argument('--limit', type=int, default=600, help='0 uses all rows')
     p.add_argument('--epochs', type=int, default=15)
     p.add_argument('--prepare-only', action='store_true')
+    p.add_argument('--entropy-reference', type=Path, help='Completed plain GCN directory; enforce matching split and budget, then add normalized entropy at readout')
     a = p.parse_args()
     if a.limit < 0 or a.epochs < 1:
         p.error('invalid limit or epochs')
@@ -55,13 +65,32 @@ def main():
         from torch_geometric.loader import DataLoader
         from third_party.echo.PyG_implementation.echo_benchmark_example import GCN
     rows, graphs, splits = split_rows(load_dataset(a.input), a.limit)
-    a.out.mkdir(parents=True, exist_ok=False)
     settings = dict(input_sha256=hashlib.sha256(a.input.read_bytes()).hexdigest(), seed=42,
                     limit=a.limit, epochs=a.epochs, networkx=nx.__version__, sklearn=sklearn.__version__,
                     numpy=np.__version__, hidden=32, layers=3, batch_size=32, lr=.001,
                     node_inputs=['constant', 'degree/100'], status='prepared')
+    split_ids = {k: [rows[i]['id'] for i in v] for k, v in splits.items()}
+    if a.entropy_reference:
+        reference_file = a.entropy_reference / 'settings.json'
+        reference = json.loads(reference_file.read_text(encoding='utf-8'))
+        reference_splits = a.entropy_reference / 'splits.json'
+        if reference.get('status') != 'complete' or reference.get('graph_features'):
+            raise ValueError('reference must be a completed plain GCN run')
+        keys = ('input_sha256', 'seed', 'limit', 'epochs', 'networkx', 'sklearn', 'numpy',
+                'hidden', 'layers', 'batch_size', 'lr', 'node_inputs')
+        if any(reference.get(k) != settings[k] for k in keys):
+            raise ValueError('reference input, configuration or package version differs')
+        if json.loads(reference_splits.read_text(encoding='utf-8')) != split_ids:
+            raise ValueError('reference split IDs differ')
+        if not a.prepare_only and (reference.get('torch') != torch.__version__ or
+                                   reference.get('pyg') != torch_geometric.__version__):
+            raise ValueError('reference torch/PyG version differs')
+        settings.update(graph_features=['h1/log2(n)', 'h2/log2(n)', '(h1-h2)/h1'],
+                        reference_settings_sha256=hashlib.sha256(reference_file.read_bytes()).hexdigest(),
+                        reference_splits_sha256=hashlib.sha256(reference_splits.read_bytes()).hexdigest())
+    a.out.mkdir(parents=True, exist_ok=False)
     (a.out / 'settings.json').write_text(json.dumps(settings, indent=2), encoding='utf-8')
-    (a.out / 'splits.json').write_text(json.dumps({k: [rows[i]['id'] for i in v] for k, v in splits.items()}, indent=2), encoding='utf-8')
+    (a.out / 'splits.json').write_text(json.dumps(split_ids, indent=2), encoding='utf-8')
     print({k: len(v) for k, v in splits.items()}, flush=True)
     if a.prepare_only:
         return
@@ -71,15 +100,50 @@ def main():
     tr, va, te = (splits[k] for k in ('train', 'val', 'test'))
     mu, sd = y[tr].mean(axis=0), y[tr].std(axis=0)
     sd = np.where(sd > 0, sd, 1.)
+    if a.entropy_reference:
+        features = np.array([normalized_entropy(r) for r in rows], dtype=np.float64)
+        z_mu = features[tr].mean(axis=0)
+        z_sd = features[tr].std(axis=0)
+        z_sd = np.where(z_sd > 1e-12, z_sd, 1.)
+        features = (features-z_mu)/z_sd
+        settings.update(graph_feature_mean=z_mu.tolist(), graph_feature_std=z_sd.tolist())
     items = []
     for i, g in enumerate(graphs):
         edges = [(u, v) for u, v in g.edges()] + [(v, u) for u, v in g.edges()]
         edge_index = torch.tensor(edges, dtype=torch.long).reshape(-1, 2).t().contiguous()
         x = torch.tensor([[1., g.degree(v)/100.] for v in range(len(g))], dtype=torch.float32)
-        items.append(Data(x=x, edge_index=edge_index, y=torch.tensor((y[i]-mu)/sd, dtype=torch.float32).reshape(1, 2)))
+        item = Data(x=x, edge_index=edge_index, y=torch.tensor((y[i]-mu)/sd, dtype=torch.float32).reshape(1, 2))
+        if a.entropy_reference:
+            item.graph_entropy = torch.tensor(features[i], dtype=torch.float32).reshape(1, 3)
+        items.append(item)
     loaders = {k: DataLoader([items[i] for i in v], batch_size=32, shuffle=k=='train',
                              generator=torch.Generator().manual_seed(42)) for k, v in splits.items()}
-    model = GCN(input_dim=2, hidden_dim=32, output_dim=2, num_layers=3, node_level_task=False)
+    if a.entropy_reference:
+        from torch_geometric.nn import global_add_pool, global_max_pool, global_mean_pool
+
+        class EntropyReadoutGCN(GCN):
+            """Reuse ECHO encoder/convs/pooling; append three graph-level inputs."""
+            def forward(self, data):
+                h = self.encoder(data.x)
+                for conv in self.convs:
+                    h = conv(h, data.edge_index)
+                h = torch.cat([global_add_pool(h, data.batch),
+                               global_max_pool(h, data.batch),
+                               global_mean_pool(h, data.batch),
+                               data.graph_entropy], dim=1)
+                return self.readout(h)
+
+        model = EntropyReadoutGCN(input_dim=2, hidden_dim=32, output_dim=2, num_layers=3, node_level_task=False)
+        old = model.readout[0]
+        extended = torch.nn.Linear(old.in_features + 3, old.out_features)
+        # Shared initial weights match the plain model; new columns start at zero.
+        with torch.no_grad():
+            extended.weight.zero_()
+            extended.weight[:, :old.in_features].copy_(old.weight)
+            extended.bias.copy_(old.bias)
+        model.readout[0] = extended
+    else:
+        model = GCN(input_dim=2, hidden_dim=32, output_dim=2, num_layers=3, node_level_task=False)
     optimizer = torch.optim.Adam(model.parameters(), lr=.001)
 
     @torch.no_grad()
@@ -115,7 +179,8 @@ def main():
     rf_pred = rf.predict(x[te])
     rf_seconds = time.perf_counter()-start
     results = []
-    for name, pred, seconds in [('echo_gcn', gnn_pred, gnn_seconds), ('rf_multioutput', rf_pred, rf_seconds)]:
+    model_name = 'echo_gcn_entropy' if a.entropy_reference else 'echo_gcn'
+    for name, pred, seconds in [(model_name, gnn_pred, gnn_seconds), ('rf_multioutput', rf_pred, rf_seconds)]:
         if not np.isfinite(pred).all():
             raise RuntimeError('nonfinite prediction')
         for j, target in enumerate(TARGETS):
