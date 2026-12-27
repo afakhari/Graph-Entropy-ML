@@ -1,0 +1,66 @@
+{
+  "research_evidence/raw/graph_evidence_complete.zip": {
+    "bytes": 49133577,
+    "sha256": "e419a99f470e2c80a87c124e89cc04591d1b6989763ccff97f5c8ae4a6d3ade5"
+  },
+  "research_evidence/raw/gnn_final_evidence.zip": {
+    "bytes": 85275,
+    "sha256": "dc2e1c6f77a4736f9379f6057d15fe01ef991d82c115b77f976bd8973eca3f9b"
+  },
+  "research_evidence/raw/property_results_10000.zip": {
+    "bytes": 2296970,
+    "sha256": "c223453eef167e5e2f33fc3d000c105dc151f7d08bb6296958643ac4db8d4c37"
+  },
+  "research_evidence/full_tables/matched_per_seed.csv": {
+    "bytes": 3226,
+    "sha256": "7108eb945490dbf4849dad46c46393eef1e037f1295050041c5a68651c87c999"
+  },
+  "research_evidence/full_tables/matched_summary.csv": {
+    "bytes": 1618,
+    "sha256": "b47b6ae0a999571eaea586c0a8fc7fe2ce96d1580703781c80e7b095f6a53b7d"
+  },
+  "research_evidence/full_tables/citeseer_per_seed.csv": {
+    "bytes": 2430,
+    "sha256": "18285679fd12c7b493a4b21fbd8637f916c0a05a289d62ab3fb7dda550700c34"
+  },
+  "research_evidence/full_tables/cora_mask_audit.csv": {
+    "bytes": 1147,
+    "sha256": "c4b76e5f34c71a237c70bdf3ec6171337cf0661523437691adda40b34c5a67ec"
+  },
+  "research_evidence/full_tables/citeseer_mask_audit.csv": {
+    "bytes": 804,
+    "sha256": "a384aedab6acfad1390e3863502d9d2b3dbbd323d724811a5a7db2225c12a5a1"
+  },
+  "research_evidence/full_tables/classical_comparison.csv": {
+    "bytes": 571,
+    "sha256": "b29cb37deb21b40e07e66b9c8f0abbdba4b32a4dc4dce1b7f94eef55cbbf5ddc"
+  },
+  "research_evidence/full_tables/property_10000_validation.csv": {
+    "bytes": 619,
+    "sha256": "a4b125c177056045e95b195300c548315e3f1706076ec7290d5e434455c89216"
+  },
+  "research_evidence/full_tables/entropy_reference_audit.csv": {
+    "bytes": 53409,
+    "sha256": "61b23ef2c9429ab2bfe7b006b289ecd1eac9dd01d17392662d4c35ff444a4330"
+  },
+  "research_evidence/full_tables/entropy_feature_ablation.csv": {
+    "bytes": 1503,
+    "sha256": "d8dcbea230153d4c617179f8be49de9345de5663ef7ac13f13520977c9d08660"
+  },
+  "research_evidence/full_tables/gnn_demo_family_audit.csv": {
+    "bytes": 723,
+    "sha256": "ffee34cb310e5b494217c11817dff2a8b4496464d9c05e68561dd9e96da13a81"
+  },
+  "research_evidence/full_tables/gnn_entropy_comparison.csv": {
+    "bytes": 2244,
+    "sha256": "b46767f4cacb0caeb77982dd7405d65aff5c40234406ff8b54de5ec7c26437c3"
+  },
+  "research_evidence/full_tables/learning_curves.csv": {
+    "bytes": 17751,
+    "sha256": "3f1706a0881a23e155a71ae1c0a7f5dfb2efc5838c968ae1be385007d84ec9c7"
+  },
+  "research_evidence/audit/audit_gnn_entropy.py": {
+    "bytes": 6490,
+    "sha256": "efb424273a287336f031ca4e4188317c2e95dc3b5aef4a176b94d067f40a8bb0"
+  }
+}
