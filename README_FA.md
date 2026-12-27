@@ -10,14 +10,14 @@
 - [تاریخچه کامل آزمایش‌ها و منابع](graph_properties/RESEARCH_EVIDENCE_REGISTER.md)
 - [وضعیت پروژه](PROJECT_STATE.md)
 
-برای مشاهده نتایج، آموزش مجدد لازم نیست. آرشیوهای خام باید از بسته github_evidence_upload.zip طبق manifest وارد و به Git ارسال شوند؛ تا تأیید انتقال، وجود آن‌ها در مخزن را قطعی فرض نکنید.
+برای مشاهده نتایج، آموزش مجدد لازم نیست. هر ۱۶ فایل شواهد، از جمله سه آرشیو خام، در کامیت 22cd33ff552799215c81e880460859cefc7bc1b9 در GitHub ثبت و با شناسه محتوای Git تأیید شده‌اند. برای کنترل فایل‌های دریافت‌شده دستور `.venv\Scripts\python.exe import_evidence.py` را اجرا کنید.
 
 ## اجرای سریع (در محیط موجود ویندوز)
 ```bat
 git pull
 .venv\Scripts\python.exe -m unittest graph_properties.test_foundation
 ```
-پس از ورود آرشیو داده به مخزن، برای آماده‌سازی یک کپی مستقل:
+برای آماده‌سازی یک کپی مستقل از آرشیو داده ثبت‌شده:
 ```bat
 .venv\Scripts\python.exe -m zipfile -e research_evidence\raw\property_results_10000.zip .
 ```
