@@ -1,0 +1,52 @@
+% Shared English article layout. Compile with LuaLaTeX and Biber.
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath}
+\usepackage{libertinus}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,xcolor,caption,enumitem}
+\usepackage{titlesec,fancyhdr}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{Navy}{HTML}{183249}
+\definecolor{Teal}{HTML}{167A80}
+\definecolor{Slate}{HTML}{697B8B}
+\definecolor{Rust}{HTML}{AD634D}
+\definecolor{Rule}{HTML}{DCE4E8}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=99,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Teal,urlcolor=Teal]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{1.07}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{.65em}{}[\vspace{2pt}{\color{Rule}\titlerule}]
+\titleformat{\subsection}{\normalsize\bfseries\color{Navy}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=Navy},skip=5pt,justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}Graph Entropy and Learning}
+\fancyhead[R]{\small\color{Slate}\DocumentStatus}
+\fancyfoot[R]{\small\color{Navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\AtBeginBibliography{\small}
+\setlength{\bibitemsep}{3pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\pgfplotsset{paperaxis/.style={axis line style={Slate},tick style={Slate},tick label style={font=\footnotesize},label style={font=\small},legend style={font=\footnotesize},grid=major,grid style={Rule},enlarge y limits={upper,value=.15}}}
+\newcommand{\paperheader}{%
+  \thispagestyle{empty}
+  {\small\sffamily\bfseries\color{Teal}\DocumentStatus\par}
+  \vspace{7pt}
+  {\fontsize{23}{28}\selectfont\bfseries\color{Navy}\PaperTitle\par}
+  \vspace{10pt}
+  {\large\AuthorName\par}
+  {\small\color{Slate}\Affiliation\par\CourseInfo\par}
+  \vspace{7pt}{\color{Teal}\hrule height 1.2pt}\vspace{8pt}
+}
+\newcommand{\assetnote}[1]{{\small\color{Slate}#1\par}}
+\newcommand{\resulttable}[1]{\begin{center}\small\input{generated/#1}\end{center}}

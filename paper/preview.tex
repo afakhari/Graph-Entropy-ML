@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DocumentStatus}{LAYOUT PREVIEW -- NOT THE MANUSCRIPT}
+\input{metadata}
+\input{layout}
+\hypersetup{pdftitle={Graph Entropy -- pre-writing layout preview}}
+\begin{document}
+\paperheader
+\section*{Design specimen}
+This pre-writing proof demonstrates the typography, equation treatment, and data-driven result components. It is not the final manuscript. Author and affiliation fields remain placeholders. The numbers below are drawn from archived experiments, not sample or simulated results.
+\begin{equation}\label{eq:entropy-preview}
+H_1(G)=-\sum_{v\in V}\frac{d_v}{\operatorname{vol}(G)}\log_2\frac{d_v}{\operatorname{vol}(G)}.
+\end{equation}
+\assetnote{Structural entropy notation follows the fixed-partition framework of \textcite{li2016structural}.}
+\subsection*{Random forest: feature ablation}
+\resulttable{rf_table.tex}
+\assetnote{E21. MAE in original units; gain relative to the baseline. WL-grouped and size-holdout splits. The complete comparison includes the individual entropy features.}
+\begin{center}\input{generated/rf_gain.tex}\end{center}
+\assetnote{Preview figure. Positive reduction denotes lower MAE with normalized features.}
+\clearpage
+\section*{Graph regression: matched models}
+\resulttable{gnn_table.tex}
+\assetnote{E26/E28. Same 384/96/120 train/validation/test graphs, one seed, 15 epochs. RF uses different inputs; no universal superiority claim.}
+\noindent\begin{minipage}[t]{.48\linewidth}\centering\textbf{Diameter}\par\input{generated/gnn_diameter.tex}\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\centering\textbf{Spectral radius}\par\input{generated/gnn_spectral.tex}\end{minipage}
+\assetnote{GCN+SE denotes the entropy-readout GCN. Axes are independent because the targets have different scales.}
+\subsection*{Family-level diagnostic}
+\resulttable{family_table.tex}
+\assetnote{Gain is relative to the plain GCN; negative values denote deterioration. Sample sizes are small.}
+\clearpage
+\section*{Active learning: Cora-ML}
+\begin{center}\input{generated/cora_curve.tex}\end{center}
+\assetnote{Means over three seeds, four common methods shown. Curves are exploratory; all compared methods are included in the table.}
+\resulttable{cora_table.tex}
+\assetnote{Final and normalized area under the learning curve (AULC), mean $\pm$ sample SD in percentage points.}
+\clearpage
+\section*{Active learning: CiteSeer}
+\begin{center}\input{generated/citeseer_curve.tex}\end{center}
+\resulttable{citeseer_table.tex}
+\assetnote{Matched initial labels and split per seed; 20 single-node acquisitions. Validation labels are an additional cost.}
+\clearpage
+\section*{Classical baselines}
+\resulttable{classical_table.tex}
+\assetnote{E12. Evaluation timings exclude feature extraction; training timings shown separately. No end-to-end speedup established.}
+\nocite{*}
+\printbibliography[title={Bibliography specimen}]
+\end{document}
