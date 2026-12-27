@@ -70,11 +70,14 @@ def main():
     cidx={(r['dataset'],r['strategy'],int(r['step'])):r for r in curves}
     assert len(cidx)==273
     for dataset,slug in [('Cora-ML','cora'),('CiteSeer','citeseer')]:
-        plot=[r'\begin{tikzpicture}',r'\begin{axis}[paperaxis,width=\linewidth,height=5.1cm,xlabel={Acquired nodes},ylabel={Macro-F1 (\%)},xmin=0,xmax=20,legend columns=2,legend style={at={(0.5,-0.28)},anchor=north,font=\footnotesize,draw=none}]']
+        plot=[r'\begin{tikzpicture}',r'\begin{axis}[paperaxis,width=\linewidth,height=5.1cm,xlabel={Acquired nodes},ylabel={Macro-F1 (\%)},xmin=0,xmax=20,ymin=20,ymax=90,enlarge y limits=false,legend columns=2,legend style={at={(0.5,-0.28)},anchor=north,font=\footnotesize,draw=none}]']
         for method,color in COLORS.items():
             xy=[(s,100*float(cidx[dataset,method,s]['mean'])) for s in range(21)]
             plot.append(r'\addplot[color='+color+',thick,mark=none'+(',dashed' if method=='structural_entropy' else '')+'] coordinates {'+coords(xy)+'};')
             plot.append(r'\addlegendentry{'+LABEL[method]+'}')
+            if method in ('random','structural_coverage'):
+                errors=' '.join(f"({step},{100*float(cidx[dataset,method,step]['mean']):.5f}) +- (0,{100*float(cidx[dataset,method,step]['std']):.5f})" for step in (0,5,10,15,20))
+                plot.append(r'\addplot[color='+color+r',only marks,mark=none,forget plot,error bars/.cd,y dir=both,y explicit] coordinates {'+errors+'};')
         plot.extend([r'\end{axis}',r'\end{tikzpicture}'])
         write(slug+'_curve.tex','\n'.join(plot)+'\n')
     write('rf_gain.tex',r'''\begin{tikzpicture}

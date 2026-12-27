@@ -1,12 +1,14 @@
 \begin{tikzpicture}
-\begin{axis}[paperaxis,width=\linewidth,height=5.1cm,xlabel={Acquired nodes},ylabel={Macro-F1 (\%)},xmin=0,xmax=20,legend columns=2,legend style={at={(0.5,-0.28)},anchor=north,font=\footnotesize,draw=none}]
+\begin{axis}[paperaxis,width=\linewidth,height=5.1cm,xlabel={Acquired nodes},ylabel={Macro-F1 (\%)},xmin=0,xmax=20,ymin=20,ymax=90,enlarge y limits=false,legend columns=2,legend style={at={(0.5,-0.28)},anchor=north,font=\footnotesize,draw=none}]
 \addplot[color=Navy,thick,mark=none] coordinates {(0,42.40615467) (1,41.89464450) (2,50.68964760) (3,47.63009051) (4,53.76072327) (5,54.52605883) (6,60.74035168) (7,52.72089442) (8,59.23889279) (9,58.89690717) (10,61.34750545) (11,63.20637266) (12,63.44056527) (13,64.35354352) (14,68.60488256) (15,73.56593410) (16,70.91211279) (17,69.84095573) (18,70.05548278) (19,69.38485901) (20,72.17914661)};
 \addlegendentry{Random}
+\addplot[color=Navy,only marks,mark=none,forget plot,error bars/.cd,y dir=both,y explicit] coordinates {(0,42.40615) +- (0,10.95344) (5,54.52606) +- (0,5.63244) (10,61.34751) +- (0,11.38057) (15,73.56593) +- (0,3.37416) (20,72.17915) +- (0,1.64506)};
 \addplot[color=Rust,thick,mark=none,dashed] coordinates {(0,42.40615467) (1,44.36617692) (2,47.01403181) (3,47.41367896) (4,51.19003057) (5,48.11258713) (6,42.41259595) (7,49.06375309) (8,49.50639506) (9,49.17598069) (10,53.85067364) (11,55.32075365) (12,54.25474346) (13,54.24973369) (14,55.29745817) (15,58.50988428) (16,56.83021645) (17,60.30195653) (18,59.44258173) (19,59.90086397) (20,62.50446041)};
 \addlegendentry{Structural entropy}
 \addplot[color=Slate,thick,mark=none] coordinates {(0,42.40615467) (1,44.99024153) (2,48.14122915) (3,48.54824940) (4,49.72009857) (5,54.28212980) (6,55.72950741) (7,55.02261817) (8,60.96121669) (9,57.43333697) (10,54.98302976) (11,57.55189657) (12,64.24924135) (13,62.25332220) (14,64.62509433) (15,64.69562252) (16,63.94654314) (17,62.64335116) (18,65.25549690) (19,64.17222420) (20,68.49560142)};
 \addlegendentry{Community coverage}
 \addplot[color=Teal,thick,mark=none] coordinates {(0,42.40615467) (1,48.34261636) (2,49.69226817) (3,47.35135535) (4,51.05846127) (5,56.14817937) (6,53.99615566) (7,53.69723042) (8,57.92964896) (9,63.64507675) (10,62.02625036) (11,62.57996559) (12,62.75297403) (13,60.20141840) (14,65.90100129) (15,67.46929884) (16,65.54916700) (17,66.24090672) (18,63.47149014) (19,63.76203100) (20,65.15729229)};
 \addlegendentry{Structural coverage}
+\addplot[color=Teal,only marks,mark=none,forget plot,error bars/.cd,y dir=both,y explicit] coordinates {(0,42.40615) +- (0,10.95344) (5,56.14818) +- (0,3.14545) (10,62.02625) +- (0,4.49182) (15,67.46930) +- (0,4.12633) (20,65.15729) +- (0,4.57456)};
 \end{axis}
 \end{tikzpicture}
