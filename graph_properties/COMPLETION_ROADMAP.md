@@ -47,3 +47,6 @@ Concrete next action: evidence inventory and targeted P0 fixes, then compact gra
 
 ## E28 — Stop model expansion; prepare runnable release
 Both plain and entropy-readout GNN graph regression have actually run on Windows CPU and passed independent raw/weight audits. Diameter MAE reduction 15.78% vs plain, spectral MAE increased 1.81%, RF best. Retain all results. Both original axes plus GNN enhancement now demonstrated. No additional training or data generation by default. Next finalize code usability/evidence index and check instructor requirements; no PowerPoint. See E28 in PROJECT_STATE.md and RESEARCH_EVIDENCE_REGISTER.md. This supersedes older pending GNN experiment tasks.
+
+## E30 — Evidence archive committed and verified
+User imported all 16 files with SHA256/CRC verification and pushed commit 22cd33ff552799215c81e880460859cefc7bc1b9. All remote tree paths, sizes and Git blob IDs match the original transfer package exactly. No further upload or training is required by default. Keep research branch and raw evidence intact. Instructor-specific 100k requirement remains conditional; report and presentation deferred until requested.
