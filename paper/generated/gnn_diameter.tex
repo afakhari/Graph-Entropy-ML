@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[paperaxis,ybar,width=\linewidth,height=4.9cm,ylabel={MAE},symbolic x coords={GCN,GCN+SE,RF},xtick={GCN,GCN+SE,RF},ymin=0,enlarge x limits=0.25,bar width=16pt,bar shift=0pt,nodes near coords,nodes near coords style={font=\footnotesize},point meta=y]
+\addplot[fill=Navy,draw=none] coordinates {(GCN,4.7770)};
+\addplot[fill=Teal,draw=none] coordinates {(GCN+SE,4.0232)};
+\addplot[fill=Slate,draw=none] coordinates {(RF,1.3543)};
+\end{axis}
+\end{tikzpicture}

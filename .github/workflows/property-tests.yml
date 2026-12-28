@@ -1,0 +1,22 @@
+name: Graph property validation
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r graph_properties/requirements.txt
+      - run: python -m unittest graph_properties.test_benchmark graph_properties.test_node_selection graph_properties.test_label_metrics
+      - run: python -m graph_properties.benchmark --graphs 120 --out property_smoke
+      - run: python -m graph_properties.label_experiment --seeds 30 --out property_smoke/label_results.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: property-smoke-${{ matrix.os }}
+          path: property_smoke/

@@ -1,0 +1,15 @@
+# Graph entropy — English research article (E36 revision)
+
+**Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection Using Machine Learning and Graph Neural Networks**
+
+Amirali Fakhari — Iran University of Science and Technology. Instructor: Dr. Alaeian.
+
+## Build and edit
+- `main.tex` is the article entry point; `sections/manuscript.tex` contains the complete manuscript.
+- `metadata.tex` records the supplied author details. `layout.tex` defines the article style.
+- `references.bib` contains the cited literature. `generated/` contains ready-to-use TeX tables and vector plots from audited CSVs and archived predictions.
+- Compile locally: `latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex`.
+- On Overleaf, upload the source ZIP, select `main.tex` as the main document and LuaLaTeX as compiler. No Python execution is needed. The article was compiled locally with LuaLaTeX and Biber; Overleaf was not tested.
+- Optional regeneration: `python prepare_assets.py` (standard library) and `python review_assets.py` (NumPy, SciPy, NetworkX). The second script reads the two verified ZIP archives in `../research_evidence/raw` by default, or accepts `--raw DIRECTORY`. It does not fit models. The source ZIP contains the generated assets and does not require the raw archives for compilation.
+
+Full experimental evidence is included in the main branch under `research_evidence/`; the original research branch is preserved. The E36 revision incorporates the E35 peer review: contribution framing, paired acquisition contrasts, entropy feature relationships, paired GCN errors, historical objective, dataset provenance, scientific figures and typography. Internal evidence and revision records are not part of the compiled paper. No new model training was performed.

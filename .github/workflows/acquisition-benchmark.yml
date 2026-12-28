@@ -1,0 +1,50 @@
+name: Acquisition matched benchmark
+on:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        seed: [42, 43, 44]
+    env:
+      CUDA_VISIBLE_DEVICES: '-1'
+      WANDB_MODE: disabled
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -c constraints-windows.txt numpy Cython setuptools wheel
+      - run: pip install -c constraints-windows.txt torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          pip install --only-binary=:all: torch-scatter -f https://data.pyg.org/whl/torch-2.3.0+cpu.html
+      - run: pip install -c constraints-windows.txt --no-build-isolation -e .
+      - uses: actions/cache@v4
+        with:
+          path: data/cora_ml/raw
+          key: cora-ml-raw-v1
+      - name: Fetch Cora-ML with retries
+        run: |
+          mkdir -p data/cora_ml/raw
+          if [ ! -s data/cora_ml/raw/cora_ml.npz ]; then
+            curl --fail --location --retry 8 --retry-all-errors --retry-delay 10 --connect-timeout 30 --max-time 120 https://raw.githubusercontent.com/abojchevski/graph2gauss/master/data/cora_ml.npz -o data/cora_ml/raw/cora_ml.npz.tmp
+            mv data/cora_ml/raw/cora_ml.npz.tmp data/cora_ml/raw/cora_ml.npz
+          fi
+          python -c "import zipfile; z=zipfile.ZipFile('data/cora_ml/raw/cora_ml.npz'); assert z.testzip() is None"
+      - run: |
+          for strategy in random age predictive_entropy graph_entropy_variation structural_entropy community_coverage structural_coverage; do
+            python main.py model=gcn data=cora_ml acquisition_strategy=$strategy data.root=./data data.num_splits=1 model.num_inits=1 model.trainer.use_gpu=False model.trainer.max_epochs=100 acquisition_strategy.num_steps=20 seed=${{ matrix.seed }} wandb.disable=True print_summary=True output_base_dir=smoke_results/$strategy/seed_${{ matrix.seed }} || exit 1
+          done
+      - run: python export_results.py smoke_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acquisition-benchmark-${{ matrix.seed }}
+          path: smoke_results

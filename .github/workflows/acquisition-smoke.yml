@@ -1,0 +1,33 @@
+name: Acquisition CPU smoke
+on:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CUDA_VISIBLE_DEVICES: '-1'
+      WANDB_MODE: disabled
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -c constraints-windows.txt numpy Cython setuptools wheel
+      - run: pip install -c constraints-windows.txt torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          pip install --only-binary=:all: torch-scatter -f https://data.pyg.org/whl/torch-2.3.0+cpu.html
+      - run: pip install -c constraints-windows.txt --no-build-isolation -e .
+      - run: |
+          for strategy in random age structural_entropy community_coverage structural_coverage; do
+            python main.py model=gcn data=cora_ml acquisition_strategy=$strategy data.root=./data data.num_splits=1 model.num_inits=1 model.trainer.use_gpu=False model.trainer.max_epochs=5 acquisition_strategy.num_steps=2 seed=42 wandb.disable=True print_summary=True output_base_dir=smoke_results/$strategy/seed_42 || exit 1
+          done
+      - run: python export_results.py smoke_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acquisition-smoke
+          path: smoke_results

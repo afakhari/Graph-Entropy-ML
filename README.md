@@ -1,66 +1,62 @@
-# Graph Entropy for Active Node Labeling
+# Graph Entropy in Machine Learning and Active Node Selection
 
 **Amirali Fakhari — Iran University of Science and Technology**  
-Academic supervisor: Dr. Alaeian
+Instructor: Dr. Alaeian
 
-[Persian documentation](README_FA.md) · [Original framework documentation](docs/UPSTREAM.md) · [MIT license](LICENSE)
+[Persian guide](README_FA.md) · [Research article (E36)](paper/README.md) · [Core results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](graph_properties/RUN_FOUNDATION_FA.md)
 
-## Research question
+## Research scope
 
-Can graph-aware entropy scores help select informative vertices for labeling under a limited annotation budget? This project extends the active-learning framework of Fuchsgruber et al. (ICML 2024) with two graph-aware acquisition scores and a CPU-oriented experimental workflow.
+This empirical study investigates two related questions: whether graph entropy features improve prediction of structural graph properties, and whether graph-aware acquisition scores improve active node labeling under a fixed label budget.
 
-## Methods
+- **Graph regression:** 10,000 synthetic connected simple graphs from six families; Random Forest prediction of diameter and adjacency spectral radius, with paired entropy feature ablations and classical baselines. Density is computed exactly.
+- **Graph neural networks:** plain GCN and entropy-augmented GCN on a common 600-graph subset (384/96/120 train/validation/test), one seed; matched RF comparator.
+- **Active learning:** 39 matched GCN runs on Cora-ML and CiteSeer, three seeds, 20 single-node acquisitions per run. Includes structural entropy, community coverage and their combination, alongside dataset-specific baselines.
 
-| Strategy | Selection score |
+## Measured findings
+
+| Comparison | Result |
 | --- | --- |
-| Random | Random selection from the available pool |
-| Least confidence | Predictive uncertainty using the existing aleatoric_propagated configuration with a single GCN |
-| Predictive entropy | Shannon entropy of predicted class probabilities |
-| Local graph entropy | Equal-weight average of node entropy and mean one-hop neighbor entropy |
-| Graph entropy variation | Signed difference H(G) - H(G-v), using degree-normalized Shannon entropy |
+| RF with normalized entropy features vs baseline | MAE reduction 5.81–9.25% in four exploratory comparisons |
+| Entropy-augmented GCN vs plain GCN | Diameter MAE 4.777 → 4.023; spectral MAE 1.643 → 1.673 |
+| Structural coverage vs structural entropy | Macro-F1 AULC improves on both citation datasets |
+| Structural coverage vs random | 58.78 vs 60.61% on Cora-ML; 63.29 vs 62.94% on CiteSeer |
 
-For the structural scores, the graph is treated as simple and undirected. Self-loops and duplicate edges are removed. Hypothetical deletion does not modify the training graph. Isolated nodes use their own entropy in the local score. The fixed local weight of 0.5 is not claimed to be optimal.
+These results do not establish universal superiority or statistical significance. The active-learning protocol assumes a balanced initial labeled pool and a separate labeled validation set. The RF study is exploratory; the graph-level GNN comparison uses one seed. See the [complete results and qualifications](research_evidence/CORE_RESULTS.md) and article.
 
-## Reproduce the experiments (Windows, CPU)
+## Repository map
 
-Use 64-bit Python 3.11. MSVC C++ Build Tools may be required.
+| Path | Purpose |
+| --- | --- |
+| [paper/](paper/) | Article source, bibliography, measured tables and generated figures |
+| [graph_properties/](graph_properties/) | Graph generation, entropy, RF, GNN and validation |
+| [graph_al/](graph_al/) | Active-learning framework and acquisition integration |
+| [config/](config/) | Experiment configurations |
+| [research_evidence/](research_evidence/) | Archived results, audit tables and integrity manifest |
+| [third_party/](third_party/) | Third-party code and attribution |
+| [docs/](docs/) | Upstream documentation and submission guide |
+
+## Reproduce or inspect
+
+No retraining is required to inspect recorded results. The main branch contains the research source and evidence; the original research branch remains preserved.
+
+Windows CPU setup: Python 3.11 (64-bit), then `install.bat` (MSVC Build Tools may be needed). Existing compatible environments can be reused.
 
 ```bat
-install.bat
-run.bat
-run.bat full
-```
-
-The first run uses seed 42 and five acquisition steps. The full run uses seeds 42, 43 and 44 and twenty acquisition steps. Both use CoraML, GCN, one split and initialization per seed, at most 100 epochs and one new node per step. Initial labels are balanced using one known label per class; this is an experimental assumption. Subsequent acquisition is restricted to the training pool.
-
-Run the numerical scoring tests independently:
-
-```bat
+.venv\Scripts\python.exe import_evidence.py
+.venv\Scripts\python.exe -m unittest graph_properties.test_foundation
 .venv\Scripts\python.exe test_entropy_scores.py
+.venv\Scripts\python.exe run_matched_local.py --dry-run
 ```
 
-## Outputs
+See the [CPU guide](graph_properties/RUN_FOUNDATION_FA.md) for graph regression. The matched runner supports explicit datasets, seeds and methods; choose the historical dataset-specific strategy set when reproducing archived experiments. The legacy `run.bat` is a separate five-method experiment, not the complete matched benchmark.
 
-Each run writes to a unique directory under `results_entropy/`. The exporter produces CSV metrics, acquired node IDs, class distributions, per-step summaries, final metrics, normalized acquisition-curve AUC and available plots. See [results documentation](results/README.md). Only load trusted local PyTorch artifacts.
+To compile the article from `paper/`, run:
 
-This repository currently documents the GCN workflow implemented by its runner. No Random Forest experiment or quantitative superiority claim is established by the tracked files alone.
+```sh
+latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
+```
 
-## Code map
+## Attribution
 
-- `graph_al/acquisition/entropy_scores.py`: graph-aware scoring functions.
-- `config/acquisition_strategy/`: acquisition configurations.
-- `test_entropy_scores.py`: numerical tests against explicit deletion and edge cases.
-- `run.bat`, `install.bat`: CPU experiment and installation scripts.
-- `export_results.py`: metrics and plot export.
-- `graph_al/`, `config/`: inherited framework and integration code.
-
-## Attribution and references
-
-This is an academic extension, not the official implementation of the upstream paper. The original framework, its copyright and MIT license are retained.
-
-1. Fuchsgruber et al., [Uncertainty for Active Learning on Graphs](https://arxiv.org/abs/2405.01462), ICML 2024. [Upstream repository](https://github.com/dfuchsgruber/uq-for-al-on-graphs).
-2. [Toward Optimal Disease Surveillance with Graph-Based Active Learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC11670094/) — inspiration for local entropy.
-3. [Node Importance Ranking of Complex Networks with Entropy Variation](https://www.mdpi.com/1099-4300/19/7/303) — inspiration for structural entropy variation.
-4. [Active Learning for Graph Embedding](https://arxiv.org/abs/1705.05085) — related work.
-
-The local score is a simplified one-hop adaptation, not a complete reproduction of the referenced method. The structural score uses degree entropy, not hierarchical or von Neumann entropy.
+This is an academic extension of [Uncertainty for Active Learning on Graphs](https://arxiv.org/abs/2405.01462) (Fuchsgruber et al., ICML 2024; [upstream repository](https://github.com/dfuchsgruber/uq-for-al-on-graphs)). The original [MIT license](LICENSE) and [documentation](docs/UPSTREAM.md) are preserved. Other reused components retain their own licenses and notices, including GraphWorld and ECHO. References and methodological distinctions are documented in the article. Raw evidence is maintained in this private repository; redistribution requires checking applicable data and component licenses.

@@ -15,6 +15,10 @@ acquisition_metrics:
     dataset_split: TRAIN
   - name: F1
     dataset_split: VAL
+  - name: MACRO_F1
+    dataset_split: TRAIN
+  - name: MACRO_F1
+    dataset_split: VAL
   - name: ACQUIRED_CLASS_DISTRIBUTION_ENTROPY
 
 # Calculate an AUC score for those metrics
@@ -24,6 +28,8 @@ log_acquisition_area_under_the_curve:
   - name: ACCURACY
     dataset_split: VAL
   - name: F1
+    dataset_split: VAL
+  - name: MACRO_F1
     dataset_split: VAL
   - name: ACQUIRED_CLASS_DISTRIBUTION_ENTROPY
 

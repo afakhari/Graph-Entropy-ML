@@ -1,0 +1,1 @@
+Adapted from Google GraphWorld (Apache-2.0), src/graph_world/generators/er_simulator.py, upstream blob e9b38da42721bf95666227de922d6f03ab78f6a3. Changes: NetworkX backend, seeded RNG, probability endpoints, isolated vertices and numerical stability. https://github.com/google-research/graphworld
