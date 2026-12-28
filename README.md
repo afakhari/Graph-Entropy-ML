@@ -13,6 +13,18 @@ This empirical study investigates two related questions: whether graph entropy f
 - **Graph neural networks:** plain GCN and entropy-augmented GCN on a common 600-graph subset (384/96/120 train/validation/test), one seed; matched RF comparator.
 - **Active learning:** 39 matched GCN runs on Cora-ML and CiteSeer, three seeds, 20 single-node acquisitions per run. Includes structural entropy, community coverage and their combination, alongside dataset-specific baselines.
 
+## Research contributions
+
+The contribution of this course project is an empirical investigation of graph entropy, not a new general-purpose graph learning framework. The project-specific work comprises:
+
+- Construction and validation of a 10,000-graph synthetic corpus across six graph families; paired Random Forest feature ablations for diameter and adjacency spectral radius, with classical numerical baselines.
+- Implementation and numerical verification of fixed-partition structural entropy and vertex-level attribution, plus a controlled experiment on label placement and topology.
+- Comparison of community coverage, structural entropy and their combination under matched active-learning budgets on Cora-ML and CiteSeer, including 39 audited runs.
+- A matched comparison of plain and entropy-augmented graph-level GCNs, with recorded predictions, split identifiers and a Random Forest comparator.
+- Reproducible result exports, integrity manifests, and an English research article documenting methods, positive and negative findings, and limitations.
+
+The active-learning infrastructure extends the published ICML 2024 framework by Fuchsgruber et al.; the graph-level GCN adapts the ECHO reference example. The study's contributions are the extensions, experimental design and analysis rather than authorship of those frameworks. Component-level provenance and licenses are documented in [NOTICE.md](NOTICE.md).
+
 ## Measured findings
 
 | Comparison | Result |
@@ -58,6 +70,6 @@ To compile the article from `paper/`, run:
 latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-## Attribution
+## Attribution and licensing
 
-This is an academic extension of [Uncertainty for Active Learning on Graphs](https://arxiv.org/abs/2405.01462) (Fuchsgruber et al., ICML 2024; [upstream repository](https://github.com/dfuchsgruber/uq-for-al-on-graphs)). The original [MIT license](LICENSE) and [documentation](docs/UPSTREAM.md) are preserved. Other reused components retain their own licenses and notices, including GraphWorld and ECHO. References and methodological distinctions are documented in the article. Raw evidence is maintained in this private repository; redistribution requires checking applicable data and component licenses.
+Component-level attribution, project-specific contributions and license information are recorded in [NOTICE.md](NOTICE.md). The original [LICENSE](LICENSE) and [upstream documentation](docs/UPSTREAM.md) are preserved. Dataset redistribution requires separate permission where applicable.
