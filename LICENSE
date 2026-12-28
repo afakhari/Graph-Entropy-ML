@@ -1,3 +1,22 @@
+Graph-Entropy-ML — Licensing and attribution
+
+Academic research project
+Student: Amirali Fakhari
+Institution: Iran University of Science and Technology
+Instructor: Dr. Alaeian
+
+Scope of the notice below:
+The 2024 copyright notice identifies the rights holders of the upstream
+active-learning framework, not the authorship of this entire academic
+research project. Project-specific extensions, experimental design,
+measurements and manuscript are described in README.md and NOTICE.md.
+
+The original MIT terms are reproduced unchanged below. Other third-party
+components retain their respective licenses. This explanatory note does
+not change existing license terms or assert ownership of third-party code.
+
+-----------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2024 Dominik Fuchsgruber & Tom Wollschläger & Technical University of Munich
