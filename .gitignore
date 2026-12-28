@@ -1,0 +1,34 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local data and generated experiment artifacts
+/data/
+/output/
+/outputs/
+/multirun/
+/results_entropy/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.log
+
+# Local credentials and editor settings
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
