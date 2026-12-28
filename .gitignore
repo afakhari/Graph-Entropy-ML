@@ -32,3 +32,12 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local research outputs
+/results_matched*/
+/results_gnn*/
+/property_results*/
+/property_smoke/
+/smoke_results/
+/notebooklm_export/
+/presentation_export/

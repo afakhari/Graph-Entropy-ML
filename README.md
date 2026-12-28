@@ -3,7 +3,7 @@
 **Amirali Fakhari — Iran University of Science and Technology**  
 Instructor: Dr. Alaeian
 
-[Persian guide](README_FA.md) · [Research article (E36)](paper/README.md) · [Core results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](graph_properties/RUN_FOUNDATION_FA.md)
+[Persian guide](README_FA.md) · [Research article (E36)](paper/README.md) · [Core results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](docs/research/RUN_FOUNDATION_FA.md)
 
 ## Research scope
 
@@ -34,7 +34,8 @@ These results do not establish universal superiority or statistical significance
 | [config/](config/) | Experiment configurations |
 | [research_evidence/](research_evidence/) | Archived results, audit tables and integrity manifest |
 | [third_party/](third_party/) | Third-party code and attribution |
-| [docs/](docs/) | Upstream documentation and submission guide |
+| [docs/](docs/) | Research protocols, reproduction guides and upstream documentation |
+| [presentation/](presentation/) | Presentation source materials |
 
 ## Reproduce or inspect
 
@@ -49,7 +50,7 @@ Windows CPU setup: Python 3.11 (64-bit), then `install.bat` (MSVC Build Tools ma
 .venv\Scripts\python.exe run_matched_local.py --dry-run
 ```
 
-See the [CPU guide](graph_properties/RUN_FOUNDATION_FA.md) for graph regression. The matched runner supports explicit datasets, seeds and methods; choose the historical dataset-specific strategy set when reproducing archived experiments. The legacy `run.bat` is a separate five-method experiment, not the complete matched benchmark.
+See the [CPU guide](docs/research/RUN_FOUNDATION_FA.md) for graph regression. The matched runner supports explicit datasets, seeds and methods; choose the historical dataset-specific strategy set when reproducing archived experiments. The legacy `run.bat` is a separate five-method experiment, not the complete matched benchmark.
 
 To compile the article from `paper/`, run:
 

@@ -1,5 +1,5 @@
 # Research evidence — Graph Entropy & Machine Learning
-As of 2026-12-27 (E28), the experimental scope is complete for the grade-first plan, subject to instructor requirements. Do not retrain by default. See [Persian project guide](../README_FA.md), [state](../PROJECT_STATE.md), [evidence register](../graph_properties/RESEARCH_EVIDENCE_REGISTER.md), [literature](../graph_properties/LITERATURE_EVIDENCE.md) and [roadmap](../graph_properties/COMPLETION_ROADMAP.md).
+As of 2026-12-27 (E28), the experimental scope is complete for the grade-first plan, subject to instructor requirements. Do not retrain by default. See [Persian project guide](../README_FA.md), [evidence register](../docs/research/RESEARCH_EVIDENCE_REGISTER.md), [literature](../docs/research/LITERATURE_EVIDENCE.md) and [historical development snapshot](https://github.com/afakhari/Graph-Entropy-ML/tree/65d0c6cc179357a3309148c8b8816c93f9c8ef9b).
 
 ## Results visible in Git
 - [Core results](CORE_RESULTS.md): concise, rounded summary of local experiments; published comparisons are in the separate literature document.

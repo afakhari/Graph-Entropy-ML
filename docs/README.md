@@ -1,5 +1,10 @@
 # Documentation
 
-Start at the [project README](../README.md), [Persian guide](../README_FA.md), or [research article](../paper/README.md). Measured results and audit evidence are in [research_evidence](../research_evidence/README.md).
+- [Project overview](../README.md) and [Persian guide](../README_FA.md)
+- [CPU reproduction guide](research/RUN_FOUNDATION_FA.md)
+- [Research protocol](research/RESEARCH_PROTOCOL.md), [foundation protocol](research/FOUNDATION_PROTOCOL.md) and [independent validation](research/INDEPENDENT_VALIDATION.md)
+- [Evidence register](research/RESEARCH_EVIDENCE_REGISTER.md), [research appendix](research/RESEARCH_APPENDIX_FA.md) and [literature evidence](research/LITERATURE_EVIDENCE.md)
+- [Article](../paper/README.md), [measured results](../research_evidence/CORE_RESULTS.md) and [presentation resources](../presentation/README.md)
+- [Original framework documentation](UPSTREAM.md)
 
-[UPSTREAM.md](UPSTREAM.md) preserves the original framework README and its illustration. Historical development notes remain available for provenance. The main branch is the integrated research version; no new model training was performed as part of the merge.
+Historical planning documents, preliminary article layout, internal peer review and earlier state logs are preserved in the [pre-cleanup snapshot](https://github.com/afakhari/Graph-Entropy-ML/tree/65d0c6cc179357a3309148c8b8816c93f9c8ef9b). The evidence register is a chronological record; historical file names and paths refer to their original revisions. No experiment was rerun during repository organization.

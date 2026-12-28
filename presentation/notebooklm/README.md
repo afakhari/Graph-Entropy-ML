@@ -12,8 +12,8 @@
 راهنمای رسمی: https://support.google.com/gemininotebook/answer/16757456 و https://support.google.com/gemininotebook/answer/16215270 . NotebookLM ممکن است حتی با منابع معتبر خطای بصری و factual داشته باشد؛ بررسی نهایی ضروری است. حساب NotebookLM کاربر در این مرحله مستقیماً استفاده نشده است.
 
 ## بازتولید (اختیاری)
-در شاخه research/graph-properties، پس از دریافت سورس مقاله E36 و آرشیوهای E30، از ریشه مخزن:
-`python notebooklm/build_assets.py --repo . --article paper/main.pdf --out notebooklm_export`
+در شاخه main، پس از دریافت سورس مقاله E36 و آرشیوهای E30، از ریشه مخزن:
+`python presentation/notebooklm/build_assets.py --repo . --article paper/main.pdf --out notebooklm_export`
 نیاز به Python و pandas/numpy/matplotlib/networkx/tabulate دارد. ابتدا PDF E36 را با دستور README مقاله بسازید یا مسیر فایل E36 موجود را بدهید. نسخه محلی PDF در بسته SHA256=009b6247aa358f89c6fc6ab47bd018f30c9f22efe8f70122dfa7681b1e3aca94؛ بازکامپایل ممکن است بایت‌های متفاوت تولید کند. اسکریپت فقط داده‌ها را می‌خواند، نمودار و جدول می‌سازد و checksum خروجی‌ها را ثبت می‌کند. هیچ آموزش مدل یا CI اجرا نمی‌شود.
 
 منابع اصلی: کامیت شواهد 22cd33f و مقاله d69c6be؛ GitHub مرجع سورس و داده است. PNGها با برچسب انگلیسی (به‌منظور حفظ جهت و خوانایی) و متن اسلاید فارسی طراحی شده‌اند.

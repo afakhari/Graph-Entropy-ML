@@ -1,7 +1,7 @@
 # Core measured results — E01–E28
 
 ## Scope
-10,000 synthetic connected simple graphs, six families; Random Forest for graph diameter and adjacency spectral radius. Exact density from n,m. E26/E28 graph-level GCN and entropy-readout GCN on a 600-graph subset, 384/96/120 train/validation/test, one seed, 15 epochs. Node classification via GCN with active learning on Cora-ML and CiteSeer, 21+18 matched runs, three seeds. No universal superiority claim. Full history and precise protocol: [research register](../graph_properties/RESEARCH_EVIDENCE_REGISTER.md).
+10,000 synthetic connected simple graphs, six families; Random Forest for graph diameter and adjacency spectral radius. Exact density from n,m. E26/E28 graph-level GCN and entropy-readout GCN on a 600-graph subset, 384/96/120 train/validation/test, one seed, 15 epochs. Node classification via GCN with active learning on Cora-ML and CiteSeer, 21+18 matched runs, three seeds. No universal superiority claim. Full history and precise protocol: [research register](../docs/research/RESEARCH_EVIDENCE_REGISTER.md).
 
 ## E21: RF feature ablation
 MAE, lower is better; each comparison shares the same split. Previously inspected corpus, exploratory.
@@ -44,4 +44,4 @@ All 39 final mask checks passed. Balanced oracle initialization and labeled vali
 ## Mathematics and label structure
 E20: 2,988 Graph Atlas partition checks and 600 sampled corpus checks, zero discrepancies outside 1e-10. Median Spearman correlation of node degree and structural score .942407 over 599 defined synthetic graphs. H2(P) for a fixed greedy-modularity partition, not optimized H2. E06: fixed topology/class counts with label permutations; marginal label entropy stays fixed while label informativeness changes. No classification trained for that controlled test.
 
-Published external results are identified separately in [literature evidence](../graph_properties/LITERATURE_EVIDENCE.md).
+Published external results are identified separately in [literature evidence](../docs/research/LITERATURE_EVIDENCE.md).
