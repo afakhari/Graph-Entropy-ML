@@ -161,6 +161,9 @@ def main(config_dict: DictConfig) -> None:
     if config.print_summary:
         print_table(summary_metrics, title='Summary over all splits and initializations')
     save_results(results, outdir)
+    if config.matched_rng and config.acquisition_strategy.name == 'structural_coverage':
+        from graph_properties.selection_diagnostics import write_node_diagnostics
+        write_node_diagnostics(dataset, outdir)
     
     if wandb.run is not None:  
         wandb.run.log({}) # Ensures a final commit to the wandb server

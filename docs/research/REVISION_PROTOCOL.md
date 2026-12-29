@@ -66,3 +66,23 @@ not independently guarantee every aspect of a method implementation.
 
 When sharing outputs, zip results_matched_revision after stopping/completing;
 the folder is ignored by Git. Do not commit raw checkpoints or fabricate results.
+
+
+## Additional diagnostics and graph regression
+The full runner writes topology_correlations.csv and selected_node_profiles.csv
+using the actual simple graph and acquired IDs. Diagnostics do not access unknown
+labels and do not influence acquisition. Each structural-coverage run includes
+per-node degree, external degree, community, H1, H2 contribution, reduction and SES
+style scores. Rank correlation is descriptive, not an independence test.
+
+The optional graph-regression study uses the archived 600-graph subset, 200
+epochs, five seeds, and paired WL-grouped splits for each plain/entropy GCN pair.
+The RF comparator is preserved; loss histories and MAE/R2 sample SD are exported.
+No regeneration of 10,000 graphs is required.
+```bat
+.venv\Scripts\python.exe run_gnn_revision.py --dry-run
+.venv\Scripts\python.exe run_gnn_revision.py
+```
+For a one-command Windows preflight and overnight AL run, use
+`run_overnight.bat core` (or `run_overnight.bat all`). It exits on a failed
+unit test or smoke run instead of spending the night on invalid results.

@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
-from revision_report import audit, atomic_json, check_pairs, plots, read_records, report
+from revision_report import audit, atomic_json, check_pairs, plots, read_records, report, topology_report
 
 CORE = ("random","degree_matched","structural_entropy","community_coverage","degree_coverage","structural_coverage")
 EXTRA = ("age","predictive_entropy","feat_prop","graph_entropy_variation","ses_score_coverage",
@@ -119,7 +119,9 @@ def main():
         records.append(result)
         completed[key]=result
         report(out,records,a.seeds)
+        topology_report(out,records)
         print(f"Completed {ds} {method} {seed} in {result['elapsed_seconds']:.1f}s",flush=True)
+    topology_report(out,records)
     plots(out,records)
     print(f"Verified reports: {out/'summary.csv'} and {out/'ablation_summary.csv'}",flush=True)
 

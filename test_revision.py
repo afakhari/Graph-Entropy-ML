@@ -30,6 +30,30 @@ class RevisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             eligible_coverage(set(),groups,set())
 
+    def test_actual_coverage_ablation(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import torch
+        from graph_al.acquisition.config import AcquisitionStrategyByDataAttributeConfig, DataAttribute
+        from graph_al.acquisition.data_attribute import AcquisitionStrategyByDataAttribute
+        g=nx.Graph([(0,1),(1,2),(2,0),(2,3),(3,4),(4,5),(5,3)])
+        edges=torch.tensor(list(g.edges())+[(v,u) for u,v in g.edges()]).T
+        train=torch.tensor([True,False,False,False,False,False])
+        pool=~train
+        dataset=SimpleNamespace(num_nodes=6,data=SimpleNamespace(edge_index=edges,mask_train=train,mask_train_pool=pool))
+        def strategy(attribute):
+            x=AcquisitionStrategyByDataAttribute(AcquisitionStrategyByDataAttributeConfig(attribute=attribute))
+            x.pool=lambda *args: pool
+            return x
+        with patch('networkx.community.greedy_modularity_communities',return_value=[{0,1,2},{3,4,5}]):
+            with patch('graph_properties.node_selection.selection_scores',side_effect=AssertionError('entropy computed')):
+                x=strategy(DataAttribute.COMMUNITY_COVERAGE)
+                idx,_=x.acquire_one(torch.zeros_like(train),None,None,dataset,None,torch.Generator().manual_seed(42))
+                self.assertIn(idx,{3,4,5})
+            x=strategy(DataAttribute.DEGREE_COVERAGE)
+            idx,_=x.acquire_one(torch.zeros_like(train),None,None,dataset,None,torch.Generator().manual_seed(42))
+            self.assertEqual(idx,3)
+
     def test_aulc(self):
         self.assertAlmostEqual(aulc([0.,.5,1.]),.5)
         self.assertAlmostEqual(aulc([.2,.8]),.5)

@@ -82,7 +82,13 @@ def audit(dest, budget, epochs):
     fingerprint = {key: hashlib.sha256(m[key].numpy().tobytes()).hexdigest()
                    for key in ("mask_val", "mask_test")}
     fingerprint["initial"] = sorted(initial)
+    diagnostic_files = list(dest.rglob('node_diagnostics.csv'))
+    if len(diagnostic_files)>1:
+        raise ValueError('Duplicate node diagnostic files')
+    diagnostic = ({'path':diagnostic_files[0].relative_to(dest).as_posix(), 'sha256':sha256(diagnostic_files[0])}
+                  if diagnostic_files else None)
     return {
+        'node_diagnostics': diagnostic,
         "metrics_path": metrics_files[0].relative_to(dest).as_posix(),
         "metrics_sha256": sha256(metrics_files[0]),
         "masks_path": masks_files[0].relative_to(dest).as_posix(),
@@ -111,6 +117,9 @@ def read_records(root):
             path = p.parent / a[key+"_path"]
             if not path.is_file() or sha256(path) != a[key+"_sha256"]:
                 raise ValueError(f"Invalid completion record: {p}")
+        diagnostic = a.get('node_diagnostics')
+        if diagnostic and sha256(p.parent/diagnostic['path'])!=diagnostic['sha256']:
+            raise ValueError(f'Invalid node diagnostics: {p}')
         if (r["dataset"], r["method"], f"seed_{r['seed']}") != tuple(p.relative_to(root).parts[:3]):
             raise ValueError(f"Misplaced completion record: {p}")
         records.append(r)
@@ -201,3 +210,42 @@ def plots(root, records):
         fig.tight_layout()
         fig.savefig(root/f"{dataset}_macro_f1.png",dpi=180)
         plt.close(fig)
+
+
+def topology_report(root, records):
+    """Report rank correlations and actual selected-node profiles, no label access."""
+    from scipy.stats import spearmanr
+    tables = {}
+    correlations = []
+    for r in records:
+        a = r["audit"]
+        d = a.get("node_diagnostics")
+        if not d:
+            continue
+        key = (r["dataset"],r["seed"])
+        path = root/r["dataset"]/r["method"]/f"seed_{r['seed']}"/d["path"]
+        with path.open(newline="",encoding="utf-8") as f:
+            table={int(x["node"]):x for x in csv.DictReader(f)}
+        tables[key]=table
+        if key[0] not in {x[0] for x in correlations}:
+            for score in ("structural","ses","reduction","h1","boundary"):
+                rho=float(spearmanr([float(x["degree"]) for x in table.values()],
+                                    [float(x[score]) for x in table.values()]).statistic)
+                correlations.append((key[0],len(table),score,rho if math.isfinite(rho) else ""))
+    write_csv(root/"topology_correlations.csv",["dataset","nodes","score","spearman_with_degree"],correlations)
+    profiles=[]
+    for r in records:
+        t=tables.get((r["dataset"],r["seed"]))
+        if t is None:
+            continue
+        ids=[v for step in r["audit"]["acquired"][1:] for v in step]
+        if not ids:
+            continue
+        nodes=[t[v] for v in ids]
+        profiles.append((r["dataset"],r["method"],r["seed"],len(ids),
+                         len({x["community"] for x in nodes}),
+                         mean(float(x["degree"]) for x in nodes),
+                         mean(float(x["boundary"]) for x in nodes),
+                         mean(float(x["structural"]) for x in nodes)))
+    write_csv(root/"selected_node_profiles.csv",["dataset","method","seed","queries","communities_touched","mean_degree",
+              "mean_external_degree","mean_structural_score"],profiles)

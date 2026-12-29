@@ -77,3 +77,4 @@ Component-level attribution, project-specific contributions and license informat
 ## Instructor revision (new experiments; results pending)
 
 See [the five-seed CPU protocol](docs/research/REVISION_PROTOCOL.md). Historical results above are preserved, not mixed with the new 300-epoch protocol. Run `python run_revision.py --profile core --dry-run` before starting. The six-arm comparison includes degree-matched controls and genuine entropy-free community coverage. Extended arms are exploratory.
+On Windows, `run_overnight.bat core` performs unit checks, a short real smoke test, then the 60 core runs. Use `run_overnight.bat all` for the core followed by exploratory arms (150 runs total). The optional paired 200-epoch graph-regression study is `python run_gnn_revision.py`. No new measured results are claimed.
