@@ -39,7 +39,7 @@ class EarlyStopping:
             self.best = value
             self.best_epoch = epoch
             if model is not None and self.save_model_state:
-                self.best_state = {k : v.detach().cpu() for k, v in model.state_dict().items()}
+                self.best_state = {k : v.detach().cpu().clone() for k, v in model.state_dict().items()}
             self.epochs_without_improvement = 0
         else:
             self.epochs_without_improvement += 1
