@@ -73,3 +73,7 @@ latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
 ## Attribution and licensing
 
 Component-level attribution, project-specific contributions and license information are recorded in [NOTICE.md](NOTICE.md). The original [LICENSE](LICENSE) and [upstream documentation](docs/UPSTREAM.md) are preserved. Dataset redistribution requires separate permission where applicable.
+
+## Instructor revision (new experiments; results pending)
+
+See [the five-seed CPU protocol](docs/research/REVISION_PROTOCOL.md). Historical results above are preserved, not mixed with the new 300-epoch protocol. Run `python run_revision.py --profile core --dry-run` before starting. The six-arm comparison includes degree-matched controls and genuine entropy-free community coverage. Extended arms are exploratory.

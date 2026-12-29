@@ -1,0 +1,7 @@
+defaults:
+  - base_data_attribute
+
+attribute: STRUCTURAL_DEGREE
+higher_is_better: true
+balanced: false
+name: degree_matched

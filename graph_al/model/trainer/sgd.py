@@ -266,6 +266,10 @@ class SGDTrainer(BaseTrainer):
                     get_logger().info(f'Early stopping after {self.current_epoch} epochs.')
                 break
         
+        self.training_epochs = self.current_epoch + 1
+        self.loss_history = {str(k): [float(v) for v in values] for k, values in epoch_metrics.items()
+                             if k.name == MetricName.LOSS and k.dataset_split in (DatasetSplit.TRAIN, DatasetSplit.VAL)}
+
         # Restore the best model
         if self.best_state is not None: # type: ignore
             model.load_state_dict(self.best_state)

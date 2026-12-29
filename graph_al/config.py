@@ -31,6 +31,7 @@ class Config:
     """ General configuration. """
     
     seed: int | None = None
+    matched_rng: bool = False  # opt-in phase-separated CPU experiment protocol
     output_base_dir: str = MISSING # where to log output files to
     
     progress_bar: bool = True # Progress bar for the acquisition run (i.e. one active learning run)

@@ -8,7 +8,8 @@ from graph_al.utils.exceptions import print_exceptions
 from graph_al.utils.logging import print_table
 from graph_al.utils.wandb import wandb_initialize
 from graph_al.utils.logging import get_logger, print_config
-from graph_al.utils.seed import set_seed
+from graph_al.utils.seed import set_seed, phase_generator
+from time import perf_counter
 from graph_al.data.build import get_dataset
 from graph_al.model.build import get_model
 from graph_al.acquisition.build import get_acquisition_strategy
@@ -60,6 +61,9 @@ def main(config_dict: DictConfig) -> None:
     config: Config = hydra.utils.instantiate(config_dict, _convert_='object')
     rng = set_seed(config)
     generator = torch.random.manual_seed(rng.integers(2**31))
+    def phase(*coordinates):
+        return phase_generator(config.seed, *coordinates) if config.matched_rng else generator
+
     get_logger().info(f'Big seed is {config.seed}')
     print_config(config) # type: ignore
 
@@ -69,8 +73,8 @@ def main(config_dict: DictConfig) -> None:
     outdir = wandb_get_metrics_dir(config)
     assert outdir is not None
     
-    dataset = get_dataset(config.data, generator)
-    model = get_model(config.model, dataset, generator)
+    dataset = get_dataset(config.data, phase('dataset'))
+    model = get_model(config.model, dataset, phase('setup_model'))
     acquisition_strategy = get_acquisition_strategy(config.acquisition_strategy, model, dataset, generator)
     initial_acquisition_strategy = get_acquisition_strategy(config.initial_acquisition_strategy, model, dataset, generator)
 
@@ -81,13 +85,13 @@ def main(config_dict: DictConfig) -> None:
     
     results = []
     for split_idx in range(num_splits):
-        dataset.split(generator=generator, mask_not_in_val=mask_not_in_val(acquisition_strategy, initial_acquisition_strategy))
+        dataset.split(generator=phase('split', split_idx), mask_not_in_val=mask_not_in_val(acquisition_strategy, initial_acquisition_strategy))
 
         for init_idx in range(config.model.num_inits):
             get_logger().info(f'Dataset split {split_idx}, Model initialization {init_idx}')
             acquisition_metrics_init = []
 
-            model = get_model(config.model, dataset, generator)
+            model = get_model(config.model, dataset, phase('model', split_idx, init_idx, 0))
             
             acquisition_step = 0
             acquisition_results = []
@@ -96,11 +100,14 @@ def main(config_dict: DictConfig) -> None:
             # 0. Initial aqcuisition: Usually randomly select nodes
             # If no nodes are selected, the model is also not trained
             # and the first actual acquisition uses an untrained model
-            initial_train_idxs = initial_acquisition(initial_acquisition_strategy, config, model, dataset, generator)
+            initial_train_idxs = initial_acquisition(initial_acquisition_strategy, config, model, dataset, phase('initial', split_idx, init_idx))
             get_logger().info(f'Acquired the following initial pool: {initial_train_idxs.tolist()}')
             get_logger().info(f'Initial pool class counts: {dataset.data.class_counts_train.tolist()}')
             model.reset_cache()
-            result = train_model(config.model.trainer, model, dataset, generator, acquisition_step=0)
+            started = perf_counter()
+            result = train_model(config.model.trainer, model, dataset, phase('train', split_idx, init_idx, 0), acquisition_step=0)
+            if config.matched_rng:
+                result.acquisition_metrics['training_seconds'] = perf_counter() - started
             result.acquired_idxs = initial_train_idxs.cpu()
             acquisition_results.append(result)
                 
@@ -116,14 +123,19 @@ def main(config_dict: DictConfig) -> None:
                     break
                 
                 # 1. Aquire new instances
+                started = perf_counter()
                 with torch.no_grad():
-                    acquired_idxs, acquisition_metrics = acquisition_strategy.acquire(model, dataset, config.acquisition_strategy.num_to_acquire_per_step, config.model, generator)
+                    acquired_idxs, acquisition_metrics = acquisition_strategy.acquire(model, dataset, config.acquisition_strategy.num_to_acquire_per_step, config.model, phase('acquire', split_idx, init_idx, acquisition_step))
+                acquisition_seconds = perf_counter() - started
                 acquisition_metrics_init.append(acquisition_metrics)
                 dataset.add_to_train_idxs(acquired_idxs)
                 # 2. Retrain the model
                 if config.retrain_after_acquisition and acquisition_strategy.retrain_after_each_acquisition is not False:
-                    model.reset_parameters(generator=generator)
-                result = train_model(config.model.trainer, model, dataset, generator, acquisition_step=acquisition_step)
+                    model.reset_parameters(generator=phase('model', split_idx, init_idx, acquisition_step))
+                started = perf_counter()
+                result = train_model(config.model.trainer, model, dataset, phase('train', split_idx, init_idx, acquisition_step), acquisition_step=acquisition_step)
+                if config.matched_rng:
+                    result.acquisition_metrics.update(acquisition_seconds=acquisition_seconds, training_seconds=perf_counter()-started)
                 # 3. Collect results
                 result.acquired_idxs = acquired_idxs.cpu()
                 acquisition_results.append(result)

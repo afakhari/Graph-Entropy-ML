@@ -60,3 +60,51 @@ def representative(g, candidates, budget, communities=None):
                 if len(result) == budget:
                     return result
     return result
+
+
+def selection_scores(g, communities, kind):
+    """Fixed-partition scores on an unweighted simple graph (bits).
+
+    The SES-style score omits the degree self-term of the fixed-tree
+    Shapley attribution (Xie et al., ICLR 2025, Appendix G).
+    Reduction is the vertex contribution to H1-H2, not deletion entropy.
+    """
+    if kind == "structural":
+        return node_scores(g, communities)
+    groups = partition_groups(g, communities)
+    degrees = dict(g.degree())
+    volume = sum(degrees.values())
+    if not volume:
+        return dict.fromkeys(g, 0.0)
+    out = {}
+    for c in groups:
+        vc = sum(degrees[v] for v in c)
+        for v in c:
+            d = degrees[v]
+            b = sum(u not in c for u in g[v])
+            if kind == "degree":
+                out[v] = float(d)
+            elif kind == "boundary":
+                out[v] = float(b)
+            elif not d:
+                out[v] = 0.0
+            elif kind == "ses":
+                out[v] = ((d-b)*math.log2(vc)+b*math.log2(volume))/volume
+            elif kind == "reduction":
+                out[v] = (d-b)/volume*math.log2(volume/vc)
+            elif kind == "h1":
+                out[v] = d/volume*math.log2(volume/d)
+            else:
+                raise ValueError(f"Unknown score: {kind}")
+    return out
+
+
+def eligible_coverage(pool, groups, labeled):
+    """Return all eligible nodes in least-labeled non-exhausted communities."""
+    pool, labeled = set(pool), set(labeled)
+    groups = [set(c) for c in groups]
+    candidates = [(len(c & labeled), c & pool) for c in groups if c & pool]
+    if not candidates:
+        raise ValueError("Empty acquisition pool")
+    minimum = min(count for count, _ in candidates)
+    return set().union(*(nodes for count, nodes in candidates if count == minimum))

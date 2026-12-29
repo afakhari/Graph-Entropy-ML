@@ -60,3 +60,13 @@ def next_generator(generator: torch.Generator | None, *args, **kwargs) -> torch.
     if generator is not None:
         generator_new.manual_seed(generator.seed())
     return generator_new
+
+
+def phase_generator(seed: int, *coordinates) -> torch.Generator:
+    """Stable independent stream; also seed global RNGs used by PyG/dropout."""
+    import hashlib
+    import json
+    payload = json.dumps([int(seed), *coordinates], separators=(',', ':')).encode()
+    phase_seed = int.from_bytes(hashlib.sha256(payload).digest()[:8], 'little') & ((1 << 63)-1)
+    manual_seed(phase_seed)
+    return torch.Generator().manual_seed(phase_seed)

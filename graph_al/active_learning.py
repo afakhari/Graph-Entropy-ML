@@ -60,4 +60,9 @@ def train_model(config: TrainerConfig, model: BaseModel, dataset: Dataset, gener
         trainer.fit(model, dataset, generator, acquisition_step)
     # Run evaluation after fitting
     metrics = evaluate(config.evaluation, model, trainer, dataset, generator)
-    return Result(metrics, dataset.data.class_counts_train.cpu(), acquisition_step=acquisition_step)
+    result = Result(metrics, dataset.data.class_counts_train.cpu(), acquisition_step=acquisition_step)
+    if hasattr(trainer, 'training_epochs'):
+        result.acquisition_metrics.update(training_epochs=trainer.training_epochs, best_epoch=trainer.best_epoch + 1)
+        for name, values in trainer.loss_history.items():
+            result.acquisition_metrics['epoch_history/' + name] = torch.tensor(values)
+    return result

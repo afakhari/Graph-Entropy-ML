@@ -1,0 +1,7 @@
+defaults:
+  - base_data_attribute
+
+attribute: SES_SCORE_COVERAGE
+higher_is_better: true
+balanced: false
+name: ses_score_coverage

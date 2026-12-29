@@ -1,0 +1,7 @@
+defaults:
+  - base_data_attribute
+
+attribute: ENTROPY_REDUCTION_COVERAGE
+higher_is_better: true
+balanced: false
+name: entropy_reduction_coverage
