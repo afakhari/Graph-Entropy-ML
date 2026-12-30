@@ -1,0 +1,4 @@
+dataset,method,seed,original_wall_seconds,rerun_wall_seconds,estimated_suspended_seconds,max_curve_delta,matched_split_acquisition_epochs
+citeseer,community_coverage,43,27431.761372,248.157678,0,0,true
+citeseer,hybrid_coverage,42,7066.041206,192.300438,0,0,true
+cora_ml,degree_matched,46,1217.219455,287.746813,0.002455,0,true

@@ -1,0 +1,52 @@
+{
+  "archive_status": "Original ZIPs supplied by author; audited locally, not uploaded in this text-only commit. Preserve originals; hashes below identify exact sources.",
+  "training_commit": "1b525ce48c2f0c6991543958cf3febb05280de9b",
+  "timing_commit": "ed66760274ce5d76ff7db239579049c7f1fc80c2",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "active": {
+    "datasets": [
+      "cora_ml",
+      "citeseer"
+    ],
+    "budget": 20,
+    "epochs": 300,
+    "threads": 2,
+    "model_fits": 3150,
+    "epochs_executed": 270500,
+    "epochs_over_100": 573,
+    "epochs_at_300": 13
+  },
+  "regression": {
+    "graphs": 600,
+    "epochs": 200,
+    "paired_runs": 10
+  },
+  "benchmark": {
+    "methods": 12,
+    "repeats_per_seed": 3,
+    "eligible": 360
+  },
+  "files": [
+    {
+      "name": "results_matched_revision.zip",
+      "bytes": 73794600,
+      "sha256": "76bfbed6fc21297f792c698ccc37f1bdf9b7dba76e572375707db59a760447ce"
+    },
+    {
+      "name": "results_gnn_revision.zip",
+      "bytes": 357143,
+      "sha256": "29b322517bc675e2bee59553c57efe8260ad47f93bd70bc094db5809008f2042"
+    },
+    {
+      "name": "results_matched_timing_revision.zip",
+      "bytes": 1146348,
+      "sha256": "d527414b81a495f54c90bfeede4cdb80dadcdb0f66e449b5643cc69ee6efc758"
+    }
+  ]
+}

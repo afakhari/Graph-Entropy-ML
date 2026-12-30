@@ -1,3 +1,7 @@
+# Current evidence — five-seed instructor revision
+
+The [30 December 2026 analysis](revision_2026_12_30/README.md) is the primary result set: 150 AL runs, 10 GCN regression fits, 3 timing reruns and 360 selection benchmarks. Its source manifest distinguishes archived local ZIPs from the committed derived tables. The section below describes earlier evidence only.
+
 # Research evidence — Graph Entropy & Machine Learning
 As of 2026-12-27 (E28), the experimental scope is complete for the grade-first plan, subject to instructor requirements. Do not retrain by default. See [Persian project guide](../README_FA.md), [evidence register](../docs/research/RESEARCH_EVIDENCE_REGISTER.md), [literature](../docs/research/LITERATURE_EVIDENCE.md) and [historical development snapshot](https://github.com/afakhari/Graph-Entropy-ML/tree/65d0c6cc179357a3309148c8b8816c93f9c8ef9b).
 

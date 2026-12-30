@@ -1,4 +1,4 @@
-# Graph entropy — English research article (E36 revision)
+# Graph entropy — English research article (five-seed instructor revision)
 
 **Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection Using Machine Learning and Graph Neural Networks**
 
@@ -13,3 +13,7 @@ Amirali Fakhari — Iran University of Science and Technology. Instructor: Dr. A
 - Optional regeneration: `python prepare_assets.py` (standard library) and `python review_assets.py` (NumPy, SciPy, NetworkX). The second script reads the two verified ZIP archives in `../research_evidence/raw` by default, or accepts `--raw DIRECTORY`. It does not fit models. The source ZIP contains the generated assets and does not require the raw archives for compilation.
 
 Full experimental evidence is included in the main branch under `research_evidence/`; the original research branch is preserved. The E36 revision incorporates the E35 peer review: contribution framing, paired acquisition contrasts, entropy feature relationships, paired GCN errors, historical objective, dataset provenance, scientific figures and typography. Internal peer review and writing drafts are retained in the [historical snapshot](https://github.com/afakhari/Graph-Entropy-ML/tree/65d0c6cc179357a3309148c8b8816c93f9c8ef9b), not the current manuscript directory. No new model training was performed.
+
+## Current empirical revision
+
+The abstract, conclusion and separate five-seed results section now incorporate the completed instructor revision. Historical E36 experiments are labeled as historical, not pooled. See [the controlling evidence tables](../research_evidence/revision_2026_12_30/README.md). The new LaTeX source has not been compiled in the analysis environment; the earlier successful compilation applies to E36 only.

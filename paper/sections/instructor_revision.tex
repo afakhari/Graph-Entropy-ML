@@ -1,0 +1,89 @@
+\section{Five-seed revision and controlled ablations}\label{sec:revision}
+The instructor revision increases the matched classification seeds to 42--46, uses a maximum of 300 epochs per fit, and evaluates all 15 policies on both datasets. There are 150 runs, each with 20 single-node queries and 21 fits. The six core policies cross community coverage (absent/present) with random, degree and structural ranking; the additional nine policies are exploratory. Entropy-free coverage draws uniformly from the least represented eligible communities. Degree coverage replaces the structural score with degree within the same eligibility rule. The historical 100-epoch results are not pooled with this experiment. The explicit acquisition generators and splits are paired, but the CPU implementation does not fully reseed the global PyTorch generator per phase, limiting claims of isolation of training randomness.
+
+\subsection{Classification performance}
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Cora-ML revision. Mean $\pm$ sample SD over five seeds (\%); AULC normalized over 20 queries.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & F1 AULC & Final F1 & Acc. AULC & Final acc.\\
+\midrule
+SES-style coverage & $63.14\pm4.88$ & $72.54\pm2.06$ & $66.30\pm5.45$ & $74.96\pm2.27$ \\
+Entropy reduction + coverage & $63.06\pm6.81$ & $71.19\pm4.67$ & $66.27\pm7.01$ & $73.61\pm4.75$ \\
+Structural coverage & $62.82\pm5.03$ & $71.51\pm2.72$ & $66.36\pm5.41$ & $73.68\pm2.86$ \\
+Degree coverage & $62.65\pm5.21$ & $71.30\pm4.20$ & $66.03\pm5.58$ & $73.71\pm3.80$ \\
+$H_1$ coverage & $62.65\pm5.21$ & $71.30\pm4.20$ & $66.03\pm5.58$ & $73.71\pm3.80$ \\
+Hybrid coverage & $61.57\pm4.77$ & $71.47\pm4.14$ & $65.69\pm3.73$ & $72.86\pm3.49$ \\
+Graph entropy variation & $61.07\pm6.80$ & $66.99\pm5.84$ & $65.94\pm5.62$ & $71.68\pm6.43$ \\
+AGE & $60.81\pm3.73$ & $70.90\pm3.96$ & $64.91\pm3.80$ & $74.04\pm3.20$ \\
+Predictive entropy & $57.75\pm2.35$ & $67.61\pm6.81$ & $61.16\pm3.75$ & $70.21\pm6.74$ \\
+Degree ranking & $57.41\pm3.94$ & $62.32\pm7.45$ & $61.22\pm4.26$ & $68.11\pm5.03$ \\
+Community coverage & $56.88\pm11.04$ & $65.97\pm12.45$ & $61.62\pm9.19$ & $69.71\pm11.77$ \\
+Boundary coverage & $55.71\pm6.38$ & $66.70\pm6.06$ & $59.72\pm8.39$ & $69.79\pm5.80$ \\
+Structural entropy & $55.11\pm5.30$ & $59.95\pm5.74$ & $58.71\pm5.34$ & $62.79\pm5.49$ \\
+Random & $54.97\pm9.81$ & $61.40\pm7.73$ & $60.68\pm9.03$ & $69.07\pm6.43$ \\
+FeatProp & $44.66\pm8.14$ & $56.06\pm7.50$ & $53.67\pm7.80$ & $63.93\pm5.35$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{CiteSeer revision. Mean $\pm$ sample SD over five seeds (\%); AULC normalized over 20 queries.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & F1 AULC & Final F1 & Acc. AULC & Final acc.\\
+\midrule
+Predictive entropy & $62.94\pm7.04$ & $68.12\pm11.14$ & $82.41\pm7.22$ & $85.89\pm6.61$ \\
+Hybrid coverage & $61.33\pm4.44$ & $64.23\pm4.74$ & $83.62\pm4.42$ & $87.45\pm2.36$ \\
+SES-style coverage & $60.46\pm3.99$ & $63.10\pm3.89$ & $82.49\pm4.03$ & $86.37\pm2.10$ \\
+AGE & $60.05\pm3.38$ & $65.42\pm3.82$ & $81.01\pm5.52$ & $86.31\pm2.27$ \\
+Degree coverage & $60.02\pm4.30$ & $64.81\pm4.25$ & $82.36\pm4.24$ & $87.09\pm1.84$ \\
+$H_1$ coverage & $60.02\pm4.30$ & $64.81\pm4.25$ & $82.36\pm4.24$ & $87.09\pm1.84$ \\
+Random & $59.78\pm4.79$ & $66.06\pm4.14$ & $81.29\pm4.99$ & $86.49\pm2.93$ \\
+Structural coverage & $59.39\pm4.87$ & $61.99\pm4.75$ & $82.73\pm4.15$ & $86.13\pm1.00$ \\
+Entropy reduction + coverage & $59.18\pm4.21$ & $61.94\pm5.41$ & $81.40\pm5.05$ & $85.05\pm3.23$ \\
+Degree ranking & $58.86\pm3.05$ & $60.18\pm3.98$ & $81.24\pm4.59$ & $84.74\pm2.53$ \\
+Community coverage & $58.40\pm6.24$ & $65.48\pm6.14$ & $80.61\pm5.72$ & $86.37\pm2.59$ \\
+Boundary coverage & $58.16\pm4.62$ & $61.68\pm5.38$ & $82.02\pm4.96$ & $85.05\pm3.01$ \\
+FeatProp & $58.10\pm4.44$ & $61.00\pm3.99$ & $82.13\pm3.80$ & $85.29\pm2.96$ \\
+Structural entropy & $57.92\pm3.61$ & $60.00\pm1.70$ & $80.65\pm4.62$ & $84.20\pm3.13$ \\
+Graph entropy variation & $55.86\pm4.13$ & $59.94\pm3.58$ & $77.94\pm6.57$ & $82.34\pm4.75$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Cora-ML, SES-style coverage yields the largest mean macro-F1 AULC (63.14\%); on CiteSeer, predictive entropy leads (62.94\%). Rankings change with metric and dataset. The SES-style score is a fixed-partition variant rather than a replication of the complete SES method \cite{xie2025}.
+
+\subsection{Paired effects and interpretation}
+Ablation differences use the same five seeds. Structural coverage relative to community coverage improves macro-F1 AULC by $5.94\pm6.81$ and $0.99\pm5.37$ percentage points (Cora-ML and CiteSeer), respectively; relative to degree coverage, the difference is $0.17\pm1.17$ and $-0.63\pm1.92$. Approximate paired 95\% t intervals for the latter are $[-1.28,1.63]$ and $[-3.01,1.75]$. The exact two-sided sign-flip sensitivity test enumerates 32 assignments, so its minimum possible p-value is 0.0625; no comparison supports a 5\% significance claim under that test. Comparisons are unadjusted and conditional on exchangeability; repeated splits of the same graph constrain generalization. The average coverage effect across the three ranking choices is 4.95 and 0.42 points. Pure structural ranking is weaker than degree ranking in mean AULC on both graphs. Hybrid random/structural coverage improves mean AULC over random by 6.60 and 1.55 points, but exceeds structural coverage only on CiteSeer. These contrasts do not establish equivalence or unique causal mediation by degree.
+
+Degree and structural score have Spearman correlations 0.9550 and 0.9016. H1 and degree correlate exactly one: for $x=d_v/W$, the derivative of $x\log_2(1/x)$ is $(\ln(1/x)-1)/\ln 2$, positive for $0<x<1/e$. All ten paired H1 and degree coverage runs select identical nodes in order and have identical curves. Structural coverage touches 20 distinct communities on both graphs compared with mean 4.8 and 5.8 for unrestricted structural ranking; average degree of its selected vertices is 13.51 and 14.98, compared with 55.45 and 32.47 for unrestricted structural ranking. The entropy-free community policy also touches 20 communities but has mean degree 3.12 and 2.64. Thus the coverage constraint and degree-related ranking jointly explain much of the observed policy contrast, without establishing that community membership predicts class balance.
+
+\subsection{Graph-level regression}
+The five matched 200-epoch comparisons use the 600-graph subset, paired WL-grouped splits, training-only normalization, and validation checkpoint selection. RF is evaluated on the same split.
+\begin{table}[htbp]
+\centering\small
+\caption{Revised graph regression (mean $\pm$ sample SD over five seeds).}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Diameter MAE & Diameter $R^2$ & Radius MAE & Radius $R^2$\\
+\midrule
+GCN & $2.179\pm0.948$ & $0.8010\pm0.1311$ & $0.625\pm0.314$ & $0.9685\pm0.0252$\\
+GCN+entropy & $1.661\pm0.544$ & $0.8729\pm0.0678$ & $0.557\pm0.142$ & $0.9719\pm0.0116$\\
+RF & $1.273\pm0.178$ & $0.9185\pm0.0131$ & $0.377\pm0.040$ & $0.9855\pm0.0034$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The paired diameter MAE reduction is $0.518\pm0.410$ (five of five improvements, exact sign-flip $p=0.0625$); spectral reduction is $0.067\pm0.198$ (two of five, $p=0.625$). RF remains the strongest average comparator. Test sets overlap across seeds; additional external corpora would be needed for generalization. The augmentation changes both feature input and readout capacity.
+
+\subsection{Training length and computational cost}
+The classification experiment executes 270,500 epochs over 3,150 fits; 573 fits exceed 100 epochs and 13 reach the 300-epoch cap. For regression, all ten validation minima occur after epoch 100, and mean best standardized validation MSE falls from 0.12266 by epoch 100 to 0.08808 by epoch 200. These trajectories justify a higher training cap without identifying a causal test-score effect of training length alone.
+
+The author confirmed system sleep during the original run. Three reruns reproduce both complete metric curves, acquisition sequences and actual/best epoch counts exactly; only the timing measurements are replaced. The other 147 timings may retain shorter interruptions. In a separate CPU benchmark, 12 model-free methods, two datasets, five seeds and three shuffled repetitions yield 360 eligible measurements with matching acquisitions. Median total selection time for structural coverage is 9.600s and 1.016s; median cold times are 9.572s and 1.002s, with remaining 19 queries requiring 17.834ms and 13.921ms in total. Separately aggregated medians need not sum exactly. Graph preprocessing dominates the measured cost, shared by other partition-based methods. Random and unrestricted degree have lower total selection time. These measurements exclude GCN fitting and do not compare model-dependent methods; hardware and load limit transferability.
+
+All 150 raw metric/mask pairs and three reruns were checked against recorded hashes, split fingerprints and acquisition validity; regression MAE and $R^2$ were recomputed from saved predictions. Full seed-level performance, statistical contrasts, regression and timing tables and archive hashes are recorded in \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/research_evidence/revision_2026_12_30}{the revised evidence directory}. The source ZIPs are retained by the author. No independent retraining was undertaken in this analysis.
+\FloatBarrier

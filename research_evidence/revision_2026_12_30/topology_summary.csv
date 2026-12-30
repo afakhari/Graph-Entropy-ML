@@ -1,0 +1,15 @@
+dataset,method,mean_communities_touched,mean_degree,mean_external_degree
+cora_ml,random,8.2,5.76,0.54
+cora_ml,degree_matched,6.0,55.93,8.14
+cora_ml,structural_entropy,4.8,55.45,7.95
+cora_ml,community_coverage,20,3.12,0.42
+cora_ml,degree_coverage,20,13.97,3.01
+cora_ml,structural_coverage,20,13.51,3.46
+cora_ml,hybrid_coverage,14.8,11.14,2.76
+citeseer,random,11.0,2.76,0.26
+citeseer,degree_matched,7.4,33.22,3.18
+citeseer,structural_entropy,5.8,32.47,3.31
+citeseer,community_coverage,20,2.64,0.21
+citeseer,degree_coverage,20,15.64,1.62
+citeseer,structural_coverage,20,14.98,2.04
+citeseer,hybrid_coverage,16.6,10.84,1.50

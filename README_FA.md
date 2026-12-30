@@ -2,7 +2,7 @@
 
 *Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection Using Machine Learning and Graph Neural Networks*
 
-**نسخه پژوهشی با مقاله E36 — ۲۸ دسامبر ۲۰۲۶.** شاخه main شامل نسخه پژوهشی ادغام‌شده است؛ شاخه research/graph-properties برای حفظ تاریخچه باقی مانده است. دو محور اصلی پروژه: پیش‌بینی قطر و شعاع طیفی با Random Forest و GNN؛ انتخاب رأس برای برچسب‌گذاری با GCN و آنتروپی ساختاری. ۱۰ هزار گراف مصنوعی، ۳۹ اجرای ممیزی‌شده یادگیری فعال، و دو اجرای هم‌بودجه GNN معمولی و GNN همراه آنتروپی روی ۶۰۰ گراف. تولید ۱۰۰ هزار گراف هنوز انجام نشده و مشروط به الزام استاد است.
+**نسخه نهایی تجربی پنج‌بذری — ۳۰ دسامبر ۲۰۲۶.** ۱۵۰ اجرای یادگیری فعال، ۱۰ اجرای رگرسیون GCN، سه بازتولید زمانی و ۳۶۰ بنچمارک مستقل تکمیل شده‌اند. نسخه سه‌بذری قبلی صرفاً سابقه پژوهش است. مجموعه ۱۰ هزار گراف مصنوعی حفظ شده است.
 
 ## مشارکت‌های پژوهشی پروژه
 
@@ -12,7 +12,9 @@
 
 ## نقطه شروع
 - [مقاله انگلیسی کامل و راهنمای کامپایل LaTeX](paper/README.md)
-- [نتایج اصلی و محدودیت‌ها](research_evidence/CORE_RESULTS.md)
+- [نتایج نهایی پنج‌بذری و محدودیت‌ها](research_evidence/revision_2026_12_30/README.md)
+- [پاسخ مستند به اصلاحات استاد](docs/research/INSTRUCTOR_RESPONSE_FA.md)
+- [نتایج تاریخی سه‌بذری](research_evidence/CORE_RESULTS.md)
 - [مرکز شواهد، داده‌ها و مدل‌ها](research_evidence/README.md)
 - [راهنمای اجرای CPU ویندوز](docs/research/RUN_FOUNDATION_FA.md)
 - [شواهد مقالات](docs/research/LITERATURE_EVIDENCE.md)

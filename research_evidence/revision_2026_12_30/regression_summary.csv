@@ -1,0 +1,7 @@
+model,target,n,mae_mean,mae_sd,r2_mean,r2_sd
+echo_gcn,diameter,5,2.178791,0.948121,0.800963,0.131057
+echo_gcn,spectral_radius,5,0.624671,0.314376,0.968513,0.025197
+echo_gcn_entropy,diameter,5,1.660622,0.543803,0.872920,0.067847
+echo_gcn_entropy,spectral_radius,5,0.557406,0.142284,0.971930,0.011616
+rf_multioutput,diameter,5,1.273333,0.177870,0.918518,0.013134
+rf_multioutput,spectral_radius,5,0.376611,0.040087,0.985480,0.003419
