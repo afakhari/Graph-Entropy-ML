@@ -125,3 +125,7 @@ Place the three unchanged ZIPs in one local directory. With Python 3.11, NumPy, 
 ```
 
 Use an explicit directory instead of `.` if the ZIPs are elsewhere. The checker validates archive SHA-256, raw hashes, masks, acquisitions, stored curves, training counts, regression predictions, timing reruns and benchmark records, compares the committed rounded seed-level tables, and exports full-precision CSVs to `results_revision_verified`. No fitting, dataset download, or changes to source ZIPs are required. Run on the supplied trusted archives only. The checker was exercised against the supplied originals before publication.
+
+## Full-precision evidence tables
+
+[Full-precision CSV directory](full_precision/) contains the transferred seed-level AL and regression measurements, 6,300 individual learning-curve points, 360 benchmark records, timing comparisons, profiles, convergence and contrasts. CSV text uses normalized LF line endings; the original ZIPs and archive hashes remain the authoritative binary evidence. The self-contained [final article](../../paper/submission.tex) and [Persian presentation source](../../presentation/build_graph_entropy_defense.py) use the current results.

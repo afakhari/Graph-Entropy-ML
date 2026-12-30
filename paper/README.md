@@ -1,3 +1,19 @@
+# Submission article — current five-seed results
+
+**Primary submission entry point: [submission.tex](submission.tex).** The new, self-contained seven-page article foregrounds the completed instructor revision and includes full classification tables, paired contrasts, theory, graph regression, convergence, timing, limitations and attribution. It was compiled with pdfLaTeX and visually checked page by page; the checked PDF was delivered separately to the author. Exact artifact hashes are in [the delivery manifest](../docs/research/SUBMISSION_MANIFEST.json).
+
+Build from this directory with:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error submission.tex
+```
+
+On Overleaf, upload only submission.tex, choose pdfLaTeX, and select it as the main document. No external figures, datasets, Python or Biber are needed. The source includes all appendix tables.
+
+The longer historical article and extended derivations remain available through main.tex, described below. Do not confuse its historical three-seed tables with the controlling [five-seed evidence](../research_evidence/revision_2026_12_30/README.md).
+
+--- 
+
 # Graph entropy — English research article (five-seed instructor revision)
 
 **Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection Using Machine Learning and Graph Neural Networks**

@@ -1,0 +1,11 @@
+dataset,nodes,score,spearman_with_degree
+cora_ml,2810,structural,0.9550434921132286
+cora_ml,2810,ses,0.975116948352508
+cora_ml,2810,reduction,0.8333994552049064
+cora_ml,2810,h1,1.0
+cora_ml,2810,boundary,0.47235420054262967
+citeseer,1681,structural,0.9016351889497806
+citeseer,1681,ses,0.9448153684645479
+citeseer,1681,reduction,0.8298182101595983
+citeseer,1681,h1,0.9999999999999999
+citeseer,1681,boundary,0.47657725525400235

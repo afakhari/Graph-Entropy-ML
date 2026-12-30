@@ -11,7 +11,8 @@
 زیرساخت یادگیری فعال از چارچوب پژوهشی Fuchsgruber و همکاران (ICML 2024) توسعه یافته و مدل GCN پیش‌بینی خواص از نمونه مرجع ECHO اقتباس شده است. تفکیک مشارکت‌های این پژوهش از اجزای استفاده‌شده، همراه با منابع و مجوزها، در [NOTICE.md](NOTICE.md) آمده است.
 
 ## نقطه شروع
-- [مقاله انگلیسی کامل و راهنمای کامپایل LaTeX](paper/README.md)
+- [مقاله نهایی انگلیسی و راهنمای کامپایل](paper/README.md)
+- [ارائه نهایی فارسی ۱۴ اسلایدی و کد تولید](presentation/README.md)
 - [نتایج نهایی پنج‌بذری و محدودیت‌ها](research_evidence/revision_2026_12_30/README.md)
 - [پاسخ مستند به اصلاحات استاد](docs/research/INSTRUCTOR_RESPONSE_FA.md)
 - [نتایج تاریخی سه‌بذری](research_evidence/CORE_RESULTS.md)

@@ -1,17 +1,17 @@
-# Instructor revision — frozen protocol (results pending)
+# Instructor revision — frozen protocol (completed)
 
 The historical E08/E13 and graph regression archives are unchanged. This revision
-fixes CPU early-stopping checkpoint aliasing and separates random streams; do not
+fixes CPU early-stopping checkpoint aliasing and uses separate explicit random streams; do not
 pool historical runs with new ones. The old runner remains for historical reproduction,
 but the corrected checkpoint code means exact old numerical results require the old
 commit. New protocol: Cora-ML and CiteSeer, 42–46, 20 extra single-node labels, GCN
 max 300 epochs, validation-loss early stopping (patience 50, min_delta .001).
-Same initial oracle-balanced labels, masks and per-round model/dropout random streams
-within each seed. Validation label cost is unchanged and must be disclosed.
+Same initial oracle-balanced labels and masks within each seed. Explicit acquisition
+streams are phase-separated; the original CPU code does not fully reseed the global
+PyTorch RNG each phase, so complete model/dropout stream isolation is not established. Validation label cost is unchanged and must be disclosed.
 Primary endpoint normalized macro-F1 AULC; final macro-F1 is co-reported;
 accuracy/AULC secondary. Sample SD (n-1). Differences are full minus baseline
-in percentage points, paired within dataset/seed. No superiority or significance
-claim before results.
+in percentage points, paired within dataset/seed. No universal superiority or significance claim; see the completed evidence report.
 
 ## Core (60 runs)
 Random, degree_matched (degree of the same unweighted simple graph used by entropy),
@@ -65,7 +65,7 @@ validation/test splits, disjoint masks and no repeated queries. These checks do
 not independently guarantee every aspect of a method implementation.
 
 When sharing outputs, zip results_matched_revision after stopping/completing;
-the folder is ignored by Git. Do not commit raw checkpoints or fabricate results.
+the folder is ignored by Git. Do not commit individual raw checkpoints or fabricate results. Keep the verified source ZIPs intact.
 
 
 ## Additional diagnostics and graph regression
@@ -86,3 +86,7 @@ No regeneration of 10,000 graphs is required.
 For a one-command Windows preflight and overnight AL run, use
 `run_overnight.bat core` (or `run_overnight.bat all`). It exits on a failed
 unit test or smoke run instead of spending the night on invalid results.
+
+## Completed result set
+
+[Current five-seed results and audit](../../research_evidence/revision_2026_12_30/README.md). All 150 original runs and 10 regression runs are complete; 3 interrupted timings have been remeasured and 360 model-free benchmark records inspected. Do not rerun the old output folders against a newer Git commit.

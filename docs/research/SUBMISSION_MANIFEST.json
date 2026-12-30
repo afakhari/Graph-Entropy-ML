@@ -1,0 +1,32 @@
+{
+  "status": "Final local deliverables rendered and visually reviewed; source files committed in Git. Binary exports delivered separately to author.",
+  "paper": {
+    "source": "paper/submission.tex",
+    "compiler": "pdfLaTeX (latexmk)",
+    "pages": 7,
+    "source_sha256": "678d9460c1634e829d1c8955a164a202af1db1bd8d6b0f1b5cc38e917259c8c2",
+    "source_git_blob": "260524264db92eb873af3048d3b5fa680e3ce20f",
+    "pdf": {
+      "name": "Graph_Entropy_Final_Article.pdf",
+      "bytes": 296344,
+      "sha256": "5a276ca25af76f35e1658ef811a73732d7d28fe7dd063268fe9dd73d75dea5b3"
+    }
+  },
+  "presentation": {
+    "source": "presentation/build_graph_entropy_defense.py",
+    "source_sha256": "8c9b73e62166b1f909cb299a8b996fb26d1ba802ef16bdf24f2f0ebde03a878f",
+    "source_git_blob": "278ba9edbf854392ed37884c7cb27a479ef36585",
+    "slides": 14,
+    "pptx": {
+      "name": "Graph_Entropy_Defense_FA.pptx",
+      "sha256": "c95b73deb5016e996e0336558befa815be245a599228324508eb6a0502db3064"
+    },
+    "pdf": {
+      "name": "Graph_Entropy_Defense_FA.pdf",
+      "bytes": 511884,
+      "sha256": "7ebe0baebab59e1d04e3accf32880dbace18dba1f7636c80270fa0c4cff14841"
+    }
+  },
+  "evidence": "research_evidence/revision_2026_12_30",
+  "raw_archive_status": "Author retains original ZIPs; SHA-256 and independent checker in evidence directory. Full-precision CSV text is published, with normalized LF line endings."
+}

@@ -3,7 +3,7 @@
 **Amirali Fakhari — Iran University of Science and Technology**  
 Instructor: Dr. Alaeian
 
-[Persian guide](README_FA.md) · [Research article (revised)](paper/README.md) · [Current five-seed results](research_evidence/revision_2026_12_30/README.md) · [Historical results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](docs/research/RUN_FOUNDATION_FA.md)
+[Persian guide](README_FA.md) · [Final submission article](paper/submission.tex) · [Persian defense presentation](presentation/README.md) · [Current five-seed results](research_evidence/revision_2026_12_30/README.md) · [Historical results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](docs/research/RUN_FOUNDATION_FA.md)
 
 ## Research scope
 
@@ -66,10 +66,10 @@ Windows CPU setup: Python 3.11 (64-bit), then `install.bat` (MSVC Build Tools ma
 
 See the [CPU guide](docs/research/RUN_FOUNDATION_FA.md) for graph regression. The matched runner supports explicit datasets, seeds and methods; choose the historical dataset-specific strategy set when reproducing archived experiments. The legacy `run.bat` is a separate five-method experiment, not the complete matched benchmark.
 
-To compile the article from `paper/`, run:
+To compile the final submission article from `paper/`, run:
 
 ```sh
-latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error submission.tex
 ```
 
 ## Attribution and licensing
