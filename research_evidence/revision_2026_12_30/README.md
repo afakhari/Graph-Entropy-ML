@@ -115,3 +115,13 @@ Independent selection benchmark: 12 model-free strategies x 2 datasets x 5 seeds
 - Instructor requests completed: five seeds; mean/sample SD for final Macro-F1, accuracy and both AULCs; entropy removal and degree control; 300/200 epoch caps with actual epoch evidence. Additional retraining is not required to report these measured results. 
 
 The defensible conclusion is conditional: entropy features complement a compact GCN for diameter prediction; in active labeling, community coverage and degree account for much of the benefit of structural selection. The study establishes useful empirical controls and a transparent distinction between topology information and label informativeness, not a new universally superior acquisition algorithm.
+
+## Verify against the original archives
+
+Place the three unchanged ZIPs in one local directory. With Python 3.11, NumPy, pandas and the project PyTorch environment, run from the repository root (do not use Python's optimized -O mode, which disables assertions):
+
+```bat
+.venv\Scripts\python.exe research_evidence\revision_2026_12_30\verify_revision_archives.py .
+```
+
+Use an explicit directory instead of `.` if the ZIPs are elsewhere. The checker validates archive SHA-256, raw hashes, masks, acquisitions, stored curves, training counts, regression predictions, timing reruns and benchmark records, compares the committed rounded seed-level tables, and exports full-precision CSVs to `results_revision_verified`. No fitting, dataset download, or changes to source ZIPs are required. Run on the supplied trusted archives only. The checker was exercised against the supplied originals before publication.
