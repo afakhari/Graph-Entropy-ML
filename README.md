@@ -3,81 +3,62 @@
 **Amirali Fakhari — Iran University of Science and Technology**  
 Instructor: Dr. Alaeian
 
-[Persian guide](README_FA.md) · [Final submission article](paper/submission.tex) · [Persian defense presentation](presentation/README.md) · [Current five-seed results](research_evidence/revision_2026_12_30/README.md) · [Historical results](research_evidence/CORE_RESULTS.md) · [Reproduction guide](docs/research/RUN_FOUNDATION_FA.md)
+[راهنمای فارسی](README_FA.md) · [Final article](paper/README.md) · [Defense presentation](presentation/README.md) · [Experimental evidence](research_evidence/README.md)
+
+## Start here
+
+| Deliverable | Location |
+|---|---|
+| Final English article | [Self-contained LaTeX source](paper/submission.tex) and [build instructions](paper/README.md) |
+| Persian defense (14 slides, with notes) | [Presentation source and instructions](presentation/README.md) |
+| Five-seed results and scientific analysis | [Current results](research_evidence/revision_2026_12_30/README.md) |
+| Full-precision seed metrics and learning curves | [Evidence tables](research_evidence/revision_2026_12_30/full_precision/README.md) |
+| Instructor's requested revisions | [Persian response](docs/research/INSTRUCTOR_RESPONSE_FA.md) |
+| Reproduction and audit | [Documentation](docs/README.md) |
 
 ## Research scope
 
-This empirical study investigates two related questions: whether graph entropy features improve prediction of structural graph properties, and whether graph-aware acquisition scores improve active node labeling under a fixed label budget.
+This study evaluates graph entropy as a structural descriptor for graph-property regression and as a vertex score for active node labeling. It uses a corpus of 10,000 synthetic connected graphs, paired regression on a 600-graph subset, and a controlled active-learning experiment on Cora-ML and CiteSeer.
 
-- **Graph regression:** 10,000 synthetic connected simple graphs from six families; Random Forest prediction of diameter and adjacency spectral radius, with paired entropy feature ablations and classical baselines. Density is computed exactly.
-- **Graph neural networks:** plain GCN and entropy-augmented GCN on a common 600-graph subset (384/96/120 train/validation/test), five paired seeds, 200 epochs; matched RF comparator.
-- **Active learning:** 150 matched GCN runs on Cora-ML and CiteSeer, five seeds, 20 single-node acquisitions per run. Includes structural entropy, community coverage and their combination, alongside dataset-specific baselines.
+The completed revision comprises 150 classification runs (15 policies × two graphs × five seeds, 20 additional labels per run, 3,150 GCN fits), 10 graph-regression runs, three matching timing reruns, and 360 independent model-free acquisition measurements.
 
-## Research contributions
-
-The contribution of this course project is an empirical investigation of graph entropy, not a new general-purpose graph learning framework. The project-specific work comprises:
-
-- Construction and validation of a 10,000-graph synthetic corpus across six graph families; paired Random Forest feature ablations for diameter and adjacency spectral radius, with classical numerical baselines.
-- Implementation and numerical verification of fixed-partition structural entropy and vertex-level attribution, plus a controlled experiment on label placement and topology.
-- Comparison of community coverage, structural entropy and their combination under matched active-learning budgets on Cora-ML and CiteSeer, including 150 audited runs and degree controls.
-- A matched comparison of plain and entropy-augmented graph-level GCNs, with recorded predictions, split identifiers and a Random Forest comparator.
-- Reproducible result exports, integrity manifests, and an English research article documenting methods, positive and negative findings, and limitations.
-
-The active-learning infrastructure extends the published ICML 2024 framework by Fuchsgruber et al.; the graph-level GCN adapts the ECHO reference example. The study's contributions are the extensions, experimental design and analysis rather than authorship of those frameworks. Component-level provenance and licenses are documented in [NOTICE.md](NOTICE.md).
-
-## Measured findings (current revision)
+## Main findings
 
 | Comparison | Result |
 |---|---|
-| RF with normalized entropy features vs baseline (historical corpus study) | MAE reduction 5.81–9.25% in four exploratory comparisons |
-| Entropy-augmented GCN vs plain GCN (five paired seeds) | Diameter MAE 2.179 → 1.661; spectral radius MAE 0.625 → 0.557 |
-| Structural coverage vs community coverage | Macro-F1 AULC +5.94 pp Cora-ML; +0.99 pp CiteSeer |
-| Structural coverage vs degree coverage | +0.17 pp Cora-ML; −0.63 pp CiteSeer |
-| Hybrid vs random | +6.60 pp Cora-ML; +1.55 pp CiteSeer |
-| Timing validation | Three interrupted runs reproduced identically; 360 valid selection measurements |
+| Structural coverage vs entropy-free community coverage | Macro-F1 AULC +5.94 pp (Cora-ML), +0.99 pp (CiteSeer) |
+| Structural coverage vs degree coverage | +0.17 pp, −0.63 pp |
+| Hybrid random/structural coverage vs random | +6.60 pp, +1.55 pp |
+| GCN with entropy vs plain GCN | Diameter MAE 2.179 → 1.661; spectral-radius MAE 0.625 → 0.557 |
+| Selection timing | First graph preprocessing dominates the measured cost of structural coverage |
 
-The evidence supports a conditional benefit of entropy rather than a universal ranking. The primary evaluation, four metrics with sample SD, paired/factorial contrasts, convergence and timing are in the [current evidence report](research_evidence/revision_2026_12_30/README.md). Five seeds and reused graph populations constrain inference. Historical data are separate. The original new ZIPs are retained by the author and identified by SHA-256, not claimed to be uploaded here.
+Entropy augmentation improves mean diameter prediction in all five paired seeds, while RF retains lower mean error. The node-labeling results show why both degree and community coverage are necessary controls. The evidence does not establish universal superiority or equivalence. See the [full analysis](research_evidence/revision_2026_12_30/README.md) for statistical uncertainty, all methods and limitations.
 
-## Repository map
+## Repository structure
 
-| Path | Purpose |
-| --- | --- |
-| [paper/](paper/) | Article source, bibliography, measured tables and generated figures |
-| [graph_properties/](graph_properties/) | Graph generation, entropy, RF, GNN and validation |
-| [graph_al/](graph_al/) | Active-learning framework and acquisition integration |
-| [config/](config/) | Experiment configurations |
-| [research_evidence/](research_evidence/) | Archived results, audit tables and integrity manifest |
-| [third_party/](third_party/) | Third-party code and attribution |
-| [docs/](docs/) | Research protocols, reproduction guides and upstream documentation |
-| [presentation/](presentation/) | Presentation source materials |
+| Directory | Role |
+|---|---|
+| [paper/](paper/) | Final article, plus preserved extended/historical manuscript |
+| [presentation/](presentation/) | Current defense source; historical NotebookLM resources separated |
+| [research_evidence/](research_evidence/) | Current numerical results, full-precision data, earlier evidence and integrity checks |
+| [graph_al/](graph_al/) · [config/](config/) | Active-learning implementation and configurations |
+| [graph_properties/](graph_properties/) | Graph corpus, entropy computation and regression |
+| [docs/](docs/) | Protocols, reproducibility, literature and provenance |
+| [scripts/legacy/](scripts/legacy/) | Earlier experiment/recovery entry points, not current benchmarks |
+| [third_party/](third_party/) | Attributed third-party components |
 
-## Reproduce or inspect
+## Inspect or reproduce
 
-No retraining is required to inspect recorded results. The main branch contains the research source and evidence; the original research branch remains preserved.
+No training is required to inspect the published results. The repository includes the full-precision numerical tables and the final article and presentation sources. The author's three new original ZIPs and compiled PDF/PPTX exports were delivered separately; hashes identify them in the [archive manifest](research_evidence/revision_2026_12_30/source_archives.json) and [submission manifest](docs/research/SUBMISSION_MANIFEST.json).
 
-Windows CPU setup: Python 3.11 (64-bit), then `install.bat` (MSVC Build Tools may be needed). Existing compatible environments can be reused.
+Windows CPU setup: Python 3.11 (64-bit), then `install.bat` if a compatible environment is not already available. For checking the supplied original ZIPs without training, from the repository root:
 
 ```bat
-.venv\Scripts\python.exe import_evidence.py
-.venv\Scripts\python.exe -m unittest graph_properties.test_foundation
-.venv\Scripts\python.exe test_entropy_scores.py
-.venv\Scripts\python.exe run_matched_local.py --dry-run
+.venv\Scripts\python.exe research_evidence\revision_2026_12_30\verify_revision_archives.py .
 ```
 
-See the [CPU guide](docs/research/RUN_FOUNDATION_FA.md) for graph regression. The matched runner supports explicit datasets, seeds and methods; choose the historical dataset-specific strategy set when reproducing archived experiments. The legacy `run.bat` is a separate five-method experiment, not the complete matched benchmark.
-
-To compile the final submission article from `paper/`, run:
-
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error submission.tex
-```
+For prospective experiments, the [five-seed protocol](docs/research/REVISION_PROTOCOL.md) and [timing follow-up](docs/research/TIMING_REVISION.md) identify the current runners: `run_overnight.bat`, `run_gnn_revision.py`, and `run_timing_revision.bat`. Existing output manifests pin the original source commits; do not resume old results against a different checkout. Earlier results and tools are preserved for historical comparison, not pooled with the revision.
 
 ## Attribution and licensing
 
-Component-level attribution, project-specific contributions and license information are recorded in [NOTICE.md](NOTICE.md). The original [LICENSE](LICENSE) and [upstream documentation](docs/UPSTREAM.md) are preserved. Dataset redistribution requires separate permission where applicable.
-
-## Instructor revision (completed)
-
-[Five-seed protocol](docs/research/REVISION_PROTOCOL.md) · [Timing follow-up](docs/research/TIMING_REVISION.md) · [Persian response to instructor](docs/research/INSTRUCTOR_RESPONSE_FA.md).
-
-The recorded study is complete; no retraining is needed to inspect the tables. For prospective reproduction only, use run_overnight.bat all, run_gnn_revision.py and run_timing_revision.bat. Preserve existing result directories and source commits; the original run manifests pin those versions.
+The project extends the active-learning framework of Fuchsgruber et al. (ICML 2024) and adapts the ECHO graph-regression reference. Its contributions are the experimental design, structural acquisition extensions, feature ablations, and empirical analysis. See [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and [upstream documentation](docs/UPSTREAM.md). Dataset redistribution remains subject to applicable permissions.

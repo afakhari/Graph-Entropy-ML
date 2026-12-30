@@ -20,7 +20,7 @@ def main():
     p.add_argument("--methods", nargs="+", choices=METHODS + EXTRA_METHODS, default=list(METHODS))
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[2]
     os.chdir(root)
     out = (a.out or Path("results_matched_local" if a.data == "cora_ml" else "results_matched_citeseer")).resolve()
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", WANDB_MODE="disabled",

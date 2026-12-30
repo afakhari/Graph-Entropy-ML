@@ -1,19 +1,10 @@
-# راهنمای استفاده — NotebookLM / Graph Entropy (E36)
+# NotebookLM — current research sources
 
-بسته منابع برای تولید ارائه است، نه فایل پاورپوینت یا ارائه نهایی. زبان ارائه فارسی تخصصی، ۲۴ اسلاید، ۳۰ دقیقه. **مقاله مرجع انگلیسی E36** است. بسته را استخراج کنید؛ فایل ZIP را به‌عنوان منبع وارد نکنید.
+Use a fresh notebook with the following sources, in this order:
+1. The final compiled article (from [submission.tex](../../paper/submission.tex)).
+2. [Persian five-seed research brief](final_revision_brief_FA.md).
+3. [Current evidence report](../../research_evidence/revision_2026_12_30/README.md).
 
-## ورود منابع (پیشنهاد: Notebook تازه)
-1. در https://notebooklm.google.com یک Notebook جدید بسازید. ارائه قبلی NotebookLM را منبع نکنید.
-2. ابتدا فایل‌های شماره 00 تا 07 را (هشت فایل) از پوشه استخراج‌شده به Sources اضافه کنید. 00 مقاله مرجع، 01 خلاصه، 02 سناریو، 03 جدول اعداد، 04 فرمول، 05 منابع/اصطلاحات، 06 قواعد علمی و طراحی، 07 اطلس ۱۰ شکل واقعی است. فایل 03 به‌تنهایی تمام نتایج اصلی و مقایسه‌های زوجی را متنی ارائه می‌کند.
-3. در صورت نیاز به اعداد کامل، فایل‌های CSV از 08_Data را نیز اضافه کنید؛ مهم‌ترین‌ها learning_curves.csv، active_summary.csv، entropy_feature_ablation.csv، gnn_entropy_comparison.csv، label_placement.csv و paired_gnn_errors.csv هستند. فایل BibTeX، JSON و کد Python برای بازتولید/کنترل هستند، نه منابع لازم برای NotebookLM. تصاویر PNG در 09_Verified_Figures برای درج مستقیم یا جایگزینی دستی در فایل خروجی‌اند؛ می‌توانید موارد مهم را جداگانه نیز به Sources بدهید. اطلس PDF همه تصاویر را یکجا دارد.
-4. Studio > Slide Deck > Customize. نوع Presenter Slides، زبان Persian، طول Long (در صورت وجود در حساب). متن 10_Generation_Prompt.txt را در کادر دستور اختصاصی کپی کنید. اگر Review outline notes فعال است آن را روشن کنید؛ طرح را با 02 تطبیق دهید و سپس تولید کنید. تعداد و ترتیب اسلاید تضمین‌شده نیست.
-5. خروجی را به PDF یا PowerPoint (در صورت ارائه گزینه در حساب) دانلود کنید. همه اعداد، نمودارها و معادلات را با 03/04/07 مقایسه کنید. اگر NotebookLM منحنی جدید ساخته، آن را با PNG واقعی جایگزین کنید. جدول دقیق بهتر از نمودار جعلی است. خروجی قبلی مبنای علمی نیست.
+Use the full-precision tables only where necessary. Request a Persian presentation and check every generated figure and number against the current evidence. The separately generated [14-slide defense](../README.md) is the primary editable presentation.
 
-راهنمای رسمی: https://support.google.com/gemininotebook/answer/16757456 و https://support.google.com/gemininotebook/answer/16215270 . NotebookLM ممکن است حتی با منابع معتبر خطای بصری و factual داشته باشد؛ بررسی نهایی ضروری است. حساب NotebookLM کاربر در این مرحله مستقیماً استفاده نشده است.
-
-## بازتولید (اختیاری)
-در شاخه main، پس از دریافت سورس مقاله E36 و آرشیوهای E30، از ریشه مخزن:
-`python presentation/notebooklm/build_assets.py --repo . --article paper/main.pdf --out notebooklm_export`
-نیاز به Python و pandas/numpy/matplotlib/networkx/tabulate دارد. ابتدا PDF E36 را با دستور README مقاله بسازید یا مسیر فایل E36 موجود را بدهید. نسخه محلی PDF در بسته SHA256=009b6247aa358f89c6fc6ab47bd018f30c9f22efe8f70122dfa7681b1e3aca94؛ بازکامپایل ممکن است بایت‌های متفاوت تولید کند. اسکریپت فقط داده‌ها را می‌خواند، نمودار و جدول می‌سازد و checksum خروجی‌ها را ثبت می‌کند. هیچ آموزش مدل یا CI اجرا نمی‌شود.
-
-منابع اصلی: کامیت شواهد 22cd33f و مقاله d69c6be؛ GitHub مرجع سورس و داده است. PNGها با برچسب انگلیسی (به‌منظور حفظ جهت و خوانایی) و متن اسلاید فارسی طراحی شده‌اند.
+Earlier E36 resources are in [legacy_e36/](legacy_e36/README.md); do not import them into the current notebook because they contain earlier experimental results.

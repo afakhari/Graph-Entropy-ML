@@ -41,3 +41,21 @@ Thumbs.db
 /smoke_results/
 /notebooklm_export/
 /presentation_export/
+
+# Local verification exports and Windows build products
+/results_revision_verified/
+/dataset_pilot/
+/graph_al/utils/_sbm.c
+
+# Local research transfer packages (tracked evidence under research_evidence is retained)
+/results*.zip
+/property_results*.zip
+/dataset-pilot-*.zip
+/github_evidence_upload.zip
+/revision_audit.zip
+/final_revision_analysis.zip
+/Graph_Entropy_*.zip
+/Graph_Entropy_*.pdf
+/Graph_Entropy_*.pptx
+/presentation/Graph_Entropy_Defense_FA.pptx
+/presentation/Graph_Entropy_Defense_FA.pdf
