@@ -1,0 +1,14 @@
+# Manuscript review and revision — 2026-12-31
+
+Source: comprehensive integrated manuscript at commit `4d0ff53325a3d2b1a0e582ecd517edd521a538b0`. This is an editorial and scientific self-review, not an external journal peer review or acceptance decision.
+
+| Review issue | Disposition |
+|---|---|
+| Focus and contribution | Title, abstract, research questions, results ordering, discussion and conclusion now foreground active node acquisition. Graph-property regression remains a substantial complementary study. No claim of new entropy mathematics, complete SES reproduction or universal superiority. |
+| Historical evidence | The 39 preliminary classification runs and single-seed 15-epoch GCN comparisons, including adverse results and per-family errors, are preserved verbatim in a separately compiled supplement. They are not pooled with the five-seed protocol. The independent RF, classical computation, label placement and numerical identity studies remain in the main manuscript. |
+| Statistical interpretation | A new paired-effect forest plot uses the existing full-precision contrasts and approximate unadjusted 95% Student t intervals, with five paired seeds. The text explicitly contrasts macro-F1 AULC and accuracy AULC; descriptive sign-flip analysis and small-sample limitations remain. |
+| Related work | Comparative table distinguishes measured inherited/local policies from GraphPart and SES conceptual comparisons. Existing bibliography is ordered by first citation, with the full available author information and links for central sources. |
+| Editorial quality | Reduced redundant historical and operational narrative, added standard article title/abstract and metadata, separated timing reconciliation, retained mathematical derivations and all substantive current analyses. |
+| Verification | All 27 original quantitative table data bodies retained unchanged in the two documents. All 240 current classification mean/SD values checked against the full-precision verified summary at two-decimal precision. All 29 bibliography entries retained. Both documents compile with pdfLaTeX via latexmk; final logs checked for overfull boxes and unresolved citations/references; rendered pages inspected. |
+
+No experiments were retrained and no original performance figures were modified. The independent archive audit does not establish independently regenerated predictions for all classification checkpoints. Two citation graphs, five seeds, reused test populations, the original CPU RNG behavior and the non-capacity-matched regression augmentation remain limitations. Author-held raw revision ZIPs remain external to GitHub. The presentation is unchanged, per the author's instruction. The revision improves the scientific presentation of the completed project; it does not constitute an external publication decision.

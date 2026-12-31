@@ -1,26 +1,68 @@
 {
-  "article": "31 pages; 27 tables; 14 figures; 29 references",
+  "article": "29 pages; 22 scientific tables; 15 figures; 29 references",
   "compiler": "pdfLaTeX via latexmk",
-  "validation": "Final log checked for overfull boxes and unresolved references/citations; rendered visual inspection; all listed Git blobs compared with local content identifiers.",
+  "validation": "Final compilation logs checked for overfull boxes and unresolved references/citations; rendered pages visually reviewed. All 27 original quantitative table data bodies preserved across main and supplementary documents. 240 current classification mean/SD values checked against verified full-precision summaries. Updated artifact Git blob identifiers verified against local files.",
   "source_preparation_commit": "63c3362eddb86aeba5a7c43bca4632f2b560408f",
   "artifacts": [
     {
-      "path": "paper/comprehensive/main.tex",
-      "bytes": 103050,
-      "sha256": "4521d76556e8d96b245db6ed70d8a654472b49f435af1dbd5dd21f886ae6317f",
-      "git_sha": "a78a3ec2e82a6d2777eb98c1d4edfd4a63a99a8c"
-    },
-    {
       "path": "paper/comprehensive/article.pdf",
-      "bytes": 697943,
-      "sha256": "c30c0f2c5f86c281b2ea031940cfa1d6364b933d566c670406a3cb25e1dae372",
-      "git_sha": "582f691d18139f19f6de0bb372d91fb4987d51c0"
+      "bytes": 685515,
+      "sha256": "fe6ab9373db0c33fac7ffbd89478a97076aeda7210a19859095a5242c51205ee",
+      "git_sha": "0e2fea76471f7eeb334ca9c887487e752a195155"
     },
     {
-      "path": "paper/comprehensive/README.md",
-      "bytes": 773,
-      "sha256": "26a9f19d8f4255f8a64def70d2396a196a6d4c2cffc5598eacfb1bcca578bfb5",
-      "git_sha": "8088c0af2adf01a8ac642751100c972493ec7dfa"
+      "path": "paper/comprehensive/evidence/budget_paired_contrasts.csv",
+      "bytes": 14309,
+      "sha256": "d119003528bf7e7135750c4d19e98b3ae4c3f64d018fd52cb7c389e0ece68d6a",
+      "git_sha": "100c44ffac14c7aa17e67979ec9d028952d35d5a"
+    },
+    {
+      "path": "paper/comprehensive/evidence/label_coverage_final_summary.csv",
+      "bytes": 3886,
+      "sha256": "503a13995af9fa474bae91f9e0feeffb30f140485c9c90c06224a3b15fa01f1a",
+      "git_sha": "c4f1736108af742d4f91d4a1d25c91c27ed2400e"
+    },
+    {
+      "path": "paper/comprehensive/evidence/query_overlap.csv",
+      "bytes": 2105,
+      "sha256": "c87063bca815bfff1a7a5580a2ca84eef8046cb4c24b29fe00c7a273a7015e65",
+      "git_sha": "c76fcab2a3b1990cbb10d3ada51d027b0debd9ad"
+    },
+    {
+      "path": "paper/comprehensive/evidence/regression_family_summary.csv",
+      "bytes": 1826,
+      "sha256": "26751d9d00b025a7df30a16a76232d54329494a62df1afd1f9f2a3c34f294594",
+      "git_sha": "0f47a481756162fff1ed465bc3fcad8a8efde5dd"
+    },
+    {
+      "path": "paper/comprehensive/evidence/regression_graph_win_summary.csv",
+      "bytes": 711,
+      "sha256": "1e408578663536d536a1d3d9b2dbb87c486e11d861ef316081d1786b895dea8d",
+      "git_sha": "2b356ed69298b438977a0bcbd7c8044bb1063ffe"
+    },
+    {
+      "path": "paper/comprehensive/evidence/selection_timing_median.csv",
+      "bytes": 2938,
+      "sha256": "7d1e59db20f54f87f9e9bdeb8fcee2a41da7922035762301462eb8096f15d493",
+      "git_sha": "d6e4b83879fce8b93592e8349a382e9c3d1c2df6"
+    },
+    {
+      "path": "paper/comprehensive/evidence/split_counts.csv",
+      "bytes": 403,
+      "sha256": "341b4759850ec1549ff79a4dcd9a99ee0492345077957988f043a20d358b0894",
+      "git_sha": "b90397db999cab73dd075eae0b8295e7bd346167"
+    },
+    {
+      "path": "paper/comprehensive/evidence/verified_graph_score_diagnostics.csv",
+      "bytes": 1110,
+      "sha256": "6ab57824e18589bb8a72dc851457619cc4cad15d1ea5181794b856b1cca7bc9f",
+      "git_sha": "85ab40b9d2f4c8ee9f1f597104cfb7b33b93d442"
+    },
+    {
+      "path": "paper/comprehensive/evidence/verified_selected_profiles.csv",
+      "bytes": 6111,
+      "sha256": "936a2964063aa96eae9e6c3f7b4899d264aa4d65377b8361a67f90abf3547931",
+      "git_sha": "a6601480bc74cf29b472590f6b05c6ed4a470289"
     },
     {
       "path": "paper/comprehensive/figures/accuracy_core_curves.pdf",
@@ -65,6 +107,12 @@
       "git_sha": "9f8407f0b2524f4a2689f523e814849a4f308c78"
     },
     {
+      "path": "paper/comprehensive/figures/paired_acquisition_effects.pdf",
+      "bytes": 15487,
+      "sha256": "e146df4745e45a8646229e18e70d93c69d2f502399a9674d3e97d4d003987c87",
+      "git_sha": "395e6b3ee01403189b417baf4d9b0a7f463dc15c"
+    },
+    {
       "path": "paper/comprehensive/figures/regression_by_family.pdf",
       "bytes": 17181,
       "sha256": "76767f0afef3b85f49bce067acfc6157e484e5bf213087d5eb79c6c9a88badcd",
@@ -89,59 +137,43 @@
       "git_sha": "c9fb10caffddd3f8ce638afa3f5a9fbacc4ab43c"
     },
     {
-      "path": "paper/comprehensive/evidence/budget_paired_contrasts.csv",
-      "bytes": 14309,
-      "sha256": "d119003528bf7e7135750c4d19e98b3ae4c3f64d018fd52cb7c389e0ece68d6a",
-      "git_sha": "100c44ffac14c7aa17e67979ec9d028952d35d5a"
+      "path": "paper/comprehensive/main.tex",
+      "bytes": 98641,
+      "sha256": "f6a69286cc917ed7f5a48c18ddb0b1db879d0ab83e6ed726f76196507b6d78e4",
+      "git_sha": "a1b2bf580b06381738c19aaefe588c4a5342b4bc"
     },
     {
-      "path": "paper/comprehensive/evidence/label_coverage_final_summary.csv",
-      "bytes": 3886,
-      "sha256": "503a13995af9fa474bae91f9e0feeffb30f140485c9c90c06224a3b15fa01f1a",
-      "git_sha": "c4f1736108af742d4f91d4a1d25c91c27ed2400e"
+      "path": "paper/comprehensive/plot_paired_effects.py",
+      "bytes": 2201,
+      "sha256": "a4a2cfb435b2a3836ce886c390cf990b7c0866553e37d950837d7354311d0c5a",
+      "git_sha": "3ae3057161475baf23612313b2dd13d87c8f4b03"
     },
     {
-      "path": "paper/comprehensive/evidence/regression_family_summary.csv",
-      "bytes": 1826,
-      "sha256": "26751d9d00b025a7df30a16a76232d54329494a62df1afd1f9f2a3c34f294594",
-      "git_sha": "0f47a481756162fff1ed465bc3fcad8a8efde5dd"
+      "path": "paper/comprehensive/README.md",
+      "bytes": 1761,
+      "sha256": "c5d5687628a4bbe1189e17e15be75ca6705f0f2ac3da8b477d6720aaa24182fc",
+      "git_sha": "68ccc2edb1db3eb59611705953c27bbc013d23f6"
     },
     {
-      "path": "paper/comprehensive/evidence/regression_graph_win_summary.csv",
-      "bytes": 711,
-      "sha256": "1e408578663536d536a1d3d9b2dbb87c486e11d861ef316081d1786b895dea8d",
-      "git_sha": "2b356ed69298b438977a0bcbd7c8044bb1063ffe"
+      "path": "paper/comprehensive/REVISION_REVIEW.md",
+      "bytes": 2839,
+      "sha256": "66a341f4cbc0e14c90b5ef59d355af3911225aa93884221c78bafdfc16b4edb4",
+      "git_sha": "7d01481beb24b858ef430068cdc768ce3957f017"
     },
     {
-      "path": "paper/comprehensive/evidence/verified_graph_score_diagnostics.csv",
-      "bytes": 1110,
-      "sha256": "6ab57824e18589bb8a72dc851457619cc4cad15d1ea5181794b856b1cca7bc9f",
-      "git_sha": "85ab40b9d2f4c8ee9f1f597104cfb7b33b93d442"
+      "path": "paper/comprehensive/supplementary.pdf",
+      "bytes": 267680,
+      "sha256": "e3c7676d280b76d22fd76469d130574e3bc2f28ef623eaa0a482e7dd11d00137",
+      "git_sha": "20275849e4369545b49ff751e991ca7ba40f1ed7"
     },
     {
-      "path": "paper/comprehensive/evidence/verified_selected_profiles.csv",
-      "bytes": 6111,
-      "sha256": "936a2964063aa96eae9e6c3f7b4899d264aa4d65377b8361a67f90abf3547931",
-      "git_sha": "a6601480bc74cf29b472590f6b05c6ed4a470289"
-    },
-    {
-      "path": "paper/comprehensive/evidence/query_overlap.csv",
-      "bytes": 2105,
-      "sha256": "c87063bca815bfff1a7a5580a2ca84eef8046cb4c24b29fe00c7a273a7015e65",
-      "git_sha": "c76fcab2a3b1990cbb10d3ada51d027b0debd9ad"
-    },
-    {
-      "path": "paper/comprehensive/evidence/selection_timing_median.csv",
-      "bytes": 2938,
-      "sha256": "7d1e59db20f54f87f9e9bdeb8fcee2a41da7922035762301462eb8096f15d493",
-      "git_sha": "d6e4b83879fce8b93592e8349a382e9c3d1c2df6"
-    },
-    {
-      "path": "paper/comprehensive/evidence/split_counts.csv",
-      "bytes": 403,
-      "sha256": "341b4759850ec1549ff79a4dcd9a99ee0492345077957988f043a20d358b0894",
-      "git_sha": "b90397db999cab73dd075eae0b8295e7bd346167"
+      "path": "paper/comprehensive/supplementary.tex",
+      "bytes": 11789,
+      "sha256": "a3a6a60c537c6e4fd6081af257355a94a1cd3dbef7a8d951fc519ea5b89c7b05",
+      "git_sha": "5939354a7fc8cd3bd24a276a9320defc87cd87b9"
     }
   ],
-  "raw_data": "Author-held revision archives identified by research_evidence/revision_2026_12_30/source_archives.json; no new model training."
+  "raw_data": "Author-held revision archives identified by research_evidence/revision_2026_12_30/source_archives.json; no new model training.",
+  "supplementary": "3 pages; 6 tables (superseded preliminary experiments and timing reconciliation)",
+  "previous_manuscript_commit": "4d0ff53325a3d2b1a0e582ecd517edd521a538b0"
 }

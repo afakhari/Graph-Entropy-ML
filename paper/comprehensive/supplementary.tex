@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,microtype,hyperref,fancyhdr,titlesec,caption,enumitem,placeins,longtable,amssymb,needspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{17364C}
+\definecolor{teal}{HTML}{137C80}
+\definecolor{slate}{HTML}{586777}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Supplementary Experimental Results},pdfauthor={Amirali Fakhari}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.7em}{}[\color{teal}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Supplementary experimental results}\fancyhead[R]{\small A. Fakhari}\fancyfoot[R]{\color{navy}\thepage}\setlength{\headheight}{14pt}\renewcommand{\headrulewidth}{.3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\resultfigure}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}\caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Supplementary Experimental Results\par}
+\vspace{5pt}
+{\large Structural Entropy for Active Node Selection\par}
+\vspace{5pt}
+Amirali Fakhari\\Iran University of Science and Technology\\December 2026
+\end{center}
+\section{Scope and provenance}
+This companion document preserves preliminary experiments and detailed timing reconciliation. The primary manuscript reports the completed five-seed classification and 200-epoch regression protocols. The preliminary 100-epoch classification study and single-seed 15-epoch GCN study were superseded; their results are not pooled with the current experiments. Differences across protocols cannot be attributed exclusively to training duration because checkpoint handling and random streams also changed. These results include adverse as well as favorable findings. The RF corpus feature ablations, family holdout, classical comparison, controlled label-placement study and mathematical checks address independent questions and remain in the main article.
+\section{Preliminary experimental results}
+\Needspace{4\baselineskip}
+\subsection{Earlier graph regression, 15 epochs and one seed}
+The initial matched 600-graph split used seed 42, the same architecture, 15 epochs, and matched RF. Diameter MAE improved from 4.7770 to 4.0232 (15.78\%), while radius MAE worsened from 1.6432 to 1.6729 even as radius $R^2$ increased. Both validation minima occurred at epoch 15, with standardized MSE approximately 0.7198 and 0.5905 for plain and augmented arms. Of 120 test graphs, diameter absolute error improves on 96 and radius on 72; the latter has mean reduction $-0.030$ but median +0.135. This illustrates how the magnitude of adverse errors can outweigh more frequent small improvements. Table~\ref{tab:oldfamily} preserves the earlier per-family results and shows that the updated five-seed evidence should not be confused with a single split.
+\begin{table}[htbp]\centering\small
+\caption{Earlier matched one-seed GCN regression (120 test graphs, 15 epochs).}\label{tab:oldgnn}
+\begin{tabular}{lrrrr}\toprule Model & Diameter MAE & $R^2$ & Radius MAE & $R^2$\\\midrule
+GCN & 4.7770 & .1383 & 1.6432 & .8149\\ GCN + entropy & 4.0232 & .3317 & 1.6729 & .8250\\ RF & 1.3543 & .9129 & .4012 & .9842\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Earlier one-seed family-level MAE, 15-epoch GCN arms and matched RF. $n$ is the test family count.}\label{tab:oldfamily}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule Family & $n$ & GCN D & SE D & RF D & GCN $\rho$ & SE $\rho$ & RF $\rho$\\\midrule
+ER & 17 & 1.5175 & .9717 & .3211 & 1.4158 & 1.3390 & .6844\\
+BA & 16 & 2.4325 & 1.8966 & .4390 & 1.0220 & .8247 & .3474\\
+WS & 19 & 5.6193 & 4.7256 & 1.6008 & 1.5919 & 1.6520 & .2845\\
+SBM & 25 & 2.0841 & 1.4770 & .4938 & .7389 & 1.3939 & .3831\\
+Tree & 24 & 12.8949 & 11.1018 & 3.3058 & 2.3957 & 2.1974 & .0660\\
+Geometric & 19 & 2.1146 & 2.2509 & 1.4702 & 2.6604 & 2.4112 & .7567\\\bottomrule\end{tabular}\end{table}
+\FloatBarrier
+\Needspace{4\baselineskip}
+\subsection{Earlier three-seed active-learning study}
+The earlier Cora-ML benchmark contained 21 runs (seven methods, seeds 42--44); CiteSeer contained 18 runs (six methods). The original cap was 100 epochs with 20 incremental queries. The original final and normalized AULC values are retained below. On Cora-ML, random led the historical macro-F1 AULC; on CiteSeer structural coverage led by only 0.36 percentage points over random. The contrast with unrestricted structural entropy was favorable on both graphs, while the additional score over community coverage was small and variable. These observations motivated the stronger degree control and expanded protocol, not a post-hoc claim that historical results establish superiority.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Historical Cora-ML: mean $\pm$ sample SD (\%), three seeds, 20 queries.}\label{tab:oldcora}
+\begin{tabular}{lrrrr}\toprule Strategy & Acc. final & Acc. AULC & F1 final & F1 AULC\\\midrule
+Random & $73.33\pm3.48$ & $63.29\pm4.80$ & $72.18\pm1.65$ & $60.61\pm4.80$\\
+AGE & $70.24\pm3.94$ & $61.33\pm6.99$ & $67.26\pm8.40$ & $58.45\pm7.50$\\
+Predictive entropy & $71.37\pm1.54$ & $59.58\pm7.69$ & $65.33\pm1.13$ & $54.30\pm6.17$\\
+Entropy variation & $63.51\pm4.88$ & $58.95\pm3.45$ & $58.49\pm9.58$ & $55.97\pm2.31$\\
+Structural entropy & $66.07\pm4.51$ & $55.92\pm10.48$ & $62.50\pm7.44$ & $52.43\pm11.35$\\
+Community coverage & $69.76\pm5.89$ & $59.51\pm7.53$ & $68.50\pm5.89$ & $57.73\pm5.00$\\
+Structural coverage & $67.38\pm5.78$ & $61.11\pm3.38$ & $65.16\pm4.57$ & $58.78\pm2.73$\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Historical CiteSeer: mean $\pm$ sample SD (\%), three seeds, 20 queries.}\label{tab:oldcite}
+\begin{tabular}{lrrrr}\toprule Strategy & Acc. final & Acc. AULC & F1 final & F1 AULC\\\midrule
+Random & $85.79\pm2.25$ & $81.40\pm2.85$ & $68.22\pm4.54$ & $62.94\pm1.93$\\
+Degree & $82.18\pm3.08$ & $79.40\pm5.55$ & $61.84\pm2.61$ & $59.87\pm5.71$\\
+FeatProp (seq.) & $81.98\pm3.30$ & $78.92\pm6.78$ & $58.45\pm6.97$ & $55.76\pm8.57$\\
+Structural entropy & $82.28\pm3.30$ & $78.97\pm5.65$ & $61.60\pm3.46$ & $59.86\pm6.72$\\
+Community coverage & $87.09\pm1.59$ & $83.71\pm2.79$ & $67.03\pm6.13$ & $62.89\pm4.03$\\
+Structural coverage & $85.39\pm3.73$ & $83.12\pm4.83$ & $65.51\pm3.23$ & $63.29\pm4.23$\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Historical paired macro-F1 AULC differences, structural coverage minus baseline, in percentage points. Three matched seeds; descriptive.}\label{tab:oldpair}
+\begin{tabular}{llrrrrr}\toprule Graph & Baseline & 42 & 43 & 44 & Mean & SD\\\midrule
+Cora-ML & Random & +2.67 & -5.73 & -2.41 & -1.83 & 4.23\\
+Cora-ML & Structural entropy & +18.03 & +.94 & +.07 & +6.35 & 10.13\\
+Cora-ML & Community coverage & +5.70 & -5.12 & +2.56 & +1.05 & 5.57\\
+CiteSeer & Random & +1.15 & +2.20 & -2.27 & +.36 & 2.34\\
+CiteSeer & Structural entropy & +.46 & +3.63 & +6.22 & +3.44 & 2.89\\
+CiteSeer & Community coverage & +6.99 & +1.60 & -7.38 & +.40 & 7.26\\\bottomrule\end{tabular}\end{table}
+The original degree and structural-entropy policies on CiteSeer shared 18, 17 and 17 of 20 newly acquired vertices across the three seeds. The more complete five-seed diagnostics support the same motivation for degree controls. The earlier 39 runs, original model archives, family illustration and plots remain in the repository's \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/paper/generated}{extended manuscript assets}; their protocol is explicitly historical.
+\FloatBarrier
+
+\clearpage
+\section{Timing reconciliation}
+\Needspace{4\baselineskip}
+\subsection{Sleep interruptions and timing integrity}
+The original execution campaign was interrupted by Windows sleep, confirmed by the author and detected by timing anomalies. The three affected runs were repeated under the same original source and protocol with a system-awake request and suspension monitoring. The Cora-ML degree ranking seed 46 and CiteSeer community coverage seed 43 and hybrid seed 42 exactly reproduce initial/split fingerprints, query order, actual and accepted epochs, and both complete metric curves. Only their timing records are replaced. Table~\ref{tab:rerun} gives the measured elapsed values. The corrected sum of 150 wall times is about 11 h 22 min instead of about 21 h 5 min. The remaining 147 original observations are screened, not certified free of short interruptions; they are not the primary basis for isolated acquisition-speed claims. Performance statistics retain all original 150 runs, and the three reproductions are not counted as extra seeds.
+\begin{table}[htbp]\centering\small
+\caption{Three timing reruns; elapsed seconds rounded to one decimal. All recorded performance-curve differences are zero.}\label{tab:rerun}
+\begin{tabular}{llrrr}\toprule Graph & Policy & Seed & Original (s) & Rerun (s)\\\midrule
+CiteSeer & Community coverage & 43 & 27,431.8 & 248.2\\
+CiteSeer & Hybrid coverage & 42 & 7,066.0 & 192.3\\
+Cora-ML & Degree ranking & 46 & 1,217.2 & 287.7\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Historical loss-weight verification}
+The earlier audit compared normalized relative weights of the implemented class-weight formula to effective-number weighting over 819 recorded fits. Maximum relative deviations were 0.92\% for Cora-ML and 1.85\% for CiteSeer. These figures refer only to the preliminary protocol, not the 3,150 revised fits. The main article documents the exact inherited objective.
+\section{Evidence access}
+Original protocols, data and archived outputs are retained in the \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/research_evidence}{research evidence directory}. The current five-seed numerical data and source archive hashes are in \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/research_evidence/revision_2026_12_30}{the revision evidence directory}. The three timing reruns are remeasurements, not independent additional seeds. No new model training was performed in preparing this companion document.
+
+The original training commit is \texttt{1b525ce}; the timing follow-up is \texttt{ed66760}. The author-held ZIP archives are identified by SHA-256 in \href{https://github.com/afakhari/Graph-Entropy-ML/blob/main/research_evidence/revision_2026_12_30/source_archives.json}{the source archive manifest}. The repository contains the verified full-precision seed and trajectory tables, historical raw corpus archives, and the verification and preparation scripts. The artifact audit compares archive CRC, hashes, mask and acquisition consistency and recomputed statistics. It does not independently train all models. For a verification run, use the original three ZIP archives and the documented environment; the independent checker exports verified CSVs without fitting. The preparation generator emits the vector figures and further post-hoc tables from the same archives. Current paper sources and supporting files specify the build procedure without additional model training. Historical numerical results remain accessible but are not combined with the new protocol.
+\end{document}
