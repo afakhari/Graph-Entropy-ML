@@ -1,14 +1,14 @@
 {
-  "article": "29 pages; 22 scientific tables; 15 figures; 29 references",
+  "article": "31 pages; 25 scientific tables; 17 figures; 29 references",
   "compiler": "pdfLaTeX via latexmk",
-  "validation": "Final compilation logs checked for overfull boxes and unresolved references/citations; rendered pages visually reviewed. All 27 original quantitative table data bodies preserved across main and supplementary documents. 240 current classification mean/SD values checked against verified full-precision summaries. Updated artifact Git blob identifiers verified against local files.",
+  "validation": "Final pdfLaTeX build successful, no unresolved citations/references or overfull boxes. Raster comparison against the prior 31-page delivered article shows only page 28 changed, and that page was visually inspected. All prior quantitative tables and supplemental results retained. All 42 source/deliverable files match their Git object identifiers. The new analyses reuse the measured five-seed trials; no model training.",
   "source_preparation_commit": "63c3362eddb86aeba5a7c43bca4632f2b560408f",
   "artifacts": [
     {
       "path": "paper/comprehensive/article.pdf",
-      "bytes": 685515,
-      "sha256": "fe6ab9373db0c33fac7ffbd89478a97076aeda7210a19859095a5242c51205ee",
-      "git_sha": "0e2fea76471f7eeb334ca9c887487e752a195155"
+      "bytes": 719364,
+      "sha256": "ed5b7aebc8d45557e16cb92f0ea08aa741932f7800286b122a61270063422bb0",
+      "git_sha": "2567d65bf5e7ab2a4ea4342af3dea45d7572610f"
     },
     {
       "path": "paper/comprehensive/evidence/budget_paired_contrasts.csv",
@@ -138,9 +138,9 @@
     },
     {
       "path": "paper/comprehensive/main.tex",
-      "bytes": 98641,
-      "sha256": "f6a69286cc917ed7f5a48c18ddb0b1db879d0ab83e6ed726f76196507b6d78e4",
-      "git_sha": "a1b2bf580b06381738c19aaefe588c4a5342b4bc"
+      "bytes": 102558,
+      "sha256": "842f56c92dbab13565b27f7f60c29702cafb9853c0f08dff6d76009b6bfb854b",
+      "git_sha": "49eec064180434e951351e3178db8d8d8e5a6797"
     },
     {
       "path": "paper/comprehensive/plot_paired_effects.py",
@@ -150,15 +150,15 @@
     },
     {
       "path": "paper/comprehensive/README.md",
-      "bytes": 1761,
-      "sha256": "c5d5687628a4bbe1189e17e15be75ca6705f0f2ac3da8b477d6720aaa24182fc",
-      "git_sha": "68ccc2edb1db3eb59611705953c27bbc013d23f6"
+      "bytes": 1943,
+      "sha256": "09e28b09c1b810231fdf9e756483d96789240abdf3f6f239c60ec4e7b285fb86",
+      "git_sha": "1e2c122d4c79f2dbe64c9b1c84bfa5a8fc5af2d1"
     },
     {
       "path": "paper/comprehensive/REVISION_REVIEW.md",
-      "bytes": 2839,
-      "sha256": "66a341f4cbc0e14c90b5ef59d355af3911225aa93884221c78bafdfc16b4edb4",
-      "git_sha": "7d01481beb24b858ef430068cdc768ce3957f017"
+      "bytes": 2791,
+      "sha256": "dcdc40e355c95901f5b26374f02fa0fa2aa76980b9795830aa9051474d8409bb",
+      "git_sha": "64b5327fabfe867977bf7c906ceaa64c48bd9b6a"
     },
     {
       "path": "paper/comprehensive/supplementary.pdf",
@@ -171,9 +171,147 @@
       "bytes": 11789,
       "sha256": "a3a6a60c537c6e4fd6081af257355a94a1cd3dbef7a8d951fc519ea5b89c7b05",
       "git_sha": "5939354a7fc8cd3bd24a276a9320defc87cd87b9"
+    },
+    {
+      "path": "paper/comprehensive/analyze_extended.py",
+      "bytes": 10051,
+      "sha256": "faaf771ed98e387d6ff8234f6cd4f9b1a3f85502542d97d1a2d7d3ce5fbbbe27",
+      "git_sha": "7c4fa63b778fe153e1072226fc6785f17ebece3b"
+    },
+    {
+      "path": "paper/comprehensive/plot_extended.py",
+      "bytes": 3459,
+      "sha256": "021d3c65d22ecb9f174a740bba1dedd8e6a196cabbfa4746a3e5bba27cbbdeb4",
+      "git_sha": "3b93c95030b5ebd40ccdeef7b3c19386beab80aa"
+    },
+    {
+      "path": "paper/comprehensive/figures/segment_effects.pdf",
+      "bytes": 14125,
+      "sha256": "9f88017881713f82f1bb6cb09f17ec7b5abc5946d120d54f181a8c0ced512274",
+      "git_sha": "b5fe402ea49b6316c76343bf5a303bba5deed6fc"
+    },
+    {
+      "path": "paper/comprehensive/figures/selection_tradeoff.pdf",
+      "bytes": 17227,
+      "sha256": "df796f1726b4ec80c8d4981c8124b955bac1fbe159ac2e8229166782660a69f0",
+      "git_sha": "193bba9f271a24b0f1ef43a626fb6ec28d785fe4"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/corpus_subset_structure.csv",
+      "bytes": 17870,
+      "sha256": "64bcb02953a124b1957aa1c7866b27e45586239e04321b599bf34a6141e9cf97",
+      "git_sha": "2559d4747890c70e1ae2b088bd09921fc51751ca"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/label_performance_association_per_seed.csv",
+      "bytes": 2784,
+      "sha256": "d8645015cd9e5c7701fa0fdacc6d8d6d347a6944998ff162698e2f0925d9281e",
+      "git_sha": "07c40cfd44dba0f442d2610696a2030ee14f3f3c"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/label_performance_association_summary.csv",
+      "bytes": 878,
+      "sha256": "3fc993e42997bb4f47d225c517074e4a961b4e834d2c92d866588d9206f08e6b",
+      "git_sha": "60a71e620e9b0a5ec07a3c63f3f836268ee8928e"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/leave_one_seed_out.csv",
+      "bytes": 1504,
+      "sha256": "a3f32aad562345f3dabb8541a2197e2e5da3cab0913e4964f1a331c6cb5f5bd6",
+      "git_sha": "e5508632b1105943c0fc36d8e38afa6ca5df9265"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/paired_seed_sensitivity.csv",
+      "bytes": 4991,
+      "sha256": "2029dc0bc2be14f2e078656473d147147edfc91a82811114297637b1c6f62801",
+      "git_sha": "0a41c538621dc25ffa538e31b7fab184867771a4"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/rank_stability.csv",
+      "bytes": 1372,
+      "sha256": "d423702c3f889d8a58a63122688e36b16922c2926631e9bb71c33753969849d5",
+      "git_sha": "5465b81788cd3461a7ad9ff64cb997545c3ee19a"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_error_distribution_per_seed.csv",
+      "bytes": 2945,
+      "sha256": "cca35fc1465512366a21cac52dfc6cfe152a27d33986e95564215073f79de354",
+      "git_sha": "d4b906e66c0cf3daff7616988fd2430805b050e3"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_error_distribution_summary.csv",
+      "bytes": 1173,
+      "sha256": "096d98d30544bafc11eb652a7cc04a6caeae479db6e8af19e2164422685e5f36",
+      "git_sha": "84e4f6a1218ad8fd74831342b218e9885ff65698"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_paired_error_quantiles.csv",
+      "bytes": 1188,
+      "sha256": "2e3d6f39274511be098befb905ee42693dda080ed5a3957cdb6a9894d0241174",
+      "git_sha": "fa5eaad85b746973c76fe6069ae7c58f8e4b4107"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_structure_band_per_seed.csv",
+      "bytes": 4312,
+      "sha256": "a5f688b0d511df8e9e75a89e41c3641ce41b910c3a631128b6c1cf09b75da3c9",
+      "git_sha": "7fc90df00cb09bf107ead0c1d405e8d99797e875"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_structure_band_summary.csv",
+      "bytes": 903,
+      "sha256": "858e04324dd35e5276b4a123ed5fe568c492b1e39f3e5d4bc4ac4291db2a9cce",
+      "git_sha": "a640a425cdf499cb8cbb23331a2a9d5c6c9871ff"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_structure_correlation_per_seed.csv",
+      "bytes": 847,
+      "sha256": "a3384622822ae8bcff867b613fdb3628fe7b4d028e548a3c9804dc42ff00b24f",
+      "git_sha": "c22d0b02481efa5f5adf06d97f045f39f7ade141"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_structure_correlation_summary.csv",
+      "bytes": 347,
+      "sha256": "2ca45b57180cdd969ae88bfa778c5f2e73ec33c038d22260c65fae095483ddb1",
+      "git_sha": "9b9065def02f6806034ef707a390dd49d10bdc0d"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_structure_cutoffs.csv",
+      "bytes": 169,
+      "sha256": "9b9de8ff30f2be0024fc4e944d33d9834d64e26a16a40e45dea5b26513214b33",
+      "git_sha": "9a6fb886d19f4a79066435e17a8f5b1b9a3c10db"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_target_band_per_seed.csv",
+      "bytes": 1921,
+      "sha256": "6938a9c13a5e944687c1dc279335f1060435b09f030e57c2abbaefea8749e7d4",
+      "git_sha": "d9324c7514f712de5121f4e7fb0d1bce85cd7b6a"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/regression_target_band_summary.csv",
+      "bytes": 371,
+      "sha256": "94cafb48c0e7fa35cfb36761988e2a31df58ac2c246912576d72796177660b18",
+      "git_sha": "6208d30d800be4de7f444050bd9a95b6ffb6cdfc"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/segment_per_seed.csv",
+      "bytes": 48716,
+      "sha256": "f9bbb3b0951b77a044d4b45adb459630d3f9f63fedeead9d57dff603d9073742",
+      "git_sha": "89490b1af171a69a2393a836076d60777bb12557"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/segment_summary.csv",
+      "bytes": 9439,
+      "sha256": "7ede7d8cd444c0cc20fb1f8296391936369264e95d1852699c0d39ad18bdfc36",
+      "git_sha": "3d3e3fabf6d84df1ab2cbc382ac946f170398a57"
+    },
+    {
+      "path": "paper/comprehensive/extended_evidence/selection_tradeoff.csv",
+      "bytes": 2526,
+      "sha256": "89e9ffa80ae562e7d6a302da8bec192ae401f065722354c693a641fb624172df",
+      "git_sha": "31595041c7ce82c9a39464eb4cf3590c44999cd1"
     }
   ],
   "raw_data": "Author-held revision archives identified by research_evidence/revision_2026_12_30/source_archives.json; no new model training.",
-  "supplementary": "3 pages; 6 tables (superseded preliminary experiments and timing reconciliation)",
-  "previous_manuscript_commit": "4d0ff53325a3d2b1a0e582ecd517edd521a538b0"
+  "supplementary": "3 pages; 6 tables (unchanged)",
+  "previous_manuscript_commit": "8c6d6ca877fdcf2faabae38bc3916b403be17e29"
 }

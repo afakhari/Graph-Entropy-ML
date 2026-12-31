@@ -9,10 +9,11 @@ Instructor: Dr. Alaeian
 
 | Deliverable | Location |
 |---|---|
-| Final English article | [Revised 29-page PDF](paper/comprehensive/article.pdf), [supplementary results](paper/comprehensive/supplementary.pdf), [LaTeX source](paper/comprehensive/main.tex) and [build instructions](paper/comprehensive/README.md) |
+| Final English article | [Final 31-page PDF](paper/comprehensive/article.pdf), [supplementary results](paper/comprehensive/supplementary.pdf), [LaTeX source](paper/comprehensive/main.tex) and [build instructions](paper/comprehensive/README.md) |
 | Persian defense (14 slides, with notes) | [Presentation source and instructions](presentation/README.md) |
 | Five-seed results and scientific analysis | [Current results](research_evidence/revision_2026_12_30/README.md) |
 | Full-precision seed metrics and learning curves | [Evidence tables](research_evidence/revision_2026_12_30/full_precision/README.md) |
+| Extended scientific analysis | [Analysis tables](paper/comprehensive/extended_evidence/) and [reproduction guide](paper/comprehensive/README.md) |
 | Instructor's requested revisions | [Persian response](docs/research/INSTRUCTOR_RESPONSE_FA.md) |
 | Reproduction and audit | [Documentation](docs/README.md) |
 

@@ -1,17 +1,20 @@
 # Main article and supplementary experimental results
 
-The 29-page peer-review-style revision, **Structural Entropy for Active Node Selection: Disentangling Degree, Community Coverage, and Label Informativeness**, is the recommended submission. It retains the full theory, methodology, all current experimental results, RF corpus studies, classical comparisons, and independent label-placement and mathematical validation. A three-page companion supplement retains the superseded three-seed and 15-epoch GCN results and the detailed elapsed-time reconciliation. The earlier 31-page manuscript is preserved in commit `4d0ff53325a3d2b1a0e582ecd517edd521a538b0`.
+**Structural Entropy for Active Node Selection: Disentangling Degree, Community Coverage, and Label Informativeness** — revised research narrative and extended analysis (31 pages, 25 tables, 17 figures, 29 references). The companion supplementary document is unchanged. The previous revision is preserved at commit `8c6d6ca877fdcf2faabae38bc3916b403be17e29`.
 
-- Main: `main.tex` (compiled PDF in the repository: `article.pdf`).
-- Supplement: `supplementary.tex` / `supplementary.pdf`.
-- `figures/`: vector PDF figures, including the new paired acquisition forest plot.
-- `plot_paired_effects.py`: regenerate that plot from the full-precision `paired_contrasts.csv` in the revision evidence directory.
+- `main.tex`: article source; `article.pdf`: compiled article in the repository.
+- `supplementary.tex`: companion source.
+- `figures/`: vector PDF figures.
+- `extended_evidence/`: 19 CSVs containing new descriptive analyses and the graph-structure metadata used for regression stratification.
+- `analyze_extended.py`, `plot_extended.py`: reproduce the secondary analyses and two new figures without fitting models.
 
-Build from this directory:
+Build with `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` (and similarly for `supplementary.tex`). For Overleaf, upload the source ZIP and choose pdfLaTeX. No training or bibliography build is required.
+
+To regenerate the extended analyses, first run the repository's `paper/preparation/derive_preparation.py --archives ARCHIVE_DIRECTORY --out PREPARED_DIRECTORY` using the three original revision archives. Then run:
 
 ```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error supplementary.tex
+python analyze_extended.py --prepared PREPARED_DIRECTORY --curves LEARNING_CURVES_PER_SEED_CSV --out extended_evidence
+python plot_extended.py
 ```
 
-On Overleaf, upload the source ZIP contents and choose pdfLaTeX; select `main.tex` or `supplementary.tex` as the main document. No training or bibliography build is necessary. The revised article and supplement were compiled and visually reviewed. All 27 original table data bodies were retained across the two documents; 240 current classification values were checked against the full-precision performance summaries. The additional plot and literature comparison do not introduce new model training or measured baselines. See `REVISION_REVIEW.md` for scope and remaining limitations.
+Use the audited `learning_curves_per_seed.csv` from the revision evidence. The included 600-graph structure table was extracted from the pinned original corpus. Alternatively specify `--corpus-zip` with `research_evidence/raw/property_results_10000.zip`. Python analysis requires numpy, pandas, scipy and matplotlib. The article's inference remains paired and descriptive; the new analyses reuse recorded experiments, not new independent observations. See `REVISION_REVIEW.md` for the editorial and verification record.

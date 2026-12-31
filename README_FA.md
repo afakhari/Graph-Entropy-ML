@@ -9,10 +9,11 @@
 
 | بخش | مسیر |
 |---|---|
-| مقاله نهایی انگلیسی | [مقاله بازنگری‌شده ۲۹ صفحه‌ای (PDF)](paper/comprehensive/article.pdf) · [پیوست نتایج تکمیلی](paper/comprehensive/supplementary.pdf) · [سورس و راهنما](paper/comprehensive/README.md) |
+| مقاله نهایی انگلیسی | [مقاله نهایی ۳۱ صفحه‌ای (PDF)](paper/comprehensive/article.pdf) · [پیوست نتایج تکمیلی](paper/comprehensive/supplementary.pdf) · [سورس و راهنما](paper/comprehensive/README.md) |
 | ارائه فارسی ۱۴ اسلایدی | [کد تولید و راهنما](presentation/README.md) |
 | تحلیل کامل نتایج | [گزارش پنج‌بذری](research_evidence/revision_2026_12_30/README.md) |
 | داده‌های آماری دقیق | [جداول کامل](research_evidence/revision_2026_12_30/full_precision/README.md) |
+| تحلیل‌های تکمیلی | [جداول حساسیت، پایداری، خطا و هزینه](paper/comprehensive/extended_evidence/) |
 | پاسخ به اصلاحات استاد | [گزارش اصلاحات](docs/research/INSTRUCTOR_RESPONSE_FA.md) |
 | پروتکل‌ها و ممیزی | [مستندات](docs/README.md) |
 
