@@ -3,13 +3,13 @@
 **Amirali Fakhari — Iran University of Science and Technology**  
 Instructor: Dr. Alaeian
 
-[راهنمای فارسی](README_FA.md) · [Final article](paper/README.md) · [Defense presentation](presentation/README.md) · [Experimental evidence](research_evidence/README.md)
+[راهنمای فارسی](README_FA.md) · [Comprehensive article (PDF)](paper/comprehensive/article.pdf) · [Defense presentation](presentation/README.md) · [Experimental evidence](research_evidence/README.md)
 
 ## Start here
 
 | Deliverable | Location |
 |---|---|
-| Final English article | [Self-contained LaTeX source](paper/submission.tex) and [build instructions](paper/README.md) |
+| Final English article | [Comprehensive PDF](paper/comprehensive/article.pdf), [LaTeX source](paper/comprehensive/main.tex) and [build instructions](paper/comprehensive/README.md) |
 | Persian defense (14 slides, with notes) | [Presentation source and instructions](presentation/README.md) |
 | Five-seed results and scientific analysis | [Current results](research_evidence/revision_2026_12_30/README.md) |
 | Full-precision seed metrics and learning curves | [Evidence tables](research_evidence/revision_2026_12_30/full_precision/README.md) |
@@ -49,7 +49,7 @@ Entropy augmentation improves mean diameter prediction in all five paired seeds,
 
 ## Inspect or reproduce
 
-No training is required to inspect the published results. The repository includes the full-precision numerical tables and the final article and presentation sources. The author's three new original ZIPs and compiled PDF/PPTX exports were delivered separately; hashes identify them in the [archive manifest](research_evidence/revision_2026_12_30/source_archives.json) and [submission manifest](docs/research/SUBMISSION_MANIFEST.json).
+No training is required to inspect the published results. The repository includes the full-precision numerical tables and the comprehensive article PDF, source, and presentation source. The comprehensive article PDF and its vector figures are included in this repository. The author's three original revision ZIPs and the defense exports were delivered separately; hashes identify them in the [archive manifest](research_evidence/revision_2026_12_30/source_archives.json) and [submission manifest](docs/research/SUBMISSION_MANIFEST.json).
 
 Windows CPU setup: Python 3.11 (64-bit), then `install.bat` if a compatible environment is not already available. For checking the supplied original ZIPs without training, from the repository root:
 

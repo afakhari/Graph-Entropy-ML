@@ -1,0 +1,3 @@
+# Additional exploratory evidence
+
+These CSVs were generated from the original verified revision archives with [derive_preparation.py](../../preparation/derive_preparation.py) and are the basis for the new budget-prefix, observed-label balance, family error, structural diagnostic and timing analyses. They are not new training runs or independent test sets. The primary five-seed metrics and full learning curves remain in [the evidence directory](../../../research_evidence/revision_2026_12_30/README.md). The detailed [post-hoc interpretation](../../preparation/POSTHOC.md) identifies the assumptions and limitations.

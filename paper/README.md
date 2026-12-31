@@ -1,18 +1,19 @@
-# Article
+# Research article
 
-## Final submission
+## Primary submission: comprehensive integrated manuscript
 
-[**submission.tex**](submission.tex) is the primary article: a self-contained seven-page English manuscript using the completed five-seed revision, including classification tables, controlled ablations, regression, timing and limitations. It was compiled with pdfLaTeX and visually reviewed. The compiled PDF was delivered separately; see [artifact hashes](../docs/research/SUBMISSION_MANIFEST.json).
+- [**Read the complete article (PDF)**](comprehensive/article.pdf) — 31 pages, 27 scientific tables, 14 figures, 29 references.
+- [LaTeX source](comprehensive/main.tex), [vector figures](comprehensive/figures/), [supporting post-hoc evidence](comprehensive/evidence/) and [build guide](comprehensive/README.md).
+- [Artifact integrity manifest](comprehensive/manifest.json) and [review and preparation](preparation/REVIEW.md).
 
-From this directory:
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error submission.tex
-```
+The full manuscript integrates the five-seed revision and new analyses into the main scientific narrative. It preserves the RF corpus results, classical algorithm comparisons, mathematical derivations, controlled label-placement study, and earlier three-seed / 15-epoch results in explicitly historical appendices. The article was compiled with pdfLaTeX and visually reviewed; the final log has no unresolved citations/references or overfull-box warnings. No additional model training was performed.
 
-For Overleaf, upload only `submission.tex`, select it as the main document, and choose pdfLaTeX. No external figures, Python or Biber are required.
+To compile, change into `paper/comprehensive/` and run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`. The required vector PDFs are committed. The primary article is not the earlier seven-page condensation.
 
-## Extended and historical manuscript
+## Preserved previous versions
 
-`main.tex` is a separate extended manuscript with the earlier three-seed classification and single-seed GCN results, mathematical derivations and a subsequent revision section. It is retained for research history, not the primary submission. Related files: `sections/`, `data/`, `generated/`, `references.bib`, `APPENDIX_EVIDENCE.md` and `SOURCE_LEDGER.md`.
+- [Seven-page condensed article](submission.tex), retained for history only.
+- [Extended prior manuscript](main.tex), [generated historical figures/tables](generated/), [source ledger](SOURCE_LEDGER.md), [appendix evidence](APPENDIX_EVIDENCE.md). The older full manuscript has historical and later supplemental results; it is not the current submission.
+- [Current numerical evidence](../research_evidence/revision_2026_12_30/README.md).
 
-The historical source uses LuaLaTeX/Biber; the extended post-revision version has not been compiled here. Historical assets can be regenerated using `prepare_assets.py` and `review_assets.py` against the earlier archives in `../research_evidence/raw`. See [current evidence](../research_evidence/revision_2026_12_30/README.md) for authoritative revised measurements.
+The historical extended manuscript uses LuaLaTeX/Biber; the current comprehensive manuscript uses pdfLaTeX without Python or Biber at build time.

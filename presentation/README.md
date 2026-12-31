@@ -1,6 +1,6 @@
 # Persian defense presentation
 
-The current **14-slide Persian deck with speaker notes** is produced by [build_graph_entropy_defense.py](build_graph_entropy_defense.py), based on the final five-seed [article](../paper/submission.tex) and [results](../research_evidence/revision_2026_12_30/README.md). The editable PowerPoint and rendered PDF were reviewed and delivered separately; their hashes are listed in the [submission manifest](../docs/research/SUBMISSION_MANIFEST.json).
+The existing **14-slide Persian deck with speaker notes** is produced by [build_graph_entropy_defense.py](build_graph_entropy_defense.py), based on the same five-seed [article](../paper/comprehensive/article.pdf) and [results](../research_evidence/revision_2026_12_30/README.md). The deck predates the comprehensive manuscript and does not yet include all its additional exploratory analyses. The editable PowerPoint and rendered PDF were reviewed and delivered separately; their hashes are listed in the [submission manifest](../docs/research/SUBMISSION_MANIFEST.json).
 
 From the repository root:
 ```sh

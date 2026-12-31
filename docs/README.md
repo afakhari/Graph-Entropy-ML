@@ -1,7 +1,7 @@
 # Research documentation
 
 ## Current submission
-- [Final article](../paper/README.md) and [Persian defense](../presentation/README.md)
+- [Comprehensive article PDF](../paper/comprehensive/article.pdf) · [article source and build instructions](../paper/README.md) and [Persian defense](../presentation/README.md)
 - [Five-seed results](../research_evidence/revision_2026_12_30/README.md), [full-precision tables](../research_evidence/revision_2026_12_30/full_precision/README.md)
 - [Instructor response (Persian)](research/INSTRUCTOR_RESPONSE_FA.md)
 - [Frozen five-seed protocol](research/REVISION_PROTOCOL.md) and [timing protocol](research/TIMING_REVISION.md)

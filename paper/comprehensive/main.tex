@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,microtype,hyperref,fancyhdr,titlesec,caption,enumitem,placeins,longtable,amssymb,needspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{17364C}
+\definecolor{teal}{HTML}{137C80}
+\definecolor{slate}{HTML}{586777}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.7em}{}[\color{teal}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{slate}Graph entropy and learning}\fancyhead[R]{\small\color{slate}Five-seed study}\fancyfoot[R]{\color{navy}\thepage}\setlength{\headheight}{14pt}\renewcommand{\headrulewidth}{.3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\resultfigure}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}\caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal} RESEARCH ARTICLE \hfill DECEMBER 2026\par}
+\vspace{6pt}
+{\LARGE\bfseries\color{navy} Analysis and Evaluation of Graph Entropy in Structural Property Prediction and Active Node Selection\par}
+\vspace{6pt}
+{\large Amirali Fakhari\par}
+{\small Iran University of Science and Technology\par Instructor: Dr. Alaeian\par}
+\vspace{5pt}{\color{teal}\hrule height 1.1pt}\vspace{7pt}
+\textbf{Abstract.} Structural entropy describes network organization, but its usefulness for learning depends on how it is represented and employed. We evaluate graph-level entropy descriptors for regression and vertex-level entropy scores for active node selection. In an exploratory study of 10,000 synthetic graphs, normalized entropy descriptors reduce random-forest mean absolute error (MAE) by 5.81--9.25\% across four matched comparisons. In five paired 600-graph GCN regression experiments, entropy augmentation reduces mean diameter MAE by 23.78\% and spectral-radius MAE by 10.77\%, with improvements in five and two seeds, respectively; random forest retains lower mean error. In 150 active-learning runs on Cora-ML and CiteSeer, structural coverage improves mean macro-F1 normalized area under the learning curve (AULC) by 5.94 and 0.99 percentage points relative to entropy-free coverage. Against degree coverage, the differences are only 0.17 and $-0.63$ points. Three interrupted runs reproduce identical learning curves, and 360 model-free timing measurements identify graph preprocessing as the dominant selection cost. These results distinguish structural scoring, community representation and degree-related information, without establishing universal entropy-based superiority.
+
+\textbf{Keywords:} structural entropy; active learning; graph neural networks; graph regression; community coverage; node classification.
+\Needspace{6\baselineskip}
+\section{Introduction}\label{sec:intro}
+Graphs describe dependencies between observations rather than treating them as independent objects. A citation graph associates documents by references; communication and biological networks associate entities by interactions. In each case the arrangement of edges constrains paths, local neighborhoods and the regions through which information can propagate. Structural statistics make those properties measurable. Two tasks illustrate the relevance of such measurements to machine learning: estimating a global graph property and deciding which unknown vertex labels are worth obtaining under a restricted annotation budget.
+
+Diameter measures the largest shortest-path separation in a connected graph. The adjacency spectral radius characterizes a different aspect of structure, related to the growth of walks. Both are global quantities, and computing them repeatedly during simulation or network screening may be undesirable. A learned estimator can reveal whether compact descriptors contain useful predictive signals; the cost of constructing those descriptors, however, must be counted before making a computational-efficiency claim. When exact results are required, exact graph algorithms remain the reference.
+
+Active learning raises a different question. Given a partially labeled attributed graph, one can inspect its edges and features before choosing another vertex for annotation. An acquisition rule that repeatedly selects central vertices might obtain redundant labels, whereas coverage of distinct structural regions may expose the classifier to different neighborhoods. Neither property necessarily predicts the utility of an unknown class label. Graph structure is observable before labeling; the quality of a query ultimately depends on the labels, features and model that are involved in the classification problem. Graph-aware uncertainty and representativeness are therefore competing and potentially complementary objectives \cite{madhawa,uq}.
+
+Structural entropy offers a common formal description of topology for these tasks \cite{li}. It describes the distribution of degree-proportional mass and the cost of a hierarchical coding of that mass. A graph-level descriptor can complement conventional statistics or a graph encoder; an additive decomposition can provide vertex-level acquisition scores. Crucially, a coding contribution is not a measurement of the unknown label's predictive value. The contribution may substantially reflect degree and may select vertices from only a few communities. A controlled comparison with simpler scores and explicit coverage is required to attribute any performance improvement.
+
+This study investigates two research questions. \textbf{RQ1:} Do graph entropy descriptors improve diameter and adjacency spectral-radius regression beyond conventional descriptors or a compact graph convolutional network (GCN)? \textbf{RQ2:} Does fixed-partition structural entropy improve label-efficient node classification once degree ranking and community coverage are controlled? RQ2 is the primary acquisition question; the regression experiments provide a complementary assessment of the same structural representation. The empirical contribution is not a new entropy formula or a new general-purpose neural architecture. It comprises (i) five feature representations for random forests on a six-family corpus, together with size and family holdouts and classical computational references; (ii) five paired GCN regression comparisons using entropy features at the readout; and (iii) a controlled $2\times3$ acquisition design with additional exploratory strategies, independent structural checks and label-placement diagnostics. A separate timing experiment distinguishes setup cost from repeated selection. Positive and negative results are retained to delimit the utility of entropy.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},b/.style={draw=navy,rounded corners,fill=navy!4,minimum width=5.7cm,minimum height=0.88cm},a/.style={->,thick,draw=slate}]
+\node[b] (top) at (0,0) {Observed graph $G=(V,E)$};
+\node[b,fill=teal!8] (h) at (0,-1.35) {Degree mass and fixed community partition\\$H_1$, $H_2(\mathcal P)$, $s_v$};
+\node[b] (r) at (-3.3,-2.8) {Graph-level representation\\RF or GCN + entropy readout};
+\node[b] (q) at (3.3,-2.8) {Vertex score and eligibility\\GCN active node labeling};
+\node[b,fill=teal!8] (ro) at (-3.3,-4.1) {Diameter, spectral radius\\MAE, $R^2$, computation};
+\node[b,fill=teal!8] (qo) at (3.3,-4.1) {Classification across label budgets\\Macro-F1, accuracy, AULC};
+\draw[a] (top)--(h);\draw[a] (h.south)--++(0,-.24)-|(r.north);\draw[a] (h.south)--++(0,-.24)-|(q.north);\draw[a] (r)--(ro);\draw[a] (q)--(qo);
+\end{tikzpicture}
+\caption{The shared information-theoretic representation supports two distinct prediction tasks. The graph-regression branch predicts properties of entire graphs; the acquisition branch selects labels of individual vertices in an attributed graph. Schematic, not measured data.}\label{fig:framework}
+\end{figure}
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Related work}\label{sec:related}
+\Needspace{4\baselineskip}
+\subsection{Structural information and graph-level representations}
+Shannon entropy characterizes uncertainty in a probability distribution \cite{shannon}. Structural information theory extends the coding interpretation to networks by considering a random walk and an encoding tree \cite{li}. The one-dimensional quantity depends only on vertex degree mass. A two-level encoding can exploit communities; minimizing its coding cost over admissible partitions is a different objective from evaluating the cost of a particular partition. Related work interprets the difference between one- and two-dimensional information in terms of resistance and network security \cite{resistance}. In this study a greedy-modularity partition \cite{clauset} is fixed and the coding quantity is evaluated for that partition. The normalized information reduction used here is consequently a fixed-partition feature, not a claim to compute an optimized network resistance index.
+
+Graph neural networks learn from features and adjacency. The GCN propagation rule of Kipf and Welling \cite{kipf} is a compact, widely used backbone for a controlled node classification study. Local message passing has representational limitations \cite{garg,cotta}: a finite number of neighborhood aggregations need not encode all long-range structural relationships. The ECHO benchmark motivates evaluating long-range tasks including diameter \cite{echo}; our graph-regression architecture adapts its reference example to our corpus, rather than reproducing its benchmark or comparing leaderboard scores across datasets. A conventional random forest \cite{breiman} is a strong comparator when graph-level statistics are available. Synthetic graphs enable variation in generation mechanisms and structural properties, a motivation also present in GraphWorld \cite{graphworld}. The comparison here concerns feature representation and generalization on defined splits, not replacement of graph algorithms.
+
+\Needspace{4\baselineskip}
+\subsection{Graph active learning and structural diversity}
+An acquisition rule can be driven by model uncertainty, centrality, feature-space representativeness, structural partitions or combinations of these. AGE \cite{age} mixes centrality with entropy and embedding representativeness. FeatProp \cite{featprop} uses propagated features and medoid selection. GraphPart \cite{graphpart} selects representative vertices through graph partitions and feature-space medoids under allocated budgets. Its motivation is related to coverage, but its complete partition-based policy is not implemented as a baseline here. The graph active-learning framework of Fuchsgruber et al. \cite{uq} supports a common training and evaluation pipeline for different acquisition criteria. Their work investigates the usefulness of model uncertainty in graph active learning; the present study extends the infrastructure with fixed-topology policies and controlled degree and community factors. Madhawa and Murata \cite{madhawa} provide a further empirical reference for the importance of exploration as well as uncertainty.
+
+Structural-Entropy-Based Sample Selection (SES) \cite{ses} relates structural information on a sample similarity graph to Shapley attribution and uses global structure, sample difficulty and diverse sampling. For a fixed unweighted two-level coding tree, the additive vertex contribution used in the present work is algebraically the corresponding closed-form attribution (SES Proposition 1, Eq.~(3)). We also evaluate its self-term-omitted variant motivated by Appendix G of SES. Our use of the original citation adjacency, fixed modularity partition and minimum-labeled-count eligibility differs from optimizing a similarity-graph encoding tree, integrating training difficulty, or blue-noise sampling. We do not claim novelty of the additive formula or reproduction of the complete SES pipeline. GraphPart and SES are relevant scientific comparators for design, not measured implementations of their full algorithms.
+
+\Needspace{4\baselineskip}
+\subsection{Topology and the information carried by labels}
+Homophily, adjusted homophily and label informativeness characterize the association of labels at adjacent vertices \cite{platonov}. They depend on the relationship between the edge distribution and labels; graph structural entropy is independent of the labels. Their distinction is essential: a fixed graph can receive many different label assignments, including assignments for which graph topology conveys little information about an unknown class. We use controlled label exchanges to illustrate this boundary and retrospectively measure actual training-label balance after acquisition. Such diagnostics are not available to a policy for unqueried vertices and must not be used as an acquisition oracle. The research question is thus the incremental utility of a structural score under matched controls, not the claim that topology alone measures semantic information.
+
+\Needspace{6\baselineskip}
+\section{Mathematical foundations}\label{sec:theory}
+\Needspace{4\baselineskip}
+\subsection{Graph properties and degree mass}
+Let $G=(V,E)$ be a simple undirected graph, $n=|V|$, $m=|E|$, and $A\in\{0,1\}^{n\times n}$ its symmetric adjacency matrix with zero diagonal. The degree of vertex $v$ is $d_v=\sum_u A_{vu}$ and the graph volume $W=\sum_v d_v=2m$. For a connected graph, the diameter and adjacency spectral radius are
+\begin{align}
+D(G)&=\max_{u,v\in V}\operatorname{dist}_G(u,v),\\
+\rho(G)&=\max_i|\lambda_i(A)|=\lambda_{\max}(A).
+\end{align}
+The last equality follows from the nonnegativity and symmetry of $A$. Since powers of $A$ count walks, the spectral radius is a global descriptor of connectivity strength, not a shortest-path distance. Density is $2m/[n(n-1)]$ for $n>1$; it is exactly computable from $n,m$ and does not require a learned estimator.
+
+When $W>0$, $p_v=d_v/W$ is a probability mass; for a connected undirected graph it is a stationary distribution of a simple random walk. The one-dimensional structural entropy (bits) is
+\begin{equation}\label{eq:h1}H_1(G)=-\sum_{v\in V}p_v\log_2 p_v=\sum_v\frac{d_v}{W}\log_2\frac{W}{d_v}.\end{equation}
+Terms of zero mass are interpreted by continuity; when $W=0$ the implementation assigns zero to the entropy and scores. The bound $0\le H_1\le\log_2 n$ follows from the nonnegativity of Shannon entropy and its maximum at a uniform distribution. This identifies a useful limit: regular graphs of the same order have identical $H_1$ even if their structures differ. For example, the cycle $C_6$ and complete bipartite graph $K_{3,3}$ have $H_1=\log_2 6$ but diameters 3 and 2 and spectral radii 2 and 3, respectively. No single degree-mass entropy can uniquely determine either target.
+
+\Needspace{4\baselineskip}
+\subsection{Two-dimensional coding for a fixed partition}
+For a partition $\mathcal P=\{C_1,\ldots,C_k\}$ of the vertices into nonempty communities, define $W_C=\sum_{v\in C}d_v$ and $b_C=|\{\{u,v\}\in E:u\in C,v\notin C\}|$. Each boundary edge contributes to both adjacent communities' boundary counts. The two-dimensional coding description associated with this partition is
+\begin{equation}\label{eq:h2}
+H_2(G;\mathcal P)=\sum_{C\in\mathcal P}\left[\frac{b_C}{W}\log_2\frac{W}{W_C}+\sum_{v\in C}\frac{d_v}{W}\log_2\frac{W_C}{d_v}\right].
+\end{equation}
+The first term accounts for crossing community boundaries, the second for identifying vertices inside communities. A community of zero volume contributes zero. Splitting $\log_2(W/d_v)=\log_2(W/W_C)+\log_2(W_C/d_v)$ in Eq.~\eqref{eq:h1} and summing the first component within each community gives
+\begin{equation}\label{eq:reduction}H_1-H_2(G;\mathcal P)=\sum_C\frac{W_C-b_C}{W}\log_2\frac{W}{W_C}.\end{equation}
+Since $W_C\ge b_C$ and $W_C\le W$, the right-hand side is nonnegative. The summands of Eq.~\eqref{eq:h2} are nonnegative as well, proving $0\le H_2(G;\mathcal P)\le H_1(G)$. Minimizing over all partitions would give a different optimization problem; throughout this work $H_2$ denotes the evaluated quantity for a fixed greedy-modularity partition.
+
+For vertex $v\in C$, let $b_v$ denote its external degree. An additive attribution to the fixed-partition code is
+\begin{equation}\label{eq:score}s_v=\frac{d_v}{W}\log_2\frac{W_C}{d_v}+\frac{b_v}{W}\log_2\frac{W}{W_C}.\end{equation}
+The convention for isolated vertices is $s_v=0$. As $\sum_{v\in C}b_v=b_C$, summation proves the conservation identity $\sum_v s_v=H_2(G;\mathcal P)$. Expanding Eq.~\eqref{eq:score} yields the SES fixed-tree form
+\begin{equation}\label{eq:ses}s_v=\frac{(d_v-b_v)\log_2 W_C+b_v\log_2 W-d_v\log_2 d_v}{W}.\end{equation}
+This is an algebraic identity under the stated tree and edge assumptions, not a new Shapley decomposition. The self-term-omitted variant $s_v^{\mathrm{SES}}=s_v+(d_v/W)\log_2d_v$ is tested as a separate ranking. Define $h_v=(d_v/W)\log_2(W/d_v)$. Then the per-vertex contribution to coding reduction is
+\begin{equation}\label{eq:vertexreduction}r_v=h_v-s_v=\frac{d_v-b_v}{W}\log_2\frac{W}{W_C}.\end{equation}
+The graph remains unchanged in this calculation. The deletion-based entropy variation, considered separately below, is not Eq.~\eqref{eq:vertexreduction}.
+
+\Needspace{4\baselineskip}
+\subsection{Worked example and the role of degree}
+Consider a path $P_4$ with edges $(1,2),(2,3),(3,4)$ and partition $\{\{1,2\},\{3,4\}\}$. Degrees are $(1,2,2,1)$, total volume is six, and both communities have volume three and boundary count one. Thus $H_1=2(1/6)\log_2 6+2(2/6)\log_2 3=1.9183$ bits. The community boundary term totals $1/3$ bit, and the internal code totals $2[(1/6)\log_2 3+(2/6)\log_2(3/2)]$. Their sum is $H_2=1.2516$ bits; the reduction is $2/3$ bit. The endpoint score is $(1/6)\log_2 3\approx0.2642$, and the score of each internal vertex is $(2/6)\log_2(3/2)+1/6\approx0.3617$. Adding the four scores recovers the entropy. The example shows how the boundary term distinguishes local position within a partition.
+\resultfigure{.77}{worked_entropy_example}{Didactic four-vertex path with two communities; calculated scores and coding quantities, not a sampled experimental graph.}
+
+Even without a partition, the one-dimensional attribution is strongly constrained by degree. For fixed volume, write $f(x)=x\log_2(1/x)$, where $x=d_v/W$. Then
+\begin{equation}f'(x)=\frac{\ln(1/x)-1}{\ln 2}>0\quad\text{for }0<x<1/e.\end{equation}
+If every degree fraction lies in this interval, $h_v$ and degree induce exactly the same weak ordering, including ties. A policy using the same eligibility rule and deterministic tie breaking must then choose the same vertices for both scores. This equivalence does not hold for arbitrary mass distributions outside the monotone interval. For the two-dimensional attribution, community volume and external degree introduce further terms, so degree correlation must be measured rather than equating the scores by definition.
+
+\Needspace{4\baselineskip}
+\subsection{Normalized graph descriptors}
+The three normalized features used in regression are
+\begin{equation}\label{eq:normalized}\mathbf e(G)=\left(e_1,e_2,e_3\right)=\left(\frac{H_1}{\log_2 n},\frac{H_2(G;\mathcal P)}{\log_2 n},\frac{H_1-H_2(G;\mathcal P)}{H_1}\right).\end{equation}
+Zero denominators map to zero. The first two features express coding cost relative to graph order, while the third expresses reduction relative to the one-dimensional cost. For $e_1>0$, $e_3=1-e_2/e_1$. These features are deterministic reparameterizations of $(n,H_1,H_2)$, not three independent information sources. Nevertheless an explicit nonlinear ratio may be easier for a tree ensemble or a compact neural readout to use. The raw and normalized feature arms differ in dimension, so their contrast evaluates representation bundles rather than isolating normalization alone.
+
+\Needspace{4\baselineskip}
+\subsection{Label and predictive entropy}
+For class proportions $q_c$, marginal label entropy $H(Y)=-\sum_cq_c\log_2 q_c$ does not depend on the spatial placement of labels. Let $(Y_u,Y_v)$ be the labels at the endpoints of a uniformly sampled directed orientation of an undirected edge. The two endpoint marginals are identical; denote them by $\pi_c$. Define homophily, adjusted homophily and label informativeness \cite{platonov} as
+\begin{align}
+h&=\Pr(Y_u=Y_v),& h_{\rm adj}&=\frac{h-\sum_c\pi_c^2}{1-\sum_c\pi_c^2},\\
+\mathrm{LI}&=\frac{I(Y_u;Y_v)}{H(Y_u)}=\frac{2H(Y_u)-H(Y_u,Y_v)}{H(Y_u)}.
+\end{align}
+The normalized measures require nonzero denominators. These quantities are retrospective diagnostics: they use known labels or simulated labels, not the unknown class of a candidate during acquisition. Predictive entropy instead uses a classifier's probability vector, $H(\widehat p_v)=-\sum_c\widehat p_{vc}\ln \widehat p_{vc}$, which is available before the query. Structural entropy, marginal class entropy, edge-label association and predictive uncertainty are mathematically and experimentally distinct.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Datasets and experimental design}\label{sec:method}
+\Needspace{4\baselineskip}
+\subsection{Synthetic graph corpus}
+The graph-regression dataset contains 10,000 retained connected simple graphs generated with seed 42. Families are cycled by index $i$, and the generator uses a per-graph Python random stream initialized with $(\text{seed}\ll32)+i$. Original order is uniform from 30 through 100. The six families vary degree, clustering, community organization and path structure. ER generation adapts the GraphWorld reference; other routines use NetworkX \cite{graphworld,nx}. For every generated graph the largest connected component is retained and relabeled. All descriptors and targets refer to the retained graph, not the possibly disconnected precursor. Graph6 storage permits independent reconstruction.
+\begin{table}[htbp]\centering\small
+\caption{Generation parameters and retained counts in the synthetic corpus (10,000 records).}\label{tab:families}
+\begin{tabularx}{\linewidth}{lXr}\toprule
+Family & Parameters & Count\\\midrule
+ER \cite{gilbert} & Edge probability uniform $[0.04,0.25]$ & 1,667\\
+BA \cite{ba} & Attachment count uniform in $\{1,2,3,4\}$ & 1,667\\
+WS \cite{ws} & Neighborhood $k\in\{2,4,6,8\}$; rewiring $p\in[0,1]$ & 1,667\\
+SBM \cite{sbm} & Two near-equal blocks; probabilities 0.18 and 0.025 & 1,667\\
+Tree \cite{prufer} & Uniform random Pr\"ufer sequence & 1,666\\
+Geometric \cite{geometric} & Radius uniform $[0.12,0.35]$ & 1,666\\\midrule
+Total&&10,000\\\bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Summary of the retained 10,000 graphs and targets. Entropies are in bits.}\label{tab:corpus}
+\begin{tabular}{lrrr}\toprule Quantity & Minimum & Mean & Maximum\\\midrule
+Vertices $n$ & 5 & 63.0976 & 100\\
+Edges $m$ & 4 & 210.9055 & 1,359\\
+Diameter & 2 & 8.9956 & 68\\
+Spectral radius & 1.7321 & 7.4438 & 33.9394\\
+$H_1$ & 2.2464 & 5.7243 & 6.6412\\
+$H_2(G;\mathcal P)$ & 1.5572 & 4.1323 & 5.9147\\\bottomrule\end{tabular}\end{table}
+Reference diameter is obtained by exact shortest-path bounds in NetworkX; the largest algebraic adjacency eigenvalue is evaluated with a sparse symmetric eigensolver. Density is directly computed. The baseline descriptor vector contains $n,m$, the population standard deviation of degrees, maximum degree and mean local clustering coefficient. The entropy descriptors use the greedy-modularity partition. This corpus includes structurally different graph families without claiming to represent every real-world network. Family and size changes provide controlled distribution shifts.
+
+\Needspace{4\baselineskip}
+\subsection{Citation graphs and annotation protocol}
+Node-classification experiments use Cora-ML and CiteSeer from PyTorch Geometric CitationFull \cite{citationfull,pyg}, through the active-learning infrastructure of Fuchsgruber et al. \cite{uq}. The undirected largest connected component is retained, with provided node features and no additional feature normalization. Structural scores are computed from a simple graph with loops removed. These are not the Planetoid splits. Cora-ML contains seven classes and CiteSeer six. Citation networks supply both attributed edges and class labels and are suitable for evaluating graph-aware query rules under a common protocol; two related datasets cannot establish generalization to other graph domains.
+\begin{table}[htbp]\centering\small
+\caption{Classification split sizes per seed, after connected-component processing. The pool count is after the 20 additional queries. All 15 policies share the split and initial labels within each of five seeds.}\label{tab:nodeprotocol}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule Graph & Nodes & Classes & Initial & Final train & Val. & Test & Pool\\\midrule Cora-ML & 2,810 & 7 & 7 & 27 & 560 & 560 & 1,663\\ CiteSeer & 1,681 & 6 & 6 & 26 & 333 & 333 & 989\\\bottomrule\end{tabular}\end{table}
+\noindent Seeds 42--46 each define a class-stratified validation and test subset (nominal fraction 0.2 each, integer allocation within class), and an oracle-balanced initial training set of one vertex per class. At each of 20 rounds one eligible vertex is queried and its label added to training. Validation and test nodes are excluded from the candidate pool. Graph and features, including those of test nodes, are visible in the transductive setting. Test labels are not used for query selection or checkpoint selection. The validation labels and balanced initialization are additional labeled information: the budget of 20 denotes incremental annotations, not total labeling cost. These assumptions should be made explicit when comparing with other studies or deploying the policy.
+
+\Needspace{4\baselineskip}
+\subsection{Graph regression models and feature ablation}
+Random forest experiments use scikit-learn \cite{sklearn} with 60 trees, minimum leaf size two and seed 42, fitting separate estimators for diameter and spectral radius. Five input bundles are compared: conventional descriptors alone, plus $H_1$, plus $H_2$, plus both raw entropies, and plus the three normalized features in Eq.~\eqref{eq:normalized}. All arms within a protocol use the same train and test records. The WL-hash grouped split contains 8,000 training and 2,000 test graphs; grouping prevents identical WL hashes from appearing on both sides but is not a full graph-isomorphism test \cite{wl}. A size split trains on 7,329 graphs of retained order at most 80 and tests on 2,671 larger graphs. A separate earlier leave-one-family-out study compares conventional descriptors with both raw entropies. The normalized-feature study uses a previously inspected corpus, so these comparisons are exploratory. Classical exact diameter, two-sweep approximation and the eigensolver provide task-specific controls. Two-sweep starts from a vertex, finds a farthest vertex, and uses that vertex's eccentricity as the approximate diameter. Inference and feature preparation costs are not interchangeable.
+
+For graph-level neural regression, the compact ECHO reference is adapted using PyG \cite{echo,pyg}. Each vertex has input $(1,d_v/100)$ and an initial linear encoder with 32 channels. With $\widetilde A=A+I$ and its degree matrix $\widetilde D$, set $\widehat A=\widetilde D^{-1/2}\widetilde A\widetilde D^{-1/2}$. Three convolution layers apply
+\begin{equation}Z^{(\ell+1)}=\widehat A Z^{(\ell)}W^{(\ell)}+\mathbf1(b^{(\ell)})^\top.\end{equation}
+The reused convolution stack has no intermediate nonlinear activation. Sum, max and mean graph pooling yield a 96-dimensional representation. A two-layer readout with LeakyReLU hidden activation maps it to two regression outputs. In the augmented model, standardized $\mathbf e(G)$ is concatenated at readout, so its input has 99 dimensions. Shared initial weights are identical within each seed and the added columns start at zero. Parameter counts are 4,850 and 4,898: augmentation changes both the representation and readout capacity. A capacity-matched control is not present and the intervention cannot identify the contribution of a single entropy feature.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},b/.style={draw=navy,rounded corners,fill=navy!4,minimum width=3.4cm,minimum height=.85cm},a/.style={->,thick,draw=slate}]
+\node[b] (x) at (-5,0) {Vertex inputs\\$(1,d_v/100)$};\node[b] (e) at (-.9,0) {Linear encoder, 32\\3 GCN layers, 32 each};\node[b] (p) at (3.8,0) {Sum/max/mean\\pooling: 96};
+\node[b,fill=teal!9] (g) at (-5,-1.6) {Entropy features\\3 standardized values};\node[b] (j) at (0,-1.6) {Concatenate: 99\\plain arm: 96};\node[b] (o) at (4.8,-1.6) {Two-layer readout\\2 target values};
+\draw[a] (x)--(e);\draw[a] (e)--(p);\draw[a] (p.south)--++(0,-.28)-|(j.north);\draw[a] (g)--(j);\draw[a] (j)--(o);
+\end{tikzpicture}
+\caption{Graph regression architecture. Entropy is added at graph readout, not at each vertex or used as a training loss. The plain arm omits the three-dimensional branch. Schematic.}\label{fig:gnn_arch}
+\end{figure}
+The first 600 graphs form the GCN subset. Each seed produces WL-grouped splits of 384 training, 96 validation and 120 test graphs. Both arms use the same split, 200 epochs, Adam at learning rate $10^{-3}$ and batch size 32. Target and entropy means and population standard deviations are estimated from training records only; the objective is mean squared error of standardized targets. The actual minimum validation MSE checkpoint is selected and predictions are inverse-transformed for evaluation. A multioutput RF using conventional descriptors is trained on the matched training subset and evaluated on the same test set. It is distinct from the two separate-target forests in the full corpus study. We use five paired seeds, not five independent graph populations; some test IDs recur between seeds.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Acquisition policies and evaluation}\label{sec:policies}
+\Needspace{4\baselineskip}
+\subsection{Classifier and learning cycle}
+A common GCN classifier \cite{kipf} has one 64-channel hidden layer, dropout 0.8, Adam learning rate 0.01 and weight decay $10^{-4}$. A graph convolutional backbone is appropriate for a controlled comparison because the available inputs are graph edges and vertex features, and the backbone is shared across acquisition policies rather than reselected for each policy. The evaluation does not establish that this GCN is the strongest possible classifier. After training on the initial labeled set, each round acquires a vertex from the current pool, adds the returned label, resets model parameters for retraining under the current configuration, and evaluates on fixed masks. Each run therefore has 21 model fits (including the initial fit), giving $2\times15\times5\times21=3,150$ fits. Classification training is capped at 300 epochs. Early stopping monitors validation loss; a checkpoint is accepted only if loss is strictly smaller than the previously accepted value minus 0.001. The counter stops training when it exceeds 50 epochs without an accepted improvement. The retained checkpoint is consequently not necessarily the literal minimum observed loss. The stored state is cloned on CPU before later parameter updates. The actual inherited loss is specified in Appendix~\ref{sec:implementation}; it is common to the policies.
+
+Explicit random generators for split, initial acquisition and acquisition phases are seeded using deterministic hashed coordinates. The global CPU PyTorch generator is initially seeded but not fully reseeded by the inherited helper in each phase, because the relevant reseed is inside its CUDA-available branch. Thus the same initial label set and validation/test fingerprints (and initial metrics) establish matched starting conditions, but do not establish complete later model-initialization/dropout stream isolation. We retain the measured protocol and do not retrospectively change the code to produce a stronger claim.
+
+\Needspace{4\baselineskip}
+\subsection{Factorial acquisition design}
+Let $L_t$ be the labeled training set and $U_t$ the eligible unlabeled pool before query $t+1$. For the same fixed partition, define
+\begin{equation}a_C(t)=|C\cap L_t|,\qquad a_*(t)=\min_{C:C\cap U_t\ne\varnothing}a_C(t),\qquad U'_t=\{v\in U_t:a_{C(v)}(t)=a_*(t)\}.\end{equation}
+Coverage restricts selection to $U'_t$. Communities without an eligible vertex are excluded from the minimum. Initial labels contribute to $a_C$. The counts are absolute, not fractions of community size. Random community coverage samples uniformly over all vertices in $U'_t$, not uniformly over communities. Degree and structural coverage maximize their score over the same set. When several vertices share the maximum, the actual tensor selection takes the first index. Unrestricted ranking uses $U_t$. This creates a two-factor design with six arms, permitting comparisons at a common eligibility rule.
+\begin{table}[htbp]\centering\small
+\caption{Six core acquisition policies: shared eligibility crossed with three ranking choices. All policies query one vertex per round.}\label{tab:design}
+\begin{tabular}{lll}\toprule Score & Full eligible pool $U_t$ & Minimum-count pool $U'_t$\\\midrule
+Uniform & Random & Community coverage\\
+$d_v$ & Degree ranking & Degree coverage\\
+$s_v$ (Eq.~\eqref{eq:score}) & Structural entropy & Structural coverage\\\bottomrule\end{tabular}\end{table}
+\begin{center}\fcolorbox{navy!35}{navy!3}{\begin{minipage}{.92\linewidth}\small
+\textbf{Algorithm 1: structural coverage (single-query version).}\par
+Input: simple topology, initial $L_0$, pool $U_0$, query budget $B$, fixed partition.\par
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item Compute community membership and vertex scores $s_v$ from Eq.~\eqref{eq:score}; retain them in a cache.
+\item At round $t$, obtain $a_C(t)$ from current labeled vertices; disregard exhausted communities when finding $a_*(t)$.
+\item Construct $U'_t$ from the minimum-count communities. Select the first index maximizing $s_v$ within $U'_t$.
+\item Query its label, update $L_{t+1}$ and $U_{t+1}$, and retrain the classifier with the new label. Record the test metrics for evaluation.
+\item Stop when $B$ queries have been obtained (or the pool is exhausted). The comparison here uses $B=20$.
+\end{enumerate}
+\end{minipage}}\end{center}
+Community coverage deliberately has no entropy score: it is the direct entropy-removal arm. Degree coverage is a stricter control for degree-related structural information, not exact degree-distribution matching. The original code identifier \texttt{degree\_matched} means unrestricted degree ranking. All three coverage arms use the same eligibility rule, making their paired differences policy contrasts rather than comparisons with unrelated algorithms.
+
+\Needspace{4\baselineskip}
+\subsection{Nine exploratory acquisition policies}
+The remaining policies probe score alternatives, stochastic exploration and model dependence. $H_1$ coverage ranks $h_v$; boundary coverage ranks $b_v$; entropy-reduction coverage ranks $r_v$ from Eq.~\eqref{eq:vertexreduction}; SES-style coverage ranks the self-term-omitted variant in Eq.~\eqref{eq:ses}. All use $U'_t$. Hybrid coverage uses a fixed probability $0.5$ of global uniform random selection from $U_t$, otherwise structural coverage; the probability is pre-specified, not tuned using the reported test curves. Structural degree, entropy, and all coverage scores depend on topology and observed membership in the labeled set, not unseen labels.
+
+Graph entropy variation ranks $H_{\mathrm{deg}}(G)-H_{\mathrm{deg}}(G-v)$, in natural-log units, where $H_{\mathrm{deg}}$ is the degree-normalized Shannon entropy. In computing the hypothetical deletion, adjacent vertex degrees are reduced by one and graph volume by $2d_v$. With $S=\sum_u d_u\ln d_u$, $H_{\mathrm{deg}}(G)=\ln W-S/W$ for positive volume. The updated sum after removing $v$ is $S-d_v\ln d_v+\sum_{u\sim v}[(d_u-1)\ln(d_u-1)-d_u\ln d_u]$, with zero terms interpreted continuously. The implementation accumulates these corrections for all vertices instead of constructing $n$ separate graphs. The graph used by the classifier is unchanged.
+
+Predictive entropy ranks the classifier's uncertainty. The inherited AGE implementation combines predictive entropy, PageRank centrality and representativeness from six K-means clusters of model logits, using time-dependent weights with base parameter 0.995. For this implementation the centrality weight is drawn using a beta distribution, and the remaining weight is equally divided between uncertainty and representativeness. Sequential FeatProp chooses one medoid in twice-diffused feature space, not the original batch K-medoids algorithm \cite{featprop}. The propagated feature vectors use normalized adjacency with self-loops. Its local configuration requests a prediction, even though feature propagation is not intrinsically model-dependent; the independent model-free timing experiment excludes it. AGE and predictive entropy are also excluded from that timing comparison. Every method is evaluated on both citation graphs and five seeds; exploratory method rankings are not treated as validated method selection.
+
+\Needspace{4\baselineskip}
+\subsection{Metrics and paired inference}
+For $N$ test graphs with actual and estimated scalar targets $y_i,\widehat y_i$,
+\begin{align}\mathrm{MAE}&=\frac1N\sum_i|y_i-\widehat y_i|,&R^2&=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\bar y)^2}.\end{align}
+The paired graph-regression comparison reduces errors on the same test IDs in each seed; the five seed-level results are summarized with sample SD. In classification, accuracy is the fraction of correct predictions and macro-F1 is the arithmetic mean of class-specific F1 scores, each $F1_c=2P_cR_c/(P_c+R_c)$ with the implemented zero-denominator convention. Macro-F1 weights all classes equally, which is important when the graph's label distribution is imbalanced. For a metric $M_t$ at acquisition step $t$, normalized area under the learning curve is
+\begin{equation}\label{eq:aulc}\mathrm{AULC}(M;B)=\frac1B\sum_{t=1}^{B}\frac{M_{t-1}+M_t}{2}.\end{equation}
+Step zero is included. $B=20$ is the primary analysis; macro-F1 AULC is the primary endpoint for interpretation, while final macro-F1, accuracy AULC and final accuracy are secondary. All are reported in percent; a difference in percentage points is not a relative percent change. Prefix AULCs at 5, 10 and 15 are exploratory analyses of the original trajectories, not separately tuned experiments.
+
+Within each graph, contrasts use paired seed differences $\delta_i$, rather than treating observations from methods as independent. We report $\bar\delta$, sample SD $s_\delta=\sqrt{\sum_i(\delta_i-\bar\delta)^2/(5-1)}$, number of positive differences and approximate intervals $\bar\delta\pm t_{.975,4}s_\delta/\sqrt5$. The interval assumes a model for the paired differences; the exact two-sided sign-flip sensitivity calculation enumerates all $2^5=32$ assignments of signs and compares absolute mean differences with the observed value. It requires sign exchangeability and, with only five pairs, its minimum attainable two-sided p-value is $2/32=0.0625$. The analyses are not multiplicity-adjusted; an interval excluding zero does not override this test's discreteness or prove general superiority. The same graph populations and overlapping test sets constrain inference. Factorial contrasts are computed seed-wise, including average coverage and difference-in-differences; they describe policy effects within this protocol, not a population-level factorial ANOVA or causal mediation of label informativeness.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Graph-property prediction results}\label{sec:regression}
+\Needspace{4\baselineskip}
+\subsection{Random forests: raw versus normalized information}
+The full-corpus feature ablation in Table~\ref{tab:rf} shows mixed changes from adding raw entropies. The normalized bundle achieves the lowest MAE in all four split-target comparisons. Diameter MAE on the grouped split decreases from 1.0734 to 0.9940 (7.39\%), and spectral-radius MAE from 0.1772 to 0.1648 (7.00\%). The size holdout is harder, especially for spectral radius; normalized features reduce errors by 9.25\% for diameter and 5.81\% for radius. These are within-protocol comparisons, not new held-out selection of a feature bundle.
+\begin{table}[htbp]\centering\small
+\caption{RF feature ablation: MAE on the same test sets for all feature arms. Raw = both raw entropies, Norm. = the three features in Eq.~\eqref{eq:normalized}; gain relative to Base (\%).}\label{tab:rf}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrr}\toprule Split & Target & Base & $H_1$ & $H_2$ & Raw & Norm. & Gain\\\midrule
+Grouped & Diameter & 1.0734 & 1.0813 & 1.0643 & 1.0684 & 0.9940 & 7.39\\
+Grouped & Radius & .1772 & .1748 & .1770 & .1755 & .1648 & 7.00\\
+Size & Diameter & 1.3142 & 1.3008 & 1.3356 & 1.3085 & 1.1926 & 9.25\\
+Size & Radius & 1.1392 & 1.1089 & 1.1422 & 1.1181 & 1.0730 & 5.81\\\bottomrule\end{tabular}\end{table}
+The $R^2$ values change consistently for these normalized comparisons: grouped diameter 0.9317 to 0.9425, grouped radius 0.9956 to 0.9961, size diameter 0.9326 to 0.9358, and size radius 0.9324 to 0.9327. Normalization reduces association with graph order, but normalized $H_2$ remains correlated with edge count; $e_2$ and $e_3$ have Spearman correlation $-0.991$. Their algebraic redundancy explains why the three features are not independent. A tree-based learner may benefit from a directly supplied nonlinear transformation rather than approximating a ratio through several splits; the ablation does not identify a unique mechanism.
+\begin{table}[htbp]\centering\small
+\caption{Spearman rank correlations on the complete corpus of 10,000 records.}\label{tab:normalization}
+\begin{tabular}{lrr}\toprule Feature & Graph order $n$ & Edge count $m$\\\midrule
+$H_1$ & .971 & .716\\ $H_2$ & .600 & .957\\ $e_1$ & .270 & .575\\ $e_2$ & .243 & .825\\ $e_3$ & -.233 & -.813\\\bottomrule\end{tabular}\end{table}
+The leave-one-family-out comparisons provide an important negative control on the interpretation of in-distribution gains. Across six held-out families, unweighted mean diameter MAE changes from 2.7698 to 2.6082 after adding raw entropies, whereas radius error changes from 1.3757 to 1.4010. The family-specific comparisons (Appendix~\ref{sec:lofo}) include cases of degradation. These are separate earlier fits, not the normalized-feature ablation, and they do not establish that entropy is an invariant representation under unseen graph-generation mechanisms.
+
+\Needspace{4\baselineskip}
+\subsection{Graph-level GCN regression: five paired seeds}
+\begin{table}[htbp]\centering\small
+\caption{Graph-level regression: mean $\pm$ sample SD over five paired seeds; 120 test graphs per seed.}\label{tab:regression}
+\begin{tabular}{lrrrr}\toprule
+Model & Diameter MAE & Diameter $R^2$ & Radius MAE & Radius $R^2$\\\midrule
+GCN & $2.179\pm0.948$ & $0.8010\pm0.1311$ & $0.625\pm0.314$ & $0.9685\pm0.0252$\\
+GCN + entropy & $1.661\pm0.544$ & $0.8729\pm0.0678$ & $0.557\pm0.142$ & $0.9719\pm0.0116$\\
+Random forest & $1.273\pm0.178$ & $0.9185\pm0.0131$ & $0.377\pm0.040$ & $0.9855\pm0.0034$\\
+\bottomrule\end{tabular}\end{table}
+
+The revised neural regression study compares models on the same 120 test graphs within each seed. Entropy augmentation reduces mean diameter MAE from 2.179 to 1.661, a ratio-of-means reduction of 23.78\%. All five seed-level errors improve; the mean paired reduction is $0.518\pm0.410$ with approximate paired 95\% interval $[0.009,1.027]$ and exact sign-flip $p=0.0625$. The mean spectral-radius MAE changes from 0.625 to 0.557 (10.77\% relative reduction), but only two of five seeds improve. The corresponding reduction is $0.067\pm0.198$, interval $[-0.178,0.313]$, $p=0.625$. The $R^2$ means improve for both targets and the sample SDs of the two augmented-model MAEs are smaller in these observations; this does not establish lower population variance. Random forest has the lowest mean MAE for both tasks. The evidence supports complementary structural information for the specific compact GCN, particularly for diameter, rather than an overall advantage over conventional RF.
+
+\Needspace{4\baselineskip}
+\subsection{Family-specific and paired graph errors}
+\begin{table}[htbp]\centering\small
+\caption{Family-level MAE: compute within each seed and family, then average over five seeds. D = diameter, $\rho$ = spectral radius, SE = entropy-augmented GCN. Exploratory.}\label{tab:family_new}
+\begin{tabular}{lrrrrrr}\toprule
+Family & GCN D & SE D & RF D & GCN $\rho$ & SE $\rho$ & RF $\rho$\\\midrule
+ER & 1.334 & 0.628 & 0.476 & 0.537 & 0.690 & 0.620\\
+BA & 1.657 & 1.034 & 0.492 & 0.624 & 0.412 & 0.324\\
+WS & 2.927 & 2.311 & 1.611 & 0.513 & 0.395 & 0.317\\
+SBM & 1.424 & 0.723 & 0.579 & 0.526 & 0.382 & 0.307\\
+Tree & 3.431 & 3.162 & 2.826 & 0.575 & 0.412 & 0.062\\
+Geometric & 1.966 & 1.795 & 1.446 & 1.091 & 1.203 & 0.728\\
+\bottomrule\end{tabular}\end{table}
+
+The family analysis recomputes absolute error on the common test IDs in each seed, aggregates within each graph family, and then averages the five seed-level MAEs. Entropy improves mean diameter MAE in all six families. For ER and SBM, reductions are approximately 0.705 and 0.701; BA and WS improve by 0.623 and 0.616. Tree and geometric reductions are smaller (0.269 and 0.172). Trees remain difficult for the compact GCN; a plausible explanation is the long-range nature of distance on tree structures, not a demonstrated causal mechanism of its error. Spectral-radius results are heterogeneous: ER and geometric mean errors worsen, while the other families improve. The differences in target behavior matter even when mean errors across all graphs favor augmentation.
+\resultfigure{1}{regression_by_family}{Mean MAE by graph family and target, averaged across five matched seed-specific test subsets. Each target uses its own vertical scale. These are exploratory subgroup comparisons, not six independent validation studies.}
+The paired absolute-error change for graph $i$ is $\Delta_i=|y_i-\widehat y_{i,\rm plain}|-|y_i-\widehat y_{i,\rm entropy}|$. Positive values denote improvement. Across the $5\times120$ test appearances, diameter improves in 384 and radius in 324; these are not 600 independent graph observations because test IDs overlap across seeds. The seed-level paired reductions remain the primary unit of comparison. For radius, frequent small improvements on individual graphs can coexist with worse seed-level means if some errors increase more substantially. The earlier single-seed, 15-epoch experiment showed precisely this phenomenon (Appendix~\ref{sec:history}).
+
+\Needspace{4\baselineskip}
+\subsection{Classical computation and cost of features}
+\begin{table}[htbp]\centering\small
+\caption{Earlier classical and RF comparison on 2,000 grouped test graphs. Evaluation is batch total, excludes feature extraction, and RF fit time is separate. The RF entropy arm here uses both raw entropies.}\label{tab:classical}
+\begin{tabular}{llrrr}\toprule Target & Method & MAE & Eval. (s) & Fit (s)\\\midrule
+Diameter & Two-sweep & .1475 & .1269 & 0\\
+Diameter & Exact bounds & 0 & 1.3611 & 0\\
+Radius & eigsh & $2.196\times10^{-15}$ & 1.5925 & 0\\
+Diameter & RF base & 1.073 & .0180 & .9574\\
+Diameter & RF + entropy & 1.068 & .0181 & 1.4260\\
+Radius & RF base & .177 & .0215 & .9542\\
+Radius & RF + entropy & .1755 & .0208 & 1.4119\\\bottomrule\end{tabular}\end{table}
+For diameter, two-sweep is far more accurate than the learned RF estimates in this specific comparison; exact bounds have zero error, and the eigensolver matches the stored radius to floating-point precision. RF inference is rapid once features exist. However, conventional feature extraction took 1.1757 s and the additional entropy calculation 11.5634 s in the earlier measurement. Including those stages removes any general inference-only speed argument. Given a partition, calculating all degree, volume and external-degree terms in Eqs.~\eqref{eq:h1}--\eqref{eq:score} takes $O(n+m)$ time and $O(n)$ auxiliary storage beyond the graph representation, but the partition itself has an additional algorithm-dependent cost. Two-sweep uses two breadth-first traversals, also $O(n+m)$ for a connected unweighted graph. Exact all-source traversal has worst-case $O(n(n+m))$, although bounds may reduce actual searches. The sparse eigensolver cost depends on convergence. A learned estimator can be useful for screening when relevant features already exist or are reused; it is not an intrinsically faster or more precise graph algorithm.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Active node selection results}\label{sec:active}
+\Needspace{4\baselineskip}
+\subsection{Core policies and the two citation graphs}
+\begin{table}[htbp]\centering\small
+\caption{Core factorial policies: normalized macro-F1 AULC (\%, mean $\pm$ sample SD over five seeds).}\label{tab:core}
+\begin{tabular}{lrr}\toprule
+Policy & Cora-ML & CiteSeer\\\midrule
+Random & $54.97\pm9.81$ & $59.78\pm4.79$\\
+Degree ranking & $57.41\pm3.94$ & $58.86\pm3.05$\\
+Structural entropy & $55.11\pm5.30$ & $57.92\pm3.61$\\
+Community coverage & $56.88\pm11.04$ & $58.40\pm6.24$\\
+Degree coverage & $62.65\pm5.21$ & $60.02\pm4.30$\\
+Structural coverage & $62.82\pm5.03$ & $59.39\pm4.87$\\
+\bottomrule\end{tabular}\end{table}
+
+On Cora-ML, structural coverage has the highest mean macro-F1 AULC among the six core arms (62.82\%), followed closely by degree coverage (62.65\%). Unrestricted structural ranking achieves 55.11\%, little above random (54.97\%) and below degree ranking (57.41\%). Community coverage alone improves the mean relative to random, but has large dispersion. In this protocol, the combination of a ranking score and coverage is more useful than unrestricted structural scoring. On CiteSeer, degree coverage reaches 60.02\%, random 59.78\%, and structural coverage 59.39\%. The core ranking changes across graphs; entropy alone attains 57.92\%. The positive coverage effect over entropy alone is not sufficient to demonstrate improvement over random or degree coverage.
+\resultfigure{1}{macro_f1_core_curves}{Learning curves for the six core policies. Means over five seeds at each of 21 steps; shading for random and structural coverage is sample SD, not a confidence band. Both panels use the same metric scale.}
+\resultfigure{1}{accuracy_core_curves}{Accuracy trajectories for the same core arms, five seeds per curve, with sample SD shading for random and structural coverage. Accuracy can rank the policies differently from macro-F1.}
+Across all 15 methods (complete results in Appendix~\ref{sec:complete}), SES-style coverage has the highest observed mean macro-F1 AULC on Cora-ML (63.14\%), followed by entropy reduction coverage (63.06\%) and structural coverage (62.82\%). Structural coverage has the highest mean accuracy AULC (66.36\%); SES-style coverage has the highest final macro-F1 (72.54\%) and final accuracy (74.96\%). On CiteSeer, predictive entropy leads mean macro-F1 AULC (62.94\%) and final macro-F1 (68.12\%), while hybrid coverage leads both accuracy endpoints (83.62\% AULC and 87.45\% final). FeatProp under the local sequential implementation is particularly weak on Cora-ML; no conclusion about the complete original FeatProp algorithm follows. These are observed rankings over a fixed set of exploratory arms, not evidence of a selected winner on unseen data.
+
+\Needspace{4\baselineskip}
+\subsection{Entropy-removal and degree-controlled ablation}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Paired macro-F1 AULC effects (percentage points) and approximate 95\% Student $t$ intervals; wins are positive paired differences. SC = structural coverage, CC = community coverage, DC = degree coverage, SE = structural entropy. Unadjusted exploratory intervals.}\label{tab:paired_new}
+\begin{tabular}{lrrrr}\toprule
+Contrast & Cora-ML mean [CI] & Wins & CiteSeer mean [CI] & Wins\\\midrule
+SC -- Random & +7.85 [-0.32, +16.03] & 4/5 & -0.39 [-3.78, +3.00] & 3/5\\
+SC -- CC & +5.94 [-2.52, +14.39] & 4/5 & +0.99 [-5.68, +7.65] & 3/5\\
+SC -- DC & +0.17 [-1.28, +1.63] & 3/5 & -0.63 [-3.01, +1.75] & 2/5\\
+SC -- SE & +7.71 [+1.56, +13.86] & 4/5 & +1.47 [-0.98, +3.92] & 3/5\\
+DC -- Degree & +5.23 [-0.53, +11.00] & 4/5 & +1.16 [-2.97, +5.28] & 3/5\\
+Hybrid -- Random & +6.60 [-3.27, +16.46] & 4/5 & +1.55 [-2.10, +5.20] & 4/5\\
+\bottomrule\end{tabular}\end{table}
+
+The direct entropy-removal comparison holds the coverage rule fixed. Restoring structural ranking to community coverage increases mean macro-F1 AULC by $5.94\pm6.81$ percentage points on Cora-ML and $0.99\pm5.37$ on CiteSeer. That comparison alone cannot determine whether the gain is specific to the entropy terms. Degree coverage uses the same pool restriction and a simpler score; replacing it with structural entropy changes the mean by only $0.17\pm1.17$ and $-0.63\pm1.92$ points. Approximate intervals for these two differences contain zero. The data do not establish an incremental benefit of structural entropy relative to degree under the common coverage rule. This is not a formal equivalence result, since no equivalence margin was specified or tested.
+
+Coverage has another role: the difference between structural coverage and unrestricted structural entropy is 7.71 points on Cora-ML and 1.47 on CiteSeer. Structural coverage versus random is 7.85 and $-0.39$ points. Thus a favorable comparison with entropy alone cannot be substituted for a comparison with the best relevant control. The interval for the Cora structural-coverage versus unrestricted entropy contrast excludes zero under the approximate paired $t$ model, while the exact two-sided sign-flip sensitivity cannot reach 0.05 with five pairs. These observations indicate a descriptive coverage advantage particularly on Cora-ML, not a multiplicity-controlled significance claim.
+\begin{table}[htbp]\centering\small
+\caption{Descriptive factorial contrasts (mean $\pm$ sample SD of paired differences, percentage points), macro-F1 AULC.}\label{tab:factorial}
+\begin{tabular}{lrr}\toprule
+Contrast & Cora-ML & CiteSeer\\\midrule
+Coverage: random & $+1.91\pm3.89$ & $-1.37\pm6.24$\\
+Coverage: degree & $+5.23\pm4.65$ & $+1.16\pm3.32$\\
+Coverage: structural & $+7.71\pm4.95$ & $+1.47\pm1.97$\\
+Average coverage effect & $+4.95\pm3.48$ & $+0.42\pm3.27$\\
+Entropy vs degree, no coverage & $-2.31\pm1.80$ & $-0.94\pm0.97$\\
+Entropy vs degree, coverage & $+0.17\pm1.17$ & $-0.63\pm1.92$\\
+Coverage $\times$ entropy vs degree & $+2.48\pm2.28$ & $+0.31\pm1.94$\\
+\bottomrule\end{tabular}\end{table}
+
+A factorial view clarifies the dependence of coverage on the score. The average paired effect of applying coverage across random, degree and structural ranking is +4.95 points on Cora-ML and +0.42 on CiteSeer. For the entropy-versus-degree difference-in-differences, subtract the no-coverage score contrast from the within-coverage contrast; this equals approximately +2.48 and +0.31 points. The stronger control changes the interpretation: both coverage and ranking can matter, but the structural score is not demonstrably more useful than degree. These policy contrasts are not a claim of separable causal mechanisms; each policy may obtain different training labels.
+
+\Needspace{4\baselineskip}
+\subsection{Exploration and budget sensitivity}
+The hybrid policy uses a fixed half-random mixture. Relative to random it improves mean macro-F1 AULC by 6.60 and 1.55 points on Cora-ML and CiteSeer, respectively, with positive paired differences in four of five seeds on each graph. Relative to structural coverage it has lower mean AULC on Cora-ML and higher mean on CiteSeer. Neither mixture superiority nor an optimal mixing probability is established. Exploration can be useful where structural information and model uncertainty have different strengths; its effect depends on graph and budget.
+\begin{table}[htbp]\centering\small
+\caption{Prefix normalized macro-F1 AULC differences (percentage points), five paired seeds. SC = structural coverage, DC = degree coverage, R = random. Post-hoc analysis, not a tuned annotation budget.}\label{tab:budget}
+\begin{tabular}{lrrrr}\toprule
+Budget & Cora: SC--R & Cora: SC--DC & Cite: SC--R & Cite: SC--DC\\\midrule
+5 & +3.74 & -0.96 & +3.83 & +1.00\\
+10 & +6.52 & +0.68 & +2.15 & +0.44\\
+15 & +7.52 & +0.53 & +0.54 & -0.11\\
+20 & +7.85 & +0.17 & -0.39 & -0.63\\
+\bottomrule\end{tabular}\end{table}
+
+\resultfigure{1}{budget_paired_effects}{Post-hoc prefix AULC contrasts for structural coverage versus random, degree coverage and community coverage. Means and approximate 95\% paired $t$ intervals over five seeds; intervals are unadjusted. Prefixes share observations and are not independent replicates.}
+Prefix AULC from step 0 through $B$ reveals a budget-dependent pattern. On CiteSeer, structural coverage has positive mean contrast over random at $B=5,10,15$, and all five paired differences are positive at $B=5$, but its mean advantage reverses at $B=20$. Cora-ML's mean contrast grows from 3.74 to 7.85 points over the same prefixes. Against degree coverage the changes remain small. The short-budget observation is scientifically relevant for early labeling but is retrospective; it does not justify tuning a budget on the test set or claiming significant advantage at $B=5$. In addition, hybrid minus random prefix means on CiteSeer decline from 3.70 to 1.55 points, while on Cora-ML they increase from 4.15 to 6.60. The common trajectories allow these sensitivities to be examined without treating extra analyses as extra experimental runs.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Structural mechanisms and label information}\label{sec:mechanism}
+\Needspace{4\baselineskip}
+\subsection{Degree redundancy and partition coverage}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Verified fixed-partition topology (entropy in bits); $r_s$ is Spearman correlation between degree and structural score. Identical diagnostic graph and partition across the five seeds.}\label{tab:diagnostic}
+\begin{tabular}{lrrrrrrr}\toprule
+Graph & $n$ & $m$ & Groups & $H_1$ & $H_2$ & $\max d/W$ & $r_s$\\\midrule
+Cora-ML & 2810 & 7981 & 35 & 10.7521 & 8.0822 & 0.01541 & 0.9550\\
+CiteSeer & 1681 & 2902 & 34 & 9.9579 & 6.4942 & 0.01465 & 0.9016\\
+\bottomrule\end{tabular}\end{table}
+
+The verified topology diagnostics are identical across seeds within each citation graph: Cora-ML has 35 greedy communities and CiteSeer 34. Their maximum degree fractions, 0.01541 and 0.01465, are well below $1/e$. Thus the monotonicity argument in Section~\ref{sec:theory} applies. In all ten paired $H_1$/degree coverage runs, the 20 query IDs in order and both complete performance curves are identical. This is a direct experimental consequence of rank equivalence under shared eligibility and tie rules, not a universal equality of numerical entropy and degree scores. The median degree-versus-$s_v$ Spearman coefficient on the 600 stratified synthetic graphs was 0.9424 over 599 defined correlations in the earlier audit. On citation graphs the correlations are 0.9550 and 0.9016. The SES-style score also correlates strongly with degree (approximately 0.9751 and 0.9448); reduction (0.8334 and 0.8298) and boundary degree (0.4724 and 0.4766) produce distinct rankings. Correlation is not exact equality for the two-dimensional variants.
+\resultfigure{1}{degree_structural_relationship}{Relationship between degree and fixed-partition structural score for the two observed citation graphs. Points are vertices, not independent experimental runs; Spearman correlations characterize the fixed graph.}
+Unrestricted structural entropy selects vertices from only 4.8 distinct communities on Cora-ML and 5.8 on CiteSeer on average, whereas structural coverage reaches 20 distinct communities in 20 additional queries in both graphs. Random reaches 8.2 and 11.0; degree coverage and entropy-free community coverage also reach 20. Unrestricted structural ranking selects vertices of mean degree 55.45 and 32.47, while structural coverage selects vertices of mean degree 13.51 and 14.98. Uniform community coverage instead selects mean degrees 3.12 and 2.64. Degree coverage has mean degree 13.97 and 15.64, close to structural coverage. Hybrid lies between unrestricted random and coverage in distinct-community count (14.8 and 16.6). These profiles support the distinction between selecting structurally central vertices and spreading queries over a network.
+\resultfigure{1}{community_coverage_profiles}{Distinct communities touched by the core and hybrid policies; means and sample SD across five seeds. Only the 20 additional acquisitions are counted.}
+The actual query sets show that close aggregate performance does not require identical selections: structural and degree coverage share on average 14.4 (Cora-ML) and 13.6 (CiteSeer) of the 20 query IDs, with 3.2 identical same-step queries on each graph. Unrestricted structural and unrestricted degree share 17.8 and 16.4 query IDs. The score and eligibility rule change which labels arrive and when; degree and coverage explain much of the observed contrast but do not establish a unique causal mechanism of classification gains.
+
+\Needspace{4\baselineskip}
+\subsection{Observed class balance after acquisition}
+\begin{table}[htbp]\centering\small
+\caption{Final observed training-label normalized entropy and number of classes receiving at least one extra label, mean over five seeds. Initial balanced labels included; post-query diagnostics, not acquisition inputs.}\label{tab:labelbalance}
+\begin{tabular}{lrrrr}\toprule
+Policy & Cora $H_L$ & Classes & Cite $H_L$ & Classes\\\midrule
+Random & 0.907 & 6.0 & 0.820 & 4.2\\
+Degree ranking & 0.909 & 5.6 & 0.782 & 3.8\\
+Structural entropy & 0.911 & 5.8 & 0.711 & 3.0\\
+Community coverage & 0.916 & 6.2 & 0.802 & 4.2\\
+Degree coverage & 0.905 & 6.2 & 0.775 & 3.6\\
+Structural coverage & 0.921 & 6.4 & 0.771 & 3.4\\
+Hybrid coverage & 0.901 & 6.4 & 0.770 & 3.4\\
+\bottomrule\end{tabular}\end{table}
+
+To assess whether structural coverage also spreads queries across classes, we reconstruct counts from saved training-label distributions at every step. Each seed starts with one label per class; each query increments exactly one class. For $K$ classes, compute $H_L=-\sum_c q_c\log_2q_c/\log_2K$ on the observed training labels, and count classes receiving at least one additional label. The diagnostics use queried labels only, after acquisition, not an oracle for the policies. On Cora-ML, structural coverage reaches mean final $H_L=0.921$ versus 0.907 for random. On CiteSeer it reaches 0.771 versus 0.820 for random, despite touching 20 distinct communities. Unrestricted structural entropy has particularly concentrated observed labels (0.711) on CiteSeer. The number of classes receiving additional labels is only 3.4 on average for structural coverage there, versus 4.2 for random. These outcomes suggest why topological coverage and class balance cannot be treated as synonyms. They do not establish that the observed class imbalance is the causal source of the macro-F1 differences, nor identify per-class prediction behavior.
+\resultfigure{1}{observed_label_balance}{Observed normalized entropy of training labels, including balanced initial labels, at each step. Lines are means over five seeds; diagnostic only.}
+
+\Needspace{4\baselineskip}
+\subsection{Controlled label placement on fixed topologies}
+The earlier synthetic label experiment provides a complementary controlled test of the distinction. Thirty independent SBM graphs have 100 vertices in two equal blocks, within-block edge probability 0.18 and between-block probability 0.025. Labels initially correspond to blocks. With swap parameter $f\in\{0,.25,.50,.75,1\}$, exchange the labels of $k=\operatorname{round}(25f)$ vertices in each block, preserving graph edges and class counts. The actual fraction of all vertices whose labels change is 0, .12, .24, .38 and .50, respectively, not $f$ itself. At each condition the experiment assesses the labels of ten selected vertices under random, structural ranking and a round-robin community representative routine. This historical routine differs from the production minimum-count policy. No classifier is trained in this controlled experiment.
+\begin{table}[htbp]\centering\small
+\caption{Label placement on 30 SBM graphs: mean over graph seeds at each swap condition. Marginal label entropy remains one bit.}\label{tab:sbm}
+\begin{tabular}{rrrrr}\toprule Swap & $H(Y)$ (bits) & Homophily & Adjusted homophily & LI\\\midrule
+0 & 1.0000 & .8756 & .7508 & .4592\\ .25 & 1.0000 & .7180 & .4356 & .1433\\ .50 & 1.0000 & .5911 & .1815 & .0250\\ .75 & 1.0000 & .5081 & .0153 & .0014\\ 1 & 1.0000 & .4892 & -.0225 & .0016\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}\begin{axis}[width=.8\linewidth,height=5.8cm,xlabel={Swap parameter},ylabel={Dimensionless metric},xmin=0,xmax=1,ymin=0,ymax=1,grid=major,grid style={gray!18},legend pos=north east]
+\addplot[navy,thick,mark=square*] coordinates{(0,.875554)(.25,.718015)(.5,.591089)(.75,.508096)(1,.489219)};\addlegendentry{Homophily}
+\addplot[teal,thick,mark=*] coordinates{(0,.459155)(.25,.143296)(.5,.025007)(.75,.001378)(1,.001566)};\addlegendentry{LI}
+\end{axis}\end{tikzpicture}
+\caption{Edge-label association changes as class labels are exchanged across blocks. All five conditions have the same marginal class entropy and fixed topology per seed; means over 30 graphs.}\label{fig:sbm}
+\end{figure}
+Label informativeness declines from 0.4592 to about 0.0016, while homophily declines from 0.8756 to 0.4892. Marginal label entropy and structural entropy remain fixed within each graph. The mean entropy of the ten selected labels over 150 seed-condition pairs is 0.9511 bits for the round-robin coverage routine, 0.9277 for random and 0.9185 for structural ranking. The experiment demonstrates that the topology and marginal class counts alone do not determine the edge-label relationship; it does not establish classifier accuracy or a production policy benefit. The retrospective citation diagnostics complement this controlled observation by showing actual training-label diversity under the evaluated policies.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Convergence, computational cost and evidence validity}\label{sec:cost}
+\Needspace{4\baselineskip}
+\subsection{Actual training length and checkpoint selection}
+The classification experiment executes 270,500 epochs over 3,150 fits (mean 85.87). On Cora-ML the mean is 72.73, with 186 fits exceeding 100 epochs; on CiteSeer the mean is 99.01, with 387 exceeding 100. Thus 573 fits (18.19\%) continue beyond the previous 100-epoch cap, and 13 (0.41\%) reach 300. Reconstructing the threshold-based accepted checkpoint from each recorded validation history exactly matches the stored accepted epoch. In 1,584 fits it differs from the literal minimum-loss epoch by design because an improvement smaller than 0.001 does not update the retained checkpoint. This distinction is important for reproducibility.
+\resultfigure{1}{classification_epochs}{Actual epochs in 3,150 classification fits. Dashed line indicates the previous 100-epoch cap; dotted line indicates the revised 300-epoch cap. Histograms count fits, not independent seed-level results.}
+For graph regression, the actual minimum validation loss of all ten revised GCN runs occurs after epoch 100 (range 141--198). The mean best standardized validation MSE through epochs 15, 100 and 200 is 0.35403, 0.12266 and 0.08808, respectively. Within these same trajectories, the mean best validation value declines by 28.19\% from epoch 100 to 200 and by 75.12\% from 15 to 200. Longer caps allow further optimization, but no controlled test-score comparison isolates the cap change from other protocol changes. In particular, the historical classification runs used earlier checkpoint handling and different matched random streams.
+\resultfigure{.86}{regression_convergence}{Recorded validation standardized MSE over 200 epochs. Thin curves are individual seed histories, bold curves are across-seed means. Logarithmic vertical scale; not test MAE.}
+
+\Needspace{4\baselineskip}
+\subsection{Complexity and independent model-free acquisition timing}
+Once a partition is given, degree, community volume, boundary and vertex score calculation require one pass through vertices and edges. The actual implementation also constructs a NetworkX graph, removes loops and finds a greedy-modularity partition. The partition cost is additional, and depends on the graph and implementation. Cached scores and group membership avoid recomputing that work at every round. The current cached coverage query still scans the eligible masks, builds a group count with a tensor operation, filters candidate indices and finds the maximum; it is not a constant-time selection algorithm. A bound for the score and eligibility operations given cached membership is $O(n+k)$ per query (where $k$ is the number of communities), with the full implementation's overhead dependent on data representation. The theoretical bounds are distinct from measured runtime.
+
+The independent selection benchmark uses the original split, initial labels and budget with no GCN fitting: 12 configured model-free policies, two graphs, five seeds and three shuffled-order repetitions per seed-method combination (360 sequences, 7,200 queries). Each repetition starts with a fresh strategy cache. Recorded checks require the same acquisition sequence and no material detected suspension. Wall-clock and process CPU time are measured around the acquisition call including phase RNG setup and graph preprocessing when triggered. Dataset loading, model initialization, GCN fitting and pool update are excluded. AGE, predictive entropy and the configured FeatProp are not compared in this independent benchmark. The benchmark measures implemented acquisition costs, not a comparison of all methods' end-to-end training times. Repeated times are reduced by within-seed medians before summarizing across seeds; they are not 360 independent graph samples.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Model-free selection wall times in ms (median across five seed medians, three repeats per seed). Remaining denotes 19 queries after the cold/first query. Different aggregates need not add exactly.}\label{tab:timing}
+\begin{tabular}{lrrrr}\toprule
+Policy & Cora total & Cora remaining & Cite total & Cite remaining\\\midrule
+Random & 13.31 & 12.88 & 10.39 & 9.90\\
+Degree ranking & 73.83 & 33.73 & 35.46 & 19.07\\
+Structural entropy & 9392.25 & 33.87 & 987.08 & 21.43\\
+Community coverage & 9771.00 & 23.63 & 832.69 & 14.03\\
+Degree coverage & 9640.10 & 23.47 & 809.59 & 13.79\\
+Structural coverage & 9600.23 & 17.83 & 1016.38 & 13.92\\
+Hybrid coverage & 9280.51 & 15.93 & 888.93 & 12.09\\
+Graph entropy variation & 201.09 & 182.88 & 94.26 & 88.61\\
+SES-style coverage & 8118.86 & 18.17 & 863.67 & 14.17\\
+Entropy reduction coverage & 9115.97 & 21.66 & 981.87 & 17.67\\
+Boundary coverage & 9266.23 & 16.61 & 935.59 & 14.07\\
+$H_1$ coverage & 8944.70 & 23.66 & 1012.09 & 13.62\\
+\bottomrule\end{tabular}\end{table}
+
+\resultfigure{1}{selection_timing}{Median wall time for the first cache-building or first query and the remaining 19 queries, core and hybrid methods. Logarithmic horizontal scale. For hybrid, the cold cache may be built after the first query; the cold and remaining statistics are aggregated separately.}
+For structural coverage, the median total wall time is 9.600 s on Cora-ML and 1.016 s on CiteSeer. Median cold-query times are 9.572 s and 1.002 s; the remaining 19 queries require 17.834 ms and 13.921 ms in total. The median cold fractions, calculated from within-repeat shares, are 99.75\% and 98.55\%. The corresponding remaining-query costs are approximately 0.939 ms and 0.733 ms per query. Separately aggregated medians need not sum exactly. The cold query includes both preprocessing and selection; the partitioning algorithm is not separately timed here. Community coverage and degree coverage also incur partition setup. These observations show a one-time preprocessing bottleneck and cheap cached acquisition, not a general speed advantage over unrestricted random or degree ranking. Absolute time depends on hardware, software, graph size and load. CPU process time can exceed elapsed time with multiple threads and is recorded separately.
+
+\Needspace{4\baselineskip}
+\subsection{Sleep interruptions and timing integrity}
+The original execution campaign was interrupted by Windows sleep, confirmed by the author and detected by timing anomalies. The three affected runs were repeated under the same original source and protocol with a system-awake request and suspension monitoring. The Cora-ML degree ranking seed 46 and CiteSeer community coverage seed 43 and hybrid seed 42 exactly reproduce initial/split fingerprints, query order, actual and accepted epochs, and both complete metric curves. Only their timing records are replaced. Table~\ref{tab:rerun} gives the measured elapsed values. The corrected sum of 150 wall times is about 11 h 22 min instead of about 21 h 5 min. The remaining 147 original observations are screened, not certified free of short interruptions; they are not the primary basis for isolated acquisition-speed claims. Performance statistics retain all original 150 runs, and the three reproductions are not counted as extra seeds.
+\begin{table}[htbp]\centering\small
+\caption{Three timing reruns; elapsed seconds rounded to one decimal. All recorded performance-curve differences are zero.}\label{tab:rerun}
+\begin{tabular}{llrrr}\toprule Graph & Policy & Seed & Original (s) & Rerun (s)\\\midrule
+CiteSeer & Community coverage & 43 & 27,431.8 & 248.2\\
+CiteSeer & Hybrid coverage & 42 & 7,066.0 & 192.3\\
+Cora-ML & Degree ranking & 46 & 1,217.2 & 287.7\\\bottomrule\end{tabular}\end{table}
+
+\Needspace{4\baselineskip}
+\subsection{Numerical verification and audit scope}
+Earlier independent entropy validation checks 996 nonempty connected Graph Atlas graphs with three partitions each (2,988 checks) and 600 stratified corpus graphs. Summed vertex contributions and an independent reference agree within $10^{-10}$. The 10,000 graph6 records have unique IDs and finite values and are checked for graph reconstruction, node/edge counts and connectivity; the earlier GCN predictions were independently reconstructed from their two checkpoints within $10^{-4}$ in original units. These historical validations remain relevant to the unchanged mathematical representation but do not constitute independent checkpoint evaluation of the revised models.
+
+For the revised study, all 150 raw metric and mask pairs match registered hashes. The 21 steps, disjoint masks, final training-set IDs, acquisition uniqueness, matched initial labels and validation/test fingerprints, finite loss histories and accepted epoch indices are checked. Normalized AULCs and final metrics are recomputed from stored curves. All ten graph regression runs are verified against 60 stored hashes, paired split IDs, targets, predictions and 200-epoch histories; MAE and $R^2$ are independently calculated from predictions. The three timing reruns match the original performance. The 360 selection-timing records are complete with recorded sequence-match and sleep eligibility assertions, and internally consistent elapsed and CPU sums. The audit does not independently retrain models, regenerate every classifier prediction, or re-execute each timed selection. This separation between measured outputs, arithmetic verification and independent experimental replication is necessary for accurate reproducibility claims.
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\section{Discussion}\label{sec:discussion}
+\Needspace{4\baselineskip}
+\subsection{Answers to the research questions}
+For RQ1, the RF ablation indicates that normalized entropy descriptors can complement conventional graph statistics within the existing corpus; raw entropy results and family transfer are mixed. The five-seed GCN experiment provides more consistent diameter improvement than spectral-radius improvement, and the diameter family analysis supports the usefulness of the descriptor on multiple generating mechanisms. Entropy features provide compact global information to a shallow readout, potentially compensating for the limitations of local propagation. They do not uniquely encode the graph, are deterministic functions of topology, and also change readout capacity. RF remains a strong comparator, and exact graph algorithms remain better suited to exact evaluation. The evidence supports useful feature representation in this particular learning setting, not a claim that graph entropy is required for accurate graph-property computation.
+
+For RQ2, structural ranking without diversity may concentrate annotations in high-degree vertices within few communities. Introducing coverage changes the spatial distribution of labels. The entropy-removal comparison finds an improvement when structural scores are restored to uniform coverage, especially on Cora-ML, but degree coverage produces nearly the same or higher mean performance. The role of the coverage constraint is more clearly supported than an independent entropy-specific gain. Strong observed rank correlation and exact $H_1$/degree rank equivalence explain why simple baselines are essential. Moreover, the fixed-topology label experiment and acquired-label counts show that structurally diverse nodes are not guaranteed to have diverse classes. A method combining topology and predictive uncertainty may capture complementary information; that motivates comparison, not an assumption that the hybrid or SES-style variant is best.
+
+\Needspace{4\baselineskip}
+\subsection{Relationship to prior evaluations}
+The global representation perspective is consistent with the motivation of ECHO and research on message-passing limits \cite{echo,garg,cotta}. Our comparison evaluates a particular architecture on the synthetic corpus defined here. It does not compare scores directly with a different benchmark population. In graph active learning, Madhawa and Murata \cite{madhawa} report CiteSeer final macro-F1 values for GCN after 40 acquisitions over 30 runs: random $58.4\pm6.9$, predictive entropy $60.1\pm8.1$, degree $53.8\pm4.3$, and AGE $61.5\pm3.7$. These are published results, not values from our experiments. Their annotation protocol, evaluation split and endpoint differ, so no direct ranking against our AULC or 20-query scores is justified. Their emphasis on exploration is qualitative context for our coverage contrast. GraphPart, SES and UQ \cite{graphpart,ses,uq} likewise show that structural, representational and uncertainty signals can be integrated in different ways. Our empirical design asks what a fixed-partition entropy attribution adds once degree and community coverage are controlled; it does not establish that no similar acquisition approach has previously been proposed.
+
+\Needspace{4\baselineskip}
+\subsection{Practical interpretation}
+For repeated graph assessments with available structural statistics, a tabular learner or entropy-augmented encoder may help screen candidate graphs or prioritize exact computations. Any computational advantage depends on whether feature preparation is already available, reused, or itself expensive. In active labeling, a minimum-count coverage rule can be interpretable when labels require expert effort and connected observations exhibit meaningful communities. It uses only topology and known-label membership. When communities do not correspond to classes, coverage may allocate labels unevenly across classes; uncertainty or other representation signals may be helpful. The two citation benchmarks illustrate this distinction but do not validate deployment on other networks. The independent timing results clarify that cached structural selection can be inexpensive once graph preprocessing has been paid for; random and degree ranking remain cheaper in total selection cost on these graphs.
+
+\Needspace{4\baselineskip}
+\subsection{Limitations and scope of inference}
+The regression corpus consists of synthetic connected components, and the 600-graph GCN subset is taken from the same corpus. WL-grouped splits avoid hash overlap, not all forms of graph similarity or distribution reuse. Test graph IDs recur across seed splits; per-appearance error counts and family analyses are descriptive. Entropy augmentation changes both features and parameters, and the RF comparator uses conventional descriptors rather than identical raw inputs. Further capacity-matched and external-corpus studies would be needed to isolate a more general representation effect.
+
+Classification uses two transductive citation graphs and five paired seeds with overlapping evaluation populations. Initial balanced labels and separate validation labels contribute to the annotation protocol. Explicit acquisition streams and split fingerprints are paired, but global CPU training randomness is not fully isolated at every phase. The inherited class-weight formula is retained as implemented. This is a controlled empirical study of the specified pipeline, not evidence of a universal method ranking. The exploratory comparisons, prefix sensitivities and family breakdowns use observed data rather than a separate validation study for method choice. The five-pair sign-flip test cannot reject at 0.05 two-sided, and approximate intervals are conditional and unadjusted. Failure to demonstrate superiority does not prove equivalence. A larger set of diverse graphs and seeds, a prospectively corrected CPU seeding protocol, and complete published baseline implementations could support stronger inference, but those are not part of the measured study. Timing results describe this hardware and implementation; neither short interruptions in all original timings nor a model-dependent runtime ranking are certified.
+
+\Needspace{6\baselineskip}
+\section{Conclusion}\label{sec:conclusion}
+A graph's structural entropy can provide a useful compact representation without being a sufficient statistic for its properties or unknown labels. The normalized feature bundle improves the four observed full-corpus RF comparisons, and entropy readout augmentation reduces mean diameter MAE by 23.78\% in five matched GCN regression seeds, with improvement in every seed. The radius reduction is less consistent, and conventional RF retains lower mean errors. For active node labeling, the direct entropy-removal ablation is favorable on both graphs in mean macro-F1 AULC, but comparison with degree coverage reduces the differences to +0.17 and $-0.63$ percentage points. The experiments identify community coverage and degree-related ranking as essential controls. Exact $H_1$/degree rank equivalence, budget-dependent performance, label-placement experiments and observed label balance explain why structural information cannot be equated with annotation informativeness. The timing benchmark distinguishes expensive initial representation construction from cheap cached queries. The resulting contribution is a transparent, controlled empirical account of where entropy helps and where simpler structural information suffices.
+
+\paragraph{Evidence availability and attribution.} The \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/research_evidence/revision_2026_12_30}{five-seed evidence directory} contains seed metrics, learning curves, contrast tables and source-archive hashes. Historical evidence remains separate; the author retains the three new original ZIP archives. The preparation generator extracts the additional results directly from these archives. The active-learning infrastructure extends Fuchsgruber et al. \cite{uq}; graph regression adapts the ECHO reference \cite{echo}. Component provenance and licenses are preserved in the repository's NOTICE and LICENSE. This analysis uses completed experiments; no further training was performed in preparing this article.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\begin{thebibliography}{30}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{li} A. Li and Y. Pan. Structural information and dynamical complexity of networks. \emph{IEEE Transactions on Information Theory}, 62(6):3290--3339, 2016. \href{https://doi.org/10.1109/TIT.2016.2555904}{DOI}.
+\bibitem{kipf} T. N. Kipf and M. Welling. Semi-supervised classification with graph convolutional networks. \emph{ICLR}, 2017. \href{https://arxiv.org/abs/1609.02907}{arXiv}.
+\bibitem{breiman} L. Breiman. Random forests. \emph{Machine Learning}, 45:5--32, 2001. \href{https://doi.org/10.1023/A:1010933404324}{DOI}.
+\bibitem{madhawa} K. Madhawa and T. Murata. Active learning for node classification: An evaluation. \emph{Entropy}, 22(10):1164, 2020. \href{https://doi.org/10.3390/e22101164}{DOI}.
+\bibitem{uq} D. Fuchsgruber et al. Uncertainty for active learning on graphs. \emph{ICML}, PMLR 235:14275--14307, 2024. \href{https://proceedings.mlr.press/v235/fuchsgruber24a.html}{Proceedings}.
+\bibitem{graphpart} J. Ma et al. Partition-based active learning for graph neural networks. \emph{TMLR}, 2023. \href{https://arxiv.org/abs/2201.09391}{arXiv}.
+\bibitem{ses} T. Xie et al. Structural-entropy-based sample selection for efficient and effective learning. \emph{ICLR}, 2025. \href{https://arxiv.org/abs/2410.02268}{arXiv}.
+\bibitem{clauset} A. Clauset, M. E. J. Newman and C. Moore. Finding community structure in very large networks. \emph{Physical Review E}, 70:066111, 2004. \href{https://doi.org/10.1103/PhysRevE.70.066111}{DOI}.
+\bibitem{citationfull} A. Bojchevski and S. G\"unnemann. Deep Gaussian embedding of graphs: unsupervised inductive learning via ranking. \emph{ICLR}, 2018. \href{https://arxiv.org/abs/1707.03815}{arXiv}.
+\bibitem{pyg} M. Fey and J. E. Lenssen. Fast graph representation learning with PyTorch Geometric. \emph{ICLR Workshop}, 2019. \href{https://arxiv.org/abs/1903.02428}{arXiv}.
+\bibitem{echo} L. Miglior et al. Can you hear me now? A benchmark for long-range graph propagation. \emph{ICLR}, 2026.
+
+\bibitem{shannon} C. E. Shannon. A mathematical theory of communication. \emph{Bell System Technical Journal}, 27:379--423, 1948. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{DOI}.
+\bibitem{resistance} A. Li, Q. Hu, J. Liu and Y. Pan. Resistance and security index of networks: structural information perspective of network security. \emph{Scientific Reports}, 6:26810, 2016. \href{https://doi.org/10.1038/srep26810}{DOI}.
+\bibitem{graphworld} J. Palowitch et al. GraphWorld: fake graphs bring real insights for GNNs. \emph{KDD}, 2022. \href{https://research.google/pubs/graphworld-fake-graphs-bring-real-insights-for-gnns/}{Publication}.
+\bibitem{cotta} L. Cotta, C. Morris and B. Ribeiro. Reconstruction for powerful graph representations. \emph{NeurIPS}, 2021. \href{https://arxiv.org/abs/2110.00577}{arXiv}.
+\bibitem{garg} V. Garg, S. Jegelka and T. Jaakkola. Generalization and representational limits of graph neural networks. \emph{ICML}, PMLR 119:3419--3430, 2020.
+\bibitem{age} H. Cai, V. W. Zheng and K. C.-C. Chang. Active learning for graph embedding. 2017. \href{https://arxiv.org/abs/1705.05085}{arXiv}.
+\bibitem{featprop} Y. Wu et al. Active learning for graph neural networks via node feature propagation. 2019. \href{https://arxiv.org/abs/1910.07567}{arXiv}.
+\bibitem{platonov} O. Platonov et al. Characterizing graph datasets for node classification: homophily-heterophily dichotomy and beyond. \emph{NeurIPS}, 2023. \href{https://arxiv.org/abs/2209.06177}{arXiv}.
+\bibitem{gilbert} E. N. Gilbert. Random graphs. \emph{Annals of Mathematical Statistics}, 30:1141--1144, 1959.
+\bibitem{ba} A.-L. Barab\'asi and R. Albert. Emergence of scaling in random networks. \emph{Science}, 286:509--512, 1999.
+\bibitem{ws} D. J. Watts and S. H. Strogatz. Collective dynamics of small-world networks. \emph{Nature}, 393:440--442, 1998.
+\bibitem{sbm} P. W. Holland, K. B. Laskey and S. Leinhardt. Stochastic blockmodels: first steps. \emph{Social Networks}, 5:109--137, 1983.
+\bibitem{geometric} M. Penrose. \emph{Random Geometric Graphs}. Oxford University Press, 2003.
+\bibitem{prufer} H. Pr\"ufer. Neuer Beweis eines Satzes \"uber Permutationen. \emph{Archiv der Mathematik und Physik}, 27:142--144, 1918.
+\bibitem{nx} A. A. Hagberg, D. A. Schult and P. J. Swart. Exploring network structure, dynamics, and function using NetworkX. \emph{SciPy}, 2008.
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: machine learning in Python. \emph{JMLR}, 12:2825--2830, 2011.
+\bibitem{wl} N. Shervashidze et al. Weisfeiler--Lehman graph kernels. \emph{JMLR}, 12:2539--2561, 2011.
+\bibitem{cui} Y. Cui et al. Class-balanced loss based on effective number of samples. \emph{CVPR}, 2019. \href{https://arxiv.org/abs/1901.05555}{arXiv}.
+\end{thebibliography}
+\FloatBarrier
+\appendix
+\Needspace{6\baselineskip}
+\section{Complete classification results}\label{sec:complete}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Cora-ML: mean $\pm$ sample SD (\%) over five seeds, 20 additional queries.}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\toprule
+Method & F1 AULC & Final F1 & Acc. AULC & Final acc.\\\midrule
+SES-style coverage & $63.14\pm4.88$ & $72.54\pm2.06$ & $66.30\pm5.45$ & $74.96\pm2.27$\\
+Entropy reduction + coverage & $63.06\pm6.81$ & $71.19\pm4.67$ & $66.27\pm7.01$ & $73.61\pm4.75$\\
+Structural coverage & $62.82\pm5.03$ & $71.51\pm2.72$ & $66.36\pm5.41$ & $73.68\pm2.86$\\
+Degree coverage & $62.65\pm5.21$ & $71.30\pm4.20$ & $66.03\pm5.58$ & $73.71\pm3.80$\\
+H1 coverage & $62.65\pm5.21$ & $71.30\pm4.20$ & $66.03\pm5.58$ & $73.71\pm3.80$\\
+Hybrid coverage & $61.57\pm4.77$ & $71.47\pm4.14$ & $65.69\pm3.73$ & $72.86\pm3.49$\\
+Graph entropy variation & $61.07\pm6.80$ & $66.99\pm5.84$ & $65.94\pm5.62$ & $71.68\pm6.43$\\
+AGE & $60.81\pm3.73$ & $70.90\pm3.96$ & $64.91\pm3.80$ & $74.04\pm3.20$\\
+Predictive entropy & $57.75\pm2.35$ & $67.61\pm6.81$ & $61.16\pm3.75$ & $70.21\pm6.74$\\
+Degree ranking & $57.41\pm3.94$ & $62.32\pm7.45$ & $61.22\pm4.26$ & $68.11\pm5.03$\\
+Community coverage & $56.88\pm11.04$ & $65.97\pm12.45$ & $61.62\pm9.19$ & $69.71\pm11.77$\\
+Boundary coverage & $55.71\pm6.38$ & $66.70\pm6.06$ & $59.72\pm8.39$ & $69.79\pm5.80$\\
+Structural entropy & $55.11\pm5.30$ & $59.95\pm5.74$ & $58.71\pm5.34$ & $62.79\pm5.49$\\
+Random & $54.97\pm9.81$ & $61.40\pm7.73$ & $60.68\pm9.03$ & $69.07\pm6.43$\\
+FeatProp & $44.66\pm8.14$ & $56.06\pm7.50$ & $53.67\pm7.80$ & $63.93\pm5.35$\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\caption{CiteSeer: mean $\pm$ sample SD (\%) over five seeds, 20 additional queries.}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\toprule
+Method & F1 AULC & Final F1 & Acc. AULC & Final acc.\\\midrule
+Predictive entropy & $62.94\pm7.04$ & $68.12\pm11.14$ & $82.41\pm7.22$ & $85.89\pm6.61$\\
+Hybrid coverage & $61.33\pm4.44$ & $64.23\pm4.74$ & $83.62\pm4.42$ & $87.45\pm2.36$\\
+SES-style coverage & $60.46\pm3.99$ & $63.10\pm3.89$ & $82.49\pm4.03$ & $86.37\pm2.10$\\
+AGE & $60.05\pm3.38$ & $65.42\pm3.82$ & $81.01\pm5.52$ & $86.31\pm2.27$\\
+H1 coverage & $60.02\pm4.30$ & $64.81\pm4.25$ & $82.36\pm4.24$ & $87.09\pm1.84$\\
+Degree coverage & $60.02\pm4.30$ & $64.81\pm4.25$ & $82.36\pm4.24$ & $87.09\pm1.84$\\
+Random & $59.78\pm4.79$ & $66.06\pm4.14$ & $81.29\pm4.99$ & $86.49\pm2.93$\\
+Structural coverage & $59.39\pm4.87$ & $61.99\pm4.75$ & $82.73\pm4.15$ & $86.13\pm1.00$\\
+Entropy reduction + coverage & $59.18\pm4.21$ & $61.94\pm5.41$ & $81.40\pm5.05$ & $85.05\pm3.23$\\
+Degree ranking & $58.86\pm3.05$ & $60.18\pm3.98$ & $81.24\pm4.59$ & $84.74\pm2.53$\\
+Community coverage & $58.40\pm6.24$ & $65.48\pm6.14$ & $80.61\pm5.72$ & $86.37\pm2.59$\\
+Boundary coverage & $58.16\pm4.62$ & $61.68\pm5.38$ & $82.02\pm4.96$ & $85.05\pm3.01$\\
+FeatProp & $58.10\pm4.44$ & $61.00\pm3.99$ & $82.13\pm3.80$ & $85.29\pm2.96$\\
+Structural entropy & $57.92\pm3.61$ & $60.00\pm1.70$ & $80.65\pm4.62$ & $84.20\pm3.13$\\
+Graph entropy variation & $55.86\pm4.13$ & $59.94\pm3.58$ & $77.94\pm6.57$ & $82.34\pm4.75$\\
+\bottomrule\end{tabular}\end{table}
+\FloatBarrier
+\Needspace{6\baselineskip}
+\section{Additional corpus and historical results}\label{sec:history}
+The tables in this appendix preserve earlier quantitative comparisons. The single-seed 15-epoch GCN and 39 three-seed, 100-epoch active-learning runs are not pooled with the revised experiments. Changes in training, checkpoint handling and random streams preclude attributing changes in performance only to the epoch cap. The corpus feature and controlled label experiments remain valid complementary studies of their specified protocols.
+\Needspace{4\baselineskip}
+\subsection{Leave-one-family-out RF}\label{sec:lofo}
+\begin{table}[htbp]\centering\small
+\caption{Earlier leave-one-family-out MAE with conventional features and both raw entropies. The mean is unweighted across families.}\label{tab:lofo}
+\begin{tabular}{lrrrr}\toprule & \multicolumn{2}{c}{Diameter} & \multicolumn{2}{c}{Spectral radius}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}Family & Base & Entropy & Base & Entropy\\\midrule
+ER & .8212 & .8306 & .8587 & .8223\\
+BA & 2.6671 & 1.9815 & 4.9518 & 5.0145\\
+WS & 5.6723 & 5.5526 & .4331 & .4262\\
+SBM & .6618 & .6725 & .5758 & .5673\\
+Tree & 2.9265 & 2.9201 & .0787 & .0801\\
+Geometric & 3.8698 & 3.6919 & 1.3559 & 1.4954\\\midrule
+Mean & 2.7698 & 2.6082 & 1.3757 & 1.4010\\\bottomrule\end{tabular}\end{table}
+
+\Needspace{4\baselineskip}
+\subsection{Earlier graph regression, 15 epochs and one seed}
+The initial matched 600-graph split used seed 42, the same architecture, 15 epochs, and matched RF. Diameter MAE improved from 4.7770 to 4.0232 (15.78\%), while radius MAE worsened from 1.6432 to 1.6729 even as radius $R^2$ increased. Both validation minima occurred at epoch 15, with standardized MSE approximately 0.7198 and 0.5905 for plain and augmented arms. Of 120 test graphs, diameter absolute error improves on 96 and radius on 72; the latter has mean reduction $-0.030$ but median +0.135. This illustrates how the magnitude of adverse errors can outweigh more frequent small improvements. Table~\ref{tab:oldfamily} preserves the earlier per-family results and shows that the updated five-seed evidence should not be confused with a single split.
+\begin{table}[htbp]\centering\small
+\caption{Earlier matched one-seed GCN regression (120 test graphs, 15 epochs).}\label{tab:oldgnn}
+\begin{tabular}{lrrrr}\toprule Model & Diameter MAE & $R^2$ & Radius MAE & $R^2$\\\midrule
+GCN & 4.7770 & .1383 & 1.6432 & .8149\\ GCN + entropy & 4.0232 & .3317 & 1.6729 & .8250\\ RF & 1.3543 & .9129 & .4012 & .9842\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Earlier one-seed family-level MAE, 15-epoch GCN arms and matched RF. $n$ is the test family count.}\label{tab:oldfamily}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule Family & $n$ & GCN D & SE D & RF D & GCN $\rho$ & SE $\rho$ & RF $\rho$\\\midrule
+ER & 17 & 1.5175 & .9717 & .3211 & 1.4158 & 1.3390 & .6844\\
+BA & 16 & 2.4325 & 1.8966 & .4390 & 1.0220 & .8247 & .3474\\
+WS & 19 & 5.6193 & 4.7256 & 1.6008 & 1.5919 & 1.6520 & .2845\\
+SBM & 25 & 2.0841 & 1.4770 & .4938 & .7389 & 1.3939 & .3831\\
+Tree & 24 & 12.8949 & 11.1018 & 3.3058 & 2.3957 & 2.1974 & .0660\\
+Geometric & 19 & 2.1146 & 2.2509 & 1.4702 & 2.6604 & 2.4112 & .7567\\\bottomrule\end{tabular}\end{table}
+\FloatBarrier
+\Needspace{4\baselineskip}
+\subsection{Earlier three-seed active-learning study}
+The earlier Cora-ML benchmark contained 21 runs (seven methods, seeds 42--44); CiteSeer contained 18 runs (six methods). The original cap was 100 epochs with 20 incremental queries. The original final and normalized AULC values are retained below. On Cora-ML, random led the historical macro-F1 AULC; on CiteSeer structural coverage led by only 0.36 percentage points over random. The contrast with unrestricted structural entropy was favorable on both graphs, while the additional score over community coverage was small and variable. These observations motivated the stronger degree control and expanded protocol, not a post-hoc claim that historical results establish superiority.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Historical Cora-ML: mean $\pm$ sample SD (\%), three seeds, 20 queries.}\label{tab:oldcora}
+\begin{tabular}{lrrrr}\toprule Strategy & Acc. final & Acc. AULC & F1 final & F1 AULC\\\midrule
+Random & $73.33\pm3.48$ & $63.29\pm4.80$ & $72.18\pm1.65$ & $60.61\pm4.80$\\
+AGE & $70.24\pm3.94$ & $61.33\pm6.99$ & $67.26\pm8.40$ & $58.45\pm7.50$\\
+Predictive entropy & $71.37\pm1.54$ & $59.58\pm7.69$ & $65.33\pm1.13$ & $54.30\pm6.17$\\
+Entropy variation & $63.51\pm4.88$ & $58.95\pm3.45$ & $58.49\pm9.58$ & $55.97\pm2.31$\\
+Structural entropy & $66.07\pm4.51$ & $55.92\pm10.48$ & $62.50\pm7.44$ & $52.43\pm11.35$\\
+Community coverage & $69.76\pm5.89$ & $59.51\pm7.53$ & $68.50\pm5.89$ & $57.73\pm5.00$\\
+Structural coverage & $67.38\pm5.78$ & $61.11\pm3.38$ & $65.16\pm4.57$ & $58.78\pm2.73$\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Historical CiteSeer: mean $\pm$ sample SD (\%), three seeds, 20 queries.}\label{tab:oldcite}
+\begin{tabular}{lrrrr}\toprule Strategy & Acc. final & Acc. AULC & F1 final & F1 AULC\\\midrule
+Random & $85.79\pm2.25$ & $81.40\pm2.85$ & $68.22\pm4.54$ & $62.94\pm1.93$\\
+Degree & $82.18\pm3.08$ & $79.40\pm5.55$ & $61.84\pm2.61$ & $59.87\pm5.71$\\
+FeatProp (seq.) & $81.98\pm3.30$ & $78.92\pm6.78$ & $58.45\pm6.97$ & $55.76\pm8.57$\\
+Structural entropy & $82.28\pm3.30$ & $78.97\pm5.65$ & $61.60\pm3.46$ & $59.86\pm6.72$\\
+Community coverage & $87.09\pm1.59$ & $83.71\pm2.79$ & $67.03\pm6.13$ & $62.89\pm4.03$\\
+Structural coverage & $85.39\pm3.73$ & $83.12\pm4.83$ & $65.51\pm3.23$ & $63.29\pm4.23$\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Historical paired macro-F1 AULC differences, structural coverage minus baseline, in percentage points. Three matched seeds; descriptive.}\label{tab:oldpair}
+\begin{tabular}{llrrrrr}\toprule Graph & Baseline & 42 & 43 & 44 & Mean & SD\\\midrule
+Cora-ML & Random & +2.67 & -5.73 & -2.41 & -1.83 & 4.23\\
+Cora-ML & Structural entropy & +18.03 & +.94 & +.07 & +6.35 & 10.13\\
+Cora-ML & Community coverage & +5.70 & -5.12 & +2.56 & +1.05 & 5.57\\
+CiteSeer & Random & +1.15 & +2.20 & -2.27 & +.36 & 2.34\\
+CiteSeer & Structural entropy & +.46 & +3.63 & +6.22 & +3.44 & 2.89\\
+CiteSeer & Community coverage & +6.99 & +1.60 & -7.38 & +.40 & 7.26\\\bottomrule\end{tabular}\end{table}
+The original degree and structural-entropy policies on CiteSeer shared 18, 17 and 17 of 20 newly acquired vertices across the three seeds. The more complete five-seed diagnostics support the same motivation for degree controls. The earlier 39 runs, original model archives, family illustration and plots remain in the repository's \href{https://github.com/afakhari/Graph-Entropy-ML/tree/main/paper/generated}{extended manuscript assets}; their protocol is explicitly historical.
+\FloatBarrier
+
+\clearpage
+\section{Implementation and reproducibility details}\label{sec:implementation}
+\Needspace{4\baselineskip}
+\subsection{Inherited classification objective}
+The class-weight calculation in the inherited trainer uses, for present class count $N_c>0$ and $\beta=0.999$,
+\begin{equation}a_c=1-\frac{\beta}{1-\beta^{N_c}},\qquad w_c=\frac{K a_c}{\sum_{j\,\mathrm{finite}} a_j}.\end{equation}
+Here $K$ is the count-vector length used by the implementation; nonfinite entries are excluded from the normalization sum. Weights for observed labels are used in the split-specific loss $-|L|^{-1}\sum_{v\in L}w_{y_v}\log\widehat p_{v,y_v}$. This expression is not algebraically the effective-number weighting $(1-\beta)/(1-\beta^{N_c})$ of Cui et al. \cite{cui}; the actual rule is retained to describe the experiments rather than silently corrected. The earlier audit compared normalized relative weights over the historical 819 fits and found maximum relative deviations 0.92\% on Cora-ML and 1.85\% on CiteSeer; those historical values are not a new audit of the 3,150 revised fits. All acquisition arms share the inherited objective. The CPU generator reseeding limitation is documented in the main methods section.
+
+\Needspace{4\baselineskip}
+\subsection{Reproducibility and evidence index}
+\begin{table}[htbp]\centering\small
+\caption{Revised experiment inventory. Repeated timing measurements and model fits are not additional independent seeds.}\label{tab:inventory}
+\begin{tabularx}{\linewidth}{lXr}\toprule Experiment & Design & Count\\\midrule
+Classification & 2 graphs $\times$ 15 policies $\times$ 5 seeds & 150\\
+Classification fits & 21 fits per run, including initial & 3,150\\
+Graph regression & 5 paired seeds $\times$ 2 GCN arms & 10\\
+Timing reruns & 3 previously interrupted original records & 3\\
+Model-free selection & 12 policies $\times$ 2 graphs $\times$ 5 seeds $\times$ 3 repeats & 360\\\bottomrule\end{tabularx}\end{table}
+The original training commit is \texttt{1b525ce}; the timing follow-up is \texttt{ed66760}. The author-held ZIP archives are identified by SHA-256 in \href{https://github.com/afakhari/Graph-Entropy-ML/blob/main/research_evidence/revision_2026_12_30/source_archives.json}{the source archive manifest}. The repository contains the verified full-precision seed and trajectory tables, historical raw corpus archives, and the verification and preparation scripts. The artifact audit compares archive CRC, hashes, mask and acquisition consistency and recomputed statistics. It does not independently train all models. For a verification run, use the original three ZIP archives and the documented environment; the independent checker exports verified CSVs without fitting. The preparation generator emits the vector figures and further post-hoc tables from the same archives. Current paper sources and supporting files specify the build procedure without additional model training. Historical numerical results remain accessible but are not combined with the new protocol.
+
+\end{document}

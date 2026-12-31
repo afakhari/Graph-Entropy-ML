@@ -1,0 +1,147 @@
+{
+  "article": "31 pages; 27 tables; 14 figures; 29 references",
+  "compiler": "pdfLaTeX via latexmk",
+  "validation": "Final log checked for overfull boxes and unresolved references/citations; rendered visual inspection; all listed Git blobs compared with local content identifiers.",
+  "source_preparation_commit": "63c3362eddb86aeba5a7c43bca4632f2b560408f",
+  "artifacts": [
+    {
+      "path": "paper/comprehensive/main.tex",
+      "bytes": 103050,
+      "sha256": "4521d76556e8d96b245db6ed70d8a654472b49f435af1dbd5dd21f886ae6317f",
+      "git_sha": "a78a3ec2e82a6d2777eb98c1d4edfd4a63a99a8c"
+    },
+    {
+      "path": "paper/comprehensive/article.pdf",
+      "bytes": 697943,
+      "sha256": "c30c0f2c5f86c281b2ea031940cfa1d6364b933d566c670406a3cb25e1dae372",
+      "git_sha": "582f691d18139f19f6de0bb372d91fb4987d51c0"
+    },
+    {
+      "path": "paper/comprehensive/README.md",
+      "bytes": 773,
+      "sha256": "26a9f19d8f4255f8a64def70d2396a196a6d4c2cffc5598eacfb1bcca578bfb5",
+      "git_sha": "8088c0af2adf01a8ac642751100c972493ec7dfa"
+    },
+    {
+      "path": "paper/comprehensive/figures/accuracy_core_curves.pdf",
+      "bytes": 19882,
+      "sha256": "20dab430ff5da8f4c6d2cc0fafc41dc21967442e9c32a61b05ad6da41775176b",
+      "git_sha": "ab13518dcd6127bf35d0075a0c6c94db36372549"
+    },
+    {
+      "path": "paper/comprehensive/figures/budget_paired_effects.pdf",
+      "bytes": 18468,
+      "sha256": "453db6ef76f6643e859fdaddb0cc18342e685d24e1fae392b27d23dd97b1aa45",
+      "git_sha": "74aad2c0bb63db22a224de5f5661d19e4e1d0402"
+    },
+    {
+      "path": "paper/comprehensive/figures/classification_epochs.pdf",
+      "bytes": 14194,
+      "sha256": "612ffd51af55c05d27a5ffa1a35cf7c514b71fb04c4f553d20a8552709809e17",
+      "git_sha": "7065861182b8155bc5cf6452a610a78533b8c076"
+    },
+    {
+      "path": "paper/comprehensive/figures/community_coverage_profiles.pdf",
+      "bytes": 15062,
+      "sha256": "62c3e26ca160b584c1179ad7471b2bca858c5086eb761079c93e9e1780780a36",
+      "git_sha": "5c1be98c3842cae73352b05a2ec0dc143e897684"
+    },
+    {
+      "path": "paper/comprehensive/figures/degree_structural_relationship.pdf",
+      "bytes": 55362,
+      "sha256": "42c99978a36ee35f77025cb4724c0fd966e8506cf94ec734d8dcd30280be6284",
+      "git_sha": "442864e2eef41ae378819d58408a69ea579c7f31"
+    },
+    {
+      "path": "paper/comprehensive/figures/macro_f1_core_curves.pdf",
+      "bytes": 19652,
+      "sha256": "a6840960317fce64ab3af9b3d081bf55efbfd9379ee039f1ab65835a67f9ec43",
+      "git_sha": "d796ee050ebc08d6f2c7cced4a855951518c30a0"
+    },
+    {
+      "path": "paper/comprehensive/figures/observed_label_balance.pdf",
+      "bytes": 18356,
+      "sha256": "7ab870f218ee5e3abb84a93c12e1fa969805ad021ad054d35d83c8f3b74d3553",
+      "git_sha": "9f8407f0b2524f4a2689f523e814849a4f308c78"
+    },
+    {
+      "path": "paper/comprehensive/figures/regression_by_family.pdf",
+      "bytes": 17181,
+      "sha256": "76767f0afef3b85f49bce067acfc6157e484e5bf213087d5eb79c6c9a88badcd",
+      "git_sha": "fb9a5d28f1964bf7c6d5098f8fd66298eff55483"
+    },
+    {
+      "path": "paper/comprehensive/figures/regression_convergence.pdf",
+      "bytes": 31838,
+      "sha256": "ab06ca42b416f36ceb519c908b9b0a0ccf99afa77730519aad4856e2c6e95d8b",
+      "git_sha": "8cc09a32da51b0517b533d7186acf6be7128d01d"
+    },
+    {
+      "path": "paper/comprehensive/figures/selection_timing.pdf",
+      "bytes": 17673,
+      "sha256": "62f13500ccce29c703d40a607e1679a4fb96408163a88bec1162a66260d576dc",
+      "git_sha": "1d3cc753416bd1293c83ad55a89752c88b55dcf7"
+    },
+    {
+      "path": "paper/comprehensive/figures/worked_entropy_example.pdf",
+      "bytes": 17884,
+      "sha256": "544eb6b7a8960919a917e26badd5f0f39e5a4cdf6e607c188ab814f4f1bec49f",
+      "git_sha": "c9fb10caffddd3f8ce638afa3f5a9fbacc4ab43c"
+    },
+    {
+      "path": "paper/comprehensive/evidence/budget_paired_contrasts.csv",
+      "bytes": 14309,
+      "sha256": "d119003528bf7e7135750c4d19e98b3ae4c3f64d018fd52cb7c389e0ece68d6a",
+      "git_sha": "100c44ffac14c7aa17e67979ec9d028952d35d5a"
+    },
+    {
+      "path": "paper/comprehensive/evidence/label_coverage_final_summary.csv",
+      "bytes": 3886,
+      "sha256": "503a13995af9fa474bae91f9e0feeffb30f140485c9c90c06224a3b15fa01f1a",
+      "git_sha": "c4f1736108af742d4f91d4a1d25c91c27ed2400e"
+    },
+    {
+      "path": "paper/comprehensive/evidence/regression_family_summary.csv",
+      "bytes": 1826,
+      "sha256": "26751d9d00b025a7df30a16a76232d54329494a62df1afd1f9f2a3c34f294594",
+      "git_sha": "0f47a481756162fff1ed465bc3fcad8a8efde5dd"
+    },
+    {
+      "path": "paper/comprehensive/evidence/regression_graph_win_summary.csv",
+      "bytes": 711,
+      "sha256": "1e408578663536d536a1d3d9b2dbb87c486e11d861ef316081d1786b895dea8d",
+      "git_sha": "2b356ed69298b438977a0bcbd7c8044bb1063ffe"
+    },
+    {
+      "path": "paper/comprehensive/evidence/verified_graph_score_diagnostics.csv",
+      "bytes": 1110,
+      "sha256": "6ab57824e18589bb8a72dc851457619cc4cad15d1ea5181794b856b1cca7bc9f",
+      "git_sha": "85ab40b9d2f4c8ee9f1f597104cfb7b33b93d442"
+    },
+    {
+      "path": "paper/comprehensive/evidence/verified_selected_profiles.csv",
+      "bytes": 6111,
+      "sha256": "936a2964063aa96eae9e6c3f7b4899d264aa4d65377b8361a67f90abf3547931",
+      "git_sha": "a6601480bc74cf29b472590f6b05c6ed4a470289"
+    },
+    {
+      "path": "paper/comprehensive/evidence/query_overlap.csv",
+      "bytes": 2105,
+      "sha256": "c87063bca815bfff1a7a5580a2ca84eef8046cb4c24b29fe00c7a273a7015e65",
+      "git_sha": "c76fcab2a3b1990cbb10d3ada51d027b0debd9ad"
+    },
+    {
+      "path": "paper/comprehensive/evidence/selection_timing_median.csv",
+      "bytes": 2938,
+      "sha256": "7d1e59db20f54f87f9e9bdeb8fcee2a41da7922035762301462eb8096f15d493",
+      "git_sha": "d6e4b83879fce8b93592e8349a382e9c3d1c2df6"
+    },
+    {
+      "path": "paper/comprehensive/evidence/split_counts.csv",
+      "bytes": 403,
+      "sha256": "341b4759850ec1549ff79a4dcd9a99ee0492345077957988f043a20d358b0894",
+      "git_sha": "b90397db999cab73dd075eae0b8295e7bd346167"
+    }
+  ],
+  "raw_data": "Author-held revision archives identified by research_evidence/revision_2026_12_30/source_archives.json; no new model training."
+}
